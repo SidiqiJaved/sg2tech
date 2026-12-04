@@ -16,7 +16,7 @@ export function usePageMeta(pathname: string) {
       element.content = value
     }
     document.title = meta.title
-    const url = SITE_URL + meta.path
+    const url = SITE_URL + (meta.canonicalPath ?? meta.path)
     const image = SITE_URL + (meta.shareImage ?? '/social/home.png')
     setMeta('name', 'description', meta.description)
     for (const [key, value] of Object.entries({

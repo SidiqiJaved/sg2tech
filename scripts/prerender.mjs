@@ -27,7 +27,7 @@ const orgJsonLd = {
 }
 
 function head(meta, { home = false } = {}) {
-  const url = SITE_URL + (meta.path === '/' ? '/' : meta.path)
+  const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -37,7 +37,7 @@ function head(meta, { home = false } = {}) {
     `<meta property="og:site_name" content="SG2 Technologies" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
-    meta.indexable ? `<meta property="og:url" content="${url}" />` : '',
+    meta.indexable && !NOINDEX ? `<meta property="og:url" content="${url}" />` : '',
     `<meta property="og:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
@@ -84,7 +84,7 @@ const urls = routeMeta
   .filter((r) => r.indexable)
   .map(
     (r) =>
-      `  <url><loc>${SITE_URL}${r.path === '/' ? '/' : r.path}</loc><lastmod>${today}</lastmod></url>`,
+      `  <url><loc>${SITE_URL}${r.canonicalPath ?? (r.path === '/' ? '/' : r.path)}</loc><lastmod>${today}</lastmod></url>`,
   )
   .join('\n')
 await writeFile(

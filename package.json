@@ -13,7 +13,10 @@
     "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-server",
     "prerender": "node scripts/prerender.mjs",
     "build": "npm run typecheck && npm run build:client && npm run build:server && npm run prerender",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "validate:site": "node scripts/validate-site.mjs",
+    "validate:sms": "node scripts/validate-sms.mjs",
+    "validate:clover": "node scripts/validate-clover.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",

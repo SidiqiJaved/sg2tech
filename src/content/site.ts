@@ -1,5 +1,5 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://www.sg2tech.com').replace(
+export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(
   /\/$/,
   '',
 )
@@ -77,6 +77,8 @@ export const navGroups: NavGroup[] = [
 export const homeLink: NavLink = { label: 'Home', to: '/' }
 
 export const topLevelLinks: NavLink[] = [{ label: 'Contact', to: '/contact' }]
+
+export const mobileLinks: NavLink[] = [homeLink, ...navGroups.flatMap((group) => group.links), ...topLevelLinks]
 
 export const demoCta = { label: 'Book a Demo', to: '/contact?inquiry=demo' }
 

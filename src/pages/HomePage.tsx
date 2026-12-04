@@ -203,7 +203,7 @@ export function HomePage() {
       </Section>
 
       {/* FINANCIAL INTELLIGENCE */}
-      <Section>
+      <Section id="products">
         <SectionHeader
           index="02"
           eyebrow="Product · Financial Intelligence"

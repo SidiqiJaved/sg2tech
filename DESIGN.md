@@ -7,7 +7,7 @@
 
 Two software products (Financial Intelligence, Franchise Management) and one engineering practice (Custom Software). The site must read as a *product company with room to grow*, not a restaurant-only vendor and not an IT consultancy. That drives three structural choices:
 
-1. **Solutions vs. Engineering** are separate top-level nav groups, so products and services never blur.
+1. **Solutions vs. Engineering** are separate top-level navigation choices, so products and services never blur.
 2. **Industry is never in the navigation.** Restaurants appear in product copy, not in the identity. A new product or industry means a new entry in `src/content/site.ts` plus a page, with no redesign.
 3. **Maturity is explicit.** `StatusBadge` (`available`, `development`, `planned`, `illustrative`) is the single mechanism for separating what exists from what is intended.
 
@@ -98,3 +98,8 @@ Approximate guideline, not a rigid measurement: **55% white** (primary backgroun
 - Primary buttons are bright orange (`copper`) with charcoal text (4.6:1). White text on bright orange fails contrast, so do not use it.
 - Orange *text* on light backgrounds uses `copper-deep`; it is lifted to `#FF9A55` inside `.on-dark` sections.
 - Light product frames placed on charcoal keep light-surface text colors via `.light-surface`.
+
+
+## Mobile and contact improvements
+
+The mobile menu provides focus containment, Escape-to-close and an inert background. The contact form precedes direct contact details in DOM order and carries product context from demo links. Policy content wraps on narrow screens.

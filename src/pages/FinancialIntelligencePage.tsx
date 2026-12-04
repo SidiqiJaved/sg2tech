@@ -73,7 +73,8 @@ export function FinancialIntelligencePage() {
           costs are excluded.
         </p>
       </Section>
-      <Section id="walkthrough">
+      <Section id="workflows">
+        <span id="walkthrough" />
         <SectionHeader
           eyebrow="Try it with sample data"
           title="Choose a location. Review a payout."

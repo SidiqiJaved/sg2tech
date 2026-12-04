@@ -2,6 +2,7 @@ import { CtaBand, PageIntro } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { company } from '@/content/site'
 
 export function AboutPage() {
   return (
@@ -32,6 +33,21 @@ export function AboutPage() {
               Our engineering work reaches beyond restaurants. We also build custom applications,
               integrations and automation around the needs of each business.
             </p>
+          </div>
+        </div>
+      </Section>
+      <Section tone="ink">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <p className="t-label text-[#ff9a55]">Our mission</p>
+            <h2 className="t-h2 mt-5">{company.mission}</h2>
+            <p className="t-body mt-6">To help businesses operate with greater clarity, confidence, and ease.</p>
+            <p className="t-body mt-6">We develop software that connects business systems, organizes information and improves everyday workflows.</p>
+          </div>
+          <div>
+            <p className="t-label text-[#ff9a55]">Our vision</p>
+            <h2 className="t-h2 mt-5">To make intelligent, enterprise-quality software accessible to businesses of every size.</h2>
+            <p className="t-body mt-6">We envision building scalable products and tailored solutions that help organizations simplify operations, understand performance and grow sustainably. We value technology that is practical, scalable, maintainable, adaptable, intelligently designed and connected to real business needs.</p>
           </div>
         </div>
       </Section>

@@ -2,12 +2,35 @@ export interface RouteMeta {
   path: string
   title: string
   description: string
+  /** Optional canonical path when it differs from the client route. */
+  canonicalPath?: string
   /** Included in sitemap.xml */
   indexable: boolean
   shareImage?: string
 }
 
 export const routeMeta: RouteMeta[] = [
+  {
+    path: '/eula',
+    title: 'Clover Application EULA | SG2 Technologies',
+    description: 'License terms for the SG2 Clover integration and financial-dashboard services.',
+    indexable: true, // Legal text approved; pushing and deployment remain separately controlled.
+  },
+  {
+    path: '/privacy-policy',
+    canonicalPath: '/privacy-policy/',
+    title: 'Privacy Policy | SG2 Technologies',
+    description:
+      'SG2 Technologies privacy practices for its website, SMS, Clover integration, financial intelligence application and merchant data, including California privacy rights.',
+    indexable: true,
+  },
+  {
+    path: '/terms-and-conditions',
+    title: 'Terms of Service | SG2 Technologies',
+    description:
+      'Website and SMS messaging terms for SG2 Technologies, including opt-out and help information.',
+    indexable: true,
+  },
   {
     path: '/',
     shareImage: '/social/home.png',
