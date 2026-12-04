@@ -8,7 +8,7 @@ export const company = {
   name: 'SG2 Technologies',
   legalName: 'SG2 Technologies, LLC',
   tagline: 'Software Products & Engineering',
-  mission: 'To help businesses operate with greater clarity, confidence, and ease.',
+  mission: 'To help businesses understand their numbers and spend less time on manual work.',
   year: new Date().getFullYear(),
 } as const
 
@@ -36,7 +36,7 @@ export const navGroups: NavGroup[] = [
       {
         label: 'Financial Intelligence',
         to: '/solutions/financial-intelligence',
-        description: 'AI-enabled reporting, reconciliation and analysis across every location.',
+        description: 'Restaurant sales, fees, payouts and reporting across every location.',
       },
       {
         label: 'Franchise Management',
@@ -64,6 +64,7 @@ export const navGroups: NavGroup[] = [
     label: 'About',
     links: [
       { label: 'About SG2', to: '/about', description: 'Who we are and what we believe.' },
+      { label: 'Meet the Team', to: '/about/team', description: 'The people behind SG2.' },
       {
         label: 'Our Work',
         to: '/work',

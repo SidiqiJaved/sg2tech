@@ -23,7 +23,7 @@ const orgJsonLd = {
   name: 'SG2 Technologies, LLC',
   url: SITE_URL,
   description:
-    'Software products and engineering: AI-Enabled Financial Intelligence and franchise management software, plus custom business applications.',
+    'Software products and engineering: restaurant Financial Intelligence and franchise management software, plus custom business applications.',
 }
 
 function head(meta, { home = false } = {}) {
@@ -38,7 +38,14 @@ function head(meta, { home = false } = {}) {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     meta.indexable ? `<meta property="og:url" content="${url}" />` : '',
-    `<meta name="twitter:card" content="summary" />`,
+    `<meta property="og:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(meta.title)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(meta.description)}" />`,
+    `<meta name="twitter:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
     home ? `<script type="application/ld+json">${JSON.stringify(orgJsonLd)}</script>` : '',
   ]
   return tags.filter(Boolean).join('\n    ')

@@ -45,7 +45,7 @@ export interface Amounts {
   fees: number
 }
 
-export const PERIOD = { label: 'Week 12', prior: 'Week 11', span: 'Mon–Sun' } as const
+export const PERIOD = { label: 'Week 12', prior: 'Week 11', span: 'Mon to Sun' } as const
 
 /** Week 12, by location and channel. The only typed-in source for the current week. */
 const week12: Record<LocationId, Record<ChannelId, Amounts>> = {
@@ -83,7 +83,7 @@ const week11: Record<LocationId, Amounts> = {
   L04: { gross: 11900, discounts: 410, refunds: 95, fees: 1000 },
 }
 
-/** Weeks 1–10, all locations combined. Weeks 11 and 12 are derived from the data above. */
+/** Weeks 1 to 10, all locations combined. Weeks 11 and 12 are derived from the data above. */
 const earlierWeeks: ReadonlyArray<{ gross: number; net: number }> = [
   { gross: 66200, net: 57800 },
   { gross: 67800, net: 59300 },
@@ -101,14 +101,14 @@ const earlierWeeks: ReadonlyArray<{ gross: number; net: number }> = [
 export const typical = {
   platformBFeeRate: 0.2,
   platformBRefundsPerLocation: 50,
-  /** Platform B fee rate at Location 02 over weeks 5–11, as a fraction of gross. */
+  /** Platform B fee rate at Location 02 over weeks 5 to 11, as a fraction of gross. */
   platformBFeeRateTrend: [0.2, 0.199, 0.202, 0.2, 0.201, 0.2, 0.2],
   platformBRefundsTrend: [48, 55, 44, 52, 47, 50, 53],
 }
 
 /**
  * How each payout source's reported payout compares with the net payout calculated from its
- * order-level report, for the same location scope and the same Mon–Sun period.
+ * order-level report, for the same location scope and the same Mon to Sun period.
  */
 export type ReconStatus = 'matched' | 'timing' | 'review'
 const reportedDifference: Partial<

@@ -188,7 +188,7 @@ export function FranchiseManagementPage() {
       <PageIntro
         eyebrow="Solutions · Franchise Management"
         title="One network. One standard. Full visibility."
-        lead="SG2 helps franchise organizations run one standard across every location: inspections, operational checklists, franchise oversight, training, employee workflows, invoicing, royalties and reporting in one connected system, instead of emails, spreadsheets and phone calls."
+        lead="In active development. These illustrative workflows show how SG2 aims to help franchise organizations run one standard across every location: inspections, operational checklists, franchise oversight, training, employee workflows, invoicing, royalties and reporting in one connected system, instead of emails, spreadsheets and phone calls."
         actions={
           <>
             <Button to="/contact?inquiry=demo">Book a Demo</Button>

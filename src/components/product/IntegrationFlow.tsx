@@ -2,16 +2,26 @@ import { StatusBadge } from '@/components/ui/StatusBadge'
 import { cn } from '@/lib/cn'
 
 const sources = [
-  { name: 'Uber Eats', how: 'Platform financial reports', badges: [['available', 'Reports']] },
-  { name: 'DoorDash', how: 'Platform financial reports', badges: [['available', 'Reports']] },
+  {
+    name: 'Uber Eats',
+    how: 'Platform financial reports',
+    badges: [['development', 'Report-based workflow']],
+  },
+  {
+    name: 'DoorDash',
+    how: 'Platform financial reports',
+    badges: [['development', 'Report-based workflow']],
+  },
   {
     name: 'Clover POS',
     how: 'Sales data via SFTP or CSV file',
     badges: [
-      ['available', 'SFTP / CSV'],
+      ['development', 'SFTP / CSV workflow'],
       ['planned', 'Direct API'],
     ],
   },
+  { name: 'Toast', how: 'Integration not verified', badges: [['planned', 'Requires discovery']] },
+  { name: 'Grubhub', how: 'Integration not verified', badges: [['planned', 'Requires discovery']] },
 ] as const
 
 const stages = [
@@ -74,10 +84,12 @@ export function IntegrationFlow({ dark = false }: { dark?: boolean }) {
         </ul>
       </div>
       <figcaption className="t-caption mt-4 max-w-3xl">
-        Platform and product names identify compatible data sources. SG2 is not affiliated with or
-        endorsed by Uber Eats, DoorDash or Clover. Direct Clover API integration is planned; Clover
-        data is ingested today through SFTP or CSV. Support for other platforms is confirmed per
-        customer.
+        Existing website documentation describes Uber Eats and DoorDash report workflows and Clover
+        SFTP / CSV ingestion. This website repository contains no integration implementation to
+        independently verify live connectivity. SG2 is not affiliated with or endorsed by Uber Eats,
+        DoorDash or Clover. Direct Clover API integration is planned; Clover report ingestion is
+        described in the existing documentation. Toast and Grubhub are unverified discovery
+        candidates, not live integrations. Scope and availability are confirmed per customer.
       </figcaption>
     </figure>
   )

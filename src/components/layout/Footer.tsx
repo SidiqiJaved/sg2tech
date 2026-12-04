@@ -47,7 +47,26 @@ export function Footer() {
           <p>
             © {company.year} {company.legalName}. All rights reserved.
           </p>
-          <p>{company.tagline}</p>
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-3">
+            <a
+              href="https://sg2tech.com/privacy-policy/"
+              className="underline underline-offset-4 hover:text-white"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="https://sg2tech.com/terms-and-conditions"
+              className="underline underline-offset-4 hover:text-white"
+            >
+              Terms of Service
+            </a>
+            <a
+              href="https://sg2tech.com/eula"
+              className="underline underline-offset-4 hover:text-white"
+            >
+              Clover App EULA
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

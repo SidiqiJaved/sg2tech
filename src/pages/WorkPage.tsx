@@ -1,4 +1,5 @@
 import { CtaBand, PageIntro } from '@/components/ui/Blocks'
+import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
@@ -45,15 +46,75 @@ export function WorkPage() {
     <>
       <PageIntro
         eyebrow="Our work"
-        title="From business challenges to working software."
+        title="Software built around the work you do."
         lead="Every solution begins with understanding the business behind it. At SG2 Technologies, we bring discovery, product thinking, engineering, testing and documentation together to develop software around practical operational needs."
       />
 
-      <Section tone="soft">
+      <Section>
         <SectionHeader
-          eyebrow="From challenge to delivery"
-          title="How a business problem becomes working software."
+          eyebrow="Restaurant software · Active development"
+          title="Restaurant Financial Intelligence"
+          lead="We are developing Financial Intelligence around the reporting and operational needs of multi-location restaurants."
         />
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="rule-tick pt-5">
+            <h3 className="t-h3">The problem we are working on</h3>
+            <p className="t-body mt-3">
+              Multi-location restaurant reporting brings together sales, platform deductions and
+              payouts from different sources. This implementation focuses on making those figures
+              easier to review alongside franchise finance workflows.
+            </p>
+          </div>
+          <div className="rule-tick pt-5">
+            <h3 className="t-h3">SG2's role</h3>
+            <p className="t-body mt-3">
+              We are developing the reporting and integration workflows, along with tools for
+              franchise management, invoicing and royalties. Each workflow needs clear financial
+              definitions and supporting records.
+            </p>
+          </div>
+        </div>
+        <dl className="mt-10 grid gap-6 md:grid-cols-3">
+          {[
+            [
+              'Current stage',
+              'Active development. We are not presenting this as a completed production rollout.',
+            ],
+            [
+              'Active development',
+              'Financial reporting, POS and delivery-platform workflows, franchise management, invoicing and royalties.',
+            ],
+            [
+              'Planned enhancements',
+              'Insights and alerts; additional integrations subject to discovery and implementation verification.',
+            ],
+          ].map(([title, detail]) => (
+            <div key={title} className="rule-tick pt-5">
+              <dt className="font-semibold">{title}</dt>
+              <dd className="t-body mt-3">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-8 rounded-lg border border-line bg-ivory p-6">
+          <h3 className="font-semibold">Results will follow verified milestones</h3>
+          <p className="t-body mt-2">
+            We will share delivery milestones and outcomes once they are verified and approved for
+            publication. We are not claiming time savings, revenue gains or financial results at
+            this stage.
+          </p>
+        </div>
+        <div className="mt-8">
+          <Button to="/solutions/financial-intelligence#walkthrough" variant="secondary">
+            Try the Illustrative Walkthrough
+          </Button>
+        </div>
+        <p className="t-caption mt-8">
+          Engagement context supplied by SG2. Product previews use synthetic data. No client
+          financial results, internal architecture, screenshots or testimonials are presented.
+        </p>
+      </Section>
+      <Section tone="soft">
+        <SectionHeader eyebrow="How we work" title="Understand the problem, then build and test." />
         <ol className="mt-14 grid gap-x-16 md:grid-cols-2">
           {stages.map(([n, t, d], i) => (
             <Reveal
@@ -102,8 +163,8 @@ export function WorkPage() {
           <div className="lg:col-span-5">
             <SectionHeader
               index="06"
-              eyebrow="Built for long-term use"
-              title="No black boxes. No unnecessary complexity."
+              eyebrow="Built to be maintained"
+              title="Software your team can understand and maintain."
             />
           </div>
           <div className="t-lead space-y-6 lg:col-span-6 lg:col-start-7">

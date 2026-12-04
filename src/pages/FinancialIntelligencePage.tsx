@@ -1,474 +1,206 @@
-import { Link } from 'react-router-dom'
+import { FinancialWalkthrough } from '@/components/product/FinancialWalkthrough'
 import { Button } from '@/components/ui/Button'
-import { CtaBand, Faq, FeatureRow, PageIntro } from '@/components/ui/Blocks'
-import { Reveal } from '@/components/ui/Reveal'
+import { CtaBand, Faq, PageIntro } from '@/components/ui/Blocks'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { IntegrationFlow } from '@/components/product/IntegrationFlow'
 import { ProductFrame } from '@/components/product/ProductFrame'
+import { IntegrationFlow } from '@/components/product/IntegrationFlow'
 import {
-  AnomalyInsightsMock,
-  AskYourDataMock,
-  ChannelMixMock,
-  DashboardMock,
+  RevenueOverviewMock,
   GrossToNetMock,
-  LocationComparisonMock,
   PayoutVisibilityMock,
   RoyaltyInvoiceMock,
-  StatementMock,
 } from '@/components/product/fiMocks'
 
-const faqs = [
-  {
-    q: 'Do I have to replace my point-of-sale system?',
-    a: (
-      <p>
-        No. The product is designed to work alongside the systems you already run, not replace them.
-      </p>
-    ),
-  },
-  {
-    q: 'Which platforms and POS systems are supported?',
-    a: (
-      <p>
-        Uber Eats and DoorDash financial reporting is supported, and Clover POS sales data is
-        ingested today through SFTP or CSV files, with a direct Clover API integration planned.
-        Support for any other platform is confirmed with you before you commit, and we will say
-        plainly if something is not supported.
-      </p>
-    ),
-  },
-  {
-    q: 'Is this an accounting system?',
-    a: (
-      <p>
-        No. It focuses on visibility into revenue, fees and payouts. It is meant to give your
-        finance team and your accountant clearer inputs, not to replace your books.
-      </p>
-    ),
-  },
-  {
-    q: 'How accurate are the numbers?',
-    a: (
-      <p>
-        Figures come from the reports and statements your platforms provide. The product shows where
-        sources disagree so a person can look into it. It does not replace review of the underlying
-        statements.
-      </p>
-    ),
-  },
-  {
-    q: 'Is AI available in Financial Intelligence?',
-    a: (
-      <p>
-        AI-Enabled Financial Intelligence is SG2’s product. Natural-language financial analysis and
-        AI anomaly detection have been developed and are being introduced through our next rollout
-        phase. They can be included in customer-specific implementations based on your requirements
-        and scope. They are not switched on for every customer today, and we confirm exactly what is
-        included before you commit.
-      </p>
-    ),
-  },
-  {
-    q: 'Does AI perform the reconciliation?',
-    a: (
-      <p>
-        Reporting, reconciliation and discrepancy identification are established capabilities of the
-        platform. AI analysis builds on that reconciled data. It supports a person’s review rather
-        than replacing it, and we do not guarantee that any particular anomaly will be detected.
-      </p>
-    ),
-  },
-  {
-    q: 'How long does onboarding take?',
-    a: (
-      <p>
-        That depends on how many locations and systems are involved. We scope it with you during the
-        demo rather than quoting a generic timeline.
-      </p>
-    ),
-  },
-]
+const capabilities = [
+  ['overview', 'Executive Overview'],
+  ['channels', 'Sales and Channels'],
+  ['reconciliation', 'Fees, Payouts, and Reconciliation'],
+  ['royalties', 'Royalties and Invoicing'],
+  ['insights', 'Insights and Alerts'],
+] as const
 
 export function FinancialIntelligencePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Solutions · AI-Enabled Financial Intelligence"
-        title="Know what your restaurants earn, not just what they sell."
-        lead="Restaurants generate financial data across point-of-sale (POS) systems, delivery platforms and direct ordering. AI-Enabled Financial Intelligence connects it, reconciles reported sales against platform fees and payouts, identifies the discrepancies, and adds natural-language analysis and AI anomaly detection on top, so your team spends less time assembling reports and more time acting on them."
+        eyebrow="Solutions · Financial Intelligence"
+        title="See sales, fees and payouts across your restaurants."
+        lead="See what each restaurant sold, what platforms deducted and what payouts they reported. Compare locations and look into numbers that do not match."
         actions={
           <>
-            <Button to="/contact?inquiry=demo">Book a Demo</Button>
-            <Button to="#workflows" variant="secondary" arrow={false}>
-              See the workflows
+            <Button to="/contact?inquiry=demo">Discuss Your Operations</Button>
+            <Button to="#overview" variant="secondary">
+              Explore the Preview
             </Button>
           </>
         }
-        footer={
-          <ul aria-label="Capabilities" className="flex flex-wrap gap-2">
-            {[
-              ['Revenue reporting', false],
-              ['Financial reconciliation', false],
-              ['Discrepancy identification', false],
-              ['Delivery platform fees and payouts', false],
-              ['Multi-location comparison', false],
-              ['Royalty calculations & franchise invoicing', false],
-              ['Natural-language analytics', true],
-              ['AI anomaly detection', true],
-            ].map(([x, ai]) => (
-              <li
-                key={String(x)}
-                className={
-                  ai
-                    ? 't-label rounded-full bg-copper-soft px-3.5 py-2 text-[0.75rem] text-copper-ink'
-                    : 't-label rounded-full border border-line px-3.5 py-2 text-[0.75rem] text-ink-soft'
-                }
-              >
-                {x}
-              </li>
-            ))}
-          </ul>
-        }
-        aside={
-          <ProductFrame title="Statement">
-            <StatementMock compact />
-          </ProductFrame>
-        }
       />
-
-      {/* THE GAP */}
-      <Section divider>
+      <div className="container-page pb-10">
+        <p className="t-caption max-w-3xl">
+          Financial Intelligence is in active development. These previews use made-up data to show
+          how the product could work. We will confirm which features and integrations are available
+          when we discuss your needs.
+        </p>
+        <nav aria-label="Financial Intelligence capabilities" className="mt-6 flex flex-wrap gap-3">
+          {capabilities.map(([id, label], i) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="rounded-full border border-line px-4 py-2 text-sm hover:border-copper-deep hover:text-copper-deep"
+            >
+              0{i + 1} · {label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <Section tone="soft" id="overview">
         <SectionHeader
           index="01"
-          eyebrow="The gap"
-          title="Sold is not the same as earned."
-          lead="A delivery order rings up at one number and is paid out at another. The difference is made of pieces that rarely appear in one report."
+          eyebrow="Executive Overview"
+          title="See how each location is doing."
+          lead="Compare gross sales, net sales after discounts and refunds, platform fees and payout trends across your locations. Use the same measures for every restaurant."
         />
-        <Reveal className="mt-14 grid gap-px border border-line bg-line md:grid-cols-4">
-          {[
-            [
-              'Gross sales',
-              'What customers paid, including items, taxes where reported, and tips.',
-            ],
-            ['Adjustments', 'Discounts, promotions, refunds, and order corrections.'],
-            ['Platform fees', 'Commissions and service or marketing charges set by each platform.'],
-            ['Net payout', 'The amount a platform reports as payable to you, and when.'],
-          ].map(([t, d], i) => (
-            <div key={t} className="bg-ivory p-7">
-              <p className="t-label text-copper-deep">{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="t-h3 mt-3">{t}</h3>
-              <p className="t-body mt-3 text-[0.95rem]">{d}</p>
-            </div>
-          ))}
-        </Reveal>
-      </Section>
-
-      {/* WORKFLOWS */}
-      <section id="workflows" className="border-t border-line pb-8">
-        <div className="container-page">
-          <div className="pt-[var(--section-y)]">
-            <SectionHeader
-              index="02"
-              eyebrow="Workflows"
-              title="Built around the questions owners and finance teams ask every week."
-            />
-          </div>
-
-          <FeatureRow
-            index="A"
-            eyebrow="Revenue intelligence"
-            title="One view of revenue across locations and channels."
-            visual={
-              <ProductFrame title="Overview">
-                <DashboardMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Compare in-store sales from your point-of-sale (POS) system with delivery and direct
-              ordering revenue by week, by location, or in total.
-            </p>
-            <p>Trends are easier to trust when every location is measured the same way.</p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="B"
-            eyebrow="Gross sales to net payout"
-            title="Explain the distance between sales and payout."
-            flip
-            visual={
-              <ProductFrame title="Gross to net">
-                <GrossToNetMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              See sales, discounts, adjustments, platform fees and net payout in a single
-              statement-style breakdown.
-            </p>
-            <p>When margin moves, you can see which line moved it.</p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="C"
-            eyebrow="Delivery platform analytics"
-            title="Consolidate platform reporting instead of logging in to each one."
-            visual={
-              <ProductFrame title="Sales by channel">
-                <ChannelMixMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Where an integration is supported, reporting from delivery platforms such as Uber Eats
-              and DoorDash can be brought into the same view as the rest of your sales.
-            </p>
-            <p>Which platforms are supported for your account is confirmed before you start.</p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="D"
-            eyebrow="Payout reconciliation"
-            title="Reconcile payouts and surface what doesn’t match."
-            flip
-            visual={
-              <ProductFrame title="Payout reconciliation">
-                <PayoutVisibilityMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Reconcile the sales reported by each source against the payouts received from each
-              platform, and identify the discrepancies.
-            </p>
-            <p>
-              Differences are identified and investigated before results are reconciled. A person
-              still decides what is an error and what is expected.
-            </p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="E"
-            eyebrow="Multi-location visibility"
-            title="Compare restaurants on the same footing."
-            visual={
-              <ProductFrame title="Location comparison">
-                <LocationComparisonMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Compare locations based on revenue, platform fees and net payouts to understand
-              financial performance beyond sales volume.
-            </p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="F"
-            eyebrow="Financial reporting"
-            title="Structured reports you can hand to a partner or an accountant."
-          >
-            <p>
-              Consistent definitions and clear breakdowns turn a pile of exports into something a
-              finance manager can review and an accountant can use.
-            </p>
-          </FeatureRow>
+        <div className="mt-10">
+          <ProductFrame title="Executive overview · Week 12 · Four synthetic locations">
+            <RevenueOverviewMock />
+          </ProductFrame>
         </div>
-      </section>
-
-      {/* ROYALTIES & FRANCHISE INVOICING */}
-      <Section tone="soft">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="min-w-0 lg:col-span-5">
-            <SectionHeader
-              index="03"
-              eyebrow="Franchise finance"
-              title="Royalty Calculations & Franchise Invoicing"
-            />
-            <div className="t-body mt-6 space-y-4">
-              <p>
-                Once sales are reported consistently, they can feed royalty calculations based on
-                the terms agreed with each franchisee, and franchise invoices can be generated from
-                the result.
-              </p>
-              <p>
-                Royalty calculations and franchise invoicing can be tailored to each organization’s
-                agreements and operational requirements, with implementation scope defined during
-                discovery.
-              </p>
-              <p>
-                For inspections, standards and wider franchise oversight, see{' '}
-                <Link
-                  to="/solutions/franchise-management"
-                  className="underline decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
-                >
-                  Franchise Management
-                </Link>
-                .
-              </p>
-            </div>
-          </div>
-          <Reveal className="min-w-0 lg:col-span-7">
-            <ProductFrame title="Royalties · Invoice preview">
-              <RoyaltyInvoiceMock />
-            </ProductFrame>
-          </Reveal>
-        </div>
+        <p className="t-caption mt-5">
+          Fixed demonstration period: Week 12, Monday to Sunday. Gross sales exclude tax and tips.
+          Net sales deduct discounts and refunds; expected payout also deducts platform fees.
+          Neither payout nor net sales represents profit. Labor, food, rent and other operating
+          costs are excluded.
+        </p>
       </Section>
-
-      {/* AI-ENABLED FINANCIAL INTELLIGENCE */}
-      <Section tone="ink">
+      <Section id="walkthrough">
         <SectionHeader
-          index="04"
-          eyebrow="AI-Enabled Financial Intelligence"
-          title="Ask your data. Catch what looks unusual."
-          lead="Natural-language analysis and AI anomaly detection, built on the reporting and reconciliation already in the platform."
+          eyebrow="Try it with sample data"
+          title="Choose a location. Review a payout."
+          lead="Use this short walkthrough to see how a finance team could investigate a difference. The controls change only the made-up data shown here."
         />
-        <div className="-mt-6">
-          <FeatureRow
-            index="G"
-            eyebrow="Natural-language analysis"
-            title="Ask your financial data a question."
-            visual={
-              <ProductFrame title="AI-Enabled Financial Intelligence · Ask">
-                <AskYourDataMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Ask in plain language why net payout moved, how locations compare or which platform is
-              driving fees, and get an answer grounded in your reconciled figures.
-            </p>
-            <p>Built on the reporting and reconciliation already in the platform.</p>
-            <p className="t-caption">
-              Illustrative experience with invented data, not a live product screenshot. AI
-              functionality is introduced through our next rollout phase and may be included in
-              customer implementations based on agreed requirements and scope.
-            </p>
-          </FeatureRow>
-
-          <FeatureRow
-            index="H"
-            eyebrow="AI anomaly detection"
-            title="Surface what looks unusual, before it becomes a surprise."
-            flip
-            visual={
-              <ProductFrame title="AI-Enabled Financial Intelligence · Insights">
-                <AnomalyInsightsMock />
-              </ProductFrame>
-            }
-          >
-            <p>
-              Unusual fee rates, refund spikes and payout gaps are surfaced for review, with the
-              context to investigate them quickly.
-            </p>
-            <p>Insights point your team to what deserves attention. A person decides what to do.</p>
-            <p className="t-caption">
-              Illustrative experience with invented data, not a live product screenshot. AI
-              functionality is introduced through our next rollout phase and may be included in
-              customer implementations based on agreed requirements and scope.
-            </p>
-          </FeatureRow>
+        <div className="mt-10">
+          <ProductFrame title="Interactive walkthrough">
+            <FinancialWalkthrough />
+          </ProductFrame>
         </div>
       </Section>
-
-      {/* SCENARIO */}
-      <Section tone="soft">
+      <Section id="channels">
         <SectionHeader
-          index="05"
-          eyebrow="A typical Monday"
-          title="From assembling reports to reading them."
-          lead="An illustrative scenario for a four-location operator."
+          index="02"
+          eyebrow="Sales and Channels"
+          title="Know where each number comes from."
+          lead="Compare sales channels while keeping the source and ingestion method visible. File-based reporting and direct API connectivity are different capabilities."
         />
-        <div className="mt-14 grid gap-px bg-line md:grid-cols-2">
-          {[
-            {
-              h: 'Before',
-              items: [
-                'Log in to each delivery platform and download last week’s statement.',
-                'Export sales from the POS for every location.',
-                'Combine everything in a spreadsheet and fix the column differences.',
-                'Notice a payout is lower than the sales reported and start searching for why.',
-              ],
-            },
-            {
-              h: 'With Financial Intelligence',
-              items: [
-                'Open one view of last week’s revenue, fees and payouts.',
-                'Compare locations on net results.',
-                'Open the payouts that don’t match and review the detail.',
-                'Spend the time on what to change.',
-              ],
-            },
-          ].map((col) => (
-            <div key={col.h} className="bg-paper p-8 sm:p-10">
-              <p className="t-label mb-6 text-copper-deep">{col.h}</p>
-              <ol className="space-y-4">
-                {col.items.map((x, i) => (
-                  <li key={x} className="flex gap-4 text-ink-soft">
-                    <span className="t-label mt-1 text-ink-mute">{i + 1}</span>
-                    {x}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* INTEGRATIONS */}
-      <Section>
-        <SectionHeader
-          index="06"
-          eyebrow="Integrations"
-          title="From source data to one financial view."
-          lead="Financial data arrives from the platforms and point-of-sale (POS) systems you already use, is structured into a single model, and surfaces as reports your team can read."
-        />
-        <div className="mt-14">
+        <div className="mt-10">
           <IntegrationFlow />
         </div>
       </Section>
-
-      {/* AUDIENCE */}
-      <Section tone="soft">
+      <Section tone="soft" id="reconciliation">
         <SectionHeader
-          index="07"
-          eyebrow="Who it is for"
-          title="Made for the people who answer for the numbers."
+          index="03"
+          eyebrow="Fees, Payouts, and Reconciliation"
+          title="Explain the gap between a sale and a payout."
+          lead="Review marketplace commissions, discounts, refunds and other deductions. Compare calculated expectations with source-reported payouts, then investigate discrepancies using supporting transaction records. A timing difference needs a different follow-up from an unexplained shortfall."
         />
-        <ul className="mt-12 grid gap-x-12 gap-y-0 sm:grid-cols-2">
-          {[
-            'Multi-location restaurant owners',
-            'Restaurant groups',
-            'Franchise operators',
-            'Finance managers',
-            'Operations directors',
-            'Owners working across several delivery platforms and POS systems',
-          ].map((x) => (
-            <li key={x} className="border-b border-ink/20 py-4 font-display text-xl tracking-tight">
-              {x}
-            </li>
-          ))}
-        </ul>
+        <div className="mt-10 grid min-w-0 gap-6 xl:grid-cols-2">
+          <ProductFrame title="Platform fee breakdown">
+            <GrossToNetMock />
+          </ProductFrame>
+          <ProductFrame title="Expected versus reported payouts">
+            <PayoutVisibilityMock />
+          </ProductFrame>
+        </div>
+        <p className="t-caption mt-5">
+          The preview uses fictional platform names and hypothetical fee rates. Reported payouts are
+          source statement amounts, not verified bank deposits. Transaction-level investigation is
+          an intended workflow; this preview does not open real transaction records.
+        </p>
       </Section>
-
-      {/* FAQ */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeader index="08" eyebrow="Questions" title="Straight answers." />
+      <Section id="royalties">
+        <div className="grid items-start gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeader
+              index="04"
+              eyebrow="Royalties and Invoicing"
+              title="Calculate royalties and review invoices."
+              lead="Calculate franchise royalties from agreed sales definitions and rates. Review invoices, financial reports and supporting transaction records together."
+            />
+            <p className="t-body mt-6">
+              Royalty calculation and invoice management are in active development. Rules,
+              adjustments, approvals and delivery are defined per engagement; the synthetic invoice
+              illustrates a workflow rather than a completed billing system.
+            </p>
+            <div className="mt-6">
+              <Button to="/solutions/franchise-management" variant="secondary">
+                Explore Franchise Management
+              </Button>
+            </div>
           </div>
-          <div className="lg:col-span-8">
-            <Faq items={faqs} />
-          </div>
+          <ProductFrame title="Illustrative royalty invoice">
+            <RoyaltyInvoiceMock />
+          </ProductFrame>
         </div>
       </Section>
-
+      <Section tone="soft" id="insights">
+        <SectionHeader
+          index="05"
+          eyebrow="Future direction · Planned"
+          title="Spot fees and payouts that need a closer look."
+          lead="We plan to help teams spot unusual fees, find missing payouts and notice changes in location performance."
+        />
+        <p className="t-body mt-6 max-w-3xl">
+          Insights and alerts are planned. They are not available in this preview. We will agree on
+          what gets flagged and how your team reviews it before building these features.
+        </p>
+      </Section>
+      <Section>
+        <SectionHeader eyebrow="Questions" title="Clear expectations from the start." />
+        <div className="mt-8">
+          <Faq
+            items={[
+              {
+                q: 'Which integrations are live?',
+                a: (
+                  <p>
+                    This website documents report-based Uber Eats and DoorDash workflows and Clover
+                    file ingestion, but does not contain their implementation. Live connectivity
+                    must be confirmed during discovery. Clover API connectivity is planned; Toast
+                    and Grubhub are unverified.
+                  </p>
+                ),
+              },
+              {
+                q: 'Does this show profit?',
+                a: (
+                  <p>
+                    No. Gross sales, deductions, expected payouts and reported payouts are separate
+                    measures. Profit requires operating costs and accounting records beyond this
+                    preview.
+                  </p>
+                ),
+              },
+              {
+                q: 'Can I use this dashboard today?',
+                a: (
+                  <p>
+                    This is an illustrative product preview. SG2 is developing the offering for
+                    restaurant operators. We confirm available workflows, implementation scope and
+                    onboarding before an engagement.
+                  </p>
+                ),
+              },
+            ]}
+          />
+        </div>
+      </Section>
       <CtaBand
-        title="See your own numbers in one view."
-        primary={{ label: 'Book a Demo', to: '/contact?inquiry=demo' }}
-        secondary={{ label: 'Franchise Management', to: '/solutions/franchise-management' }}
+        title="Make sense of your restaurant finances."
+        primary={{ label: 'Discuss Your Operations', to: '/contact?inquiry=demo' }}
+        secondary={{
+          label: 'Explore Custom Engineering',
+          to: '/services/custom-software-development',
+        }}
       />
     </>
   )

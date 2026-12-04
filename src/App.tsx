@@ -7,6 +7,7 @@ import { FinancialIntelligencePage } from '@/pages/FinancialIntelligencePage'
 import { FranchiseManagementPage } from '@/pages/FranchiseManagementPage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { TeamPage } from '@/pages/TeamPage'
 import { WorkPage } from '@/pages/WorkPage'
 
 export function App() {
@@ -18,6 +19,7 @@ export function App() {
         <Route path="solutions/franchise-management" element={<FranchiseManagementPage />} />
         <Route path="services/custom-software-development" element={<CustomSoftwarePage />} />
         <Route path="about" element={<AboutPage />} />
+        <Route path="about/team" element={<TeamPage />} />
         <Route path="work" element={<WorkPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />

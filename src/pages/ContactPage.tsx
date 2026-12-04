@@ -172,6 +172,35 @@ export function ContactPage() {
                 </a>
               </li>
             </ul>
+            <h2 className="t-label mb-6 text-copper-deep">What happens next</h2>
+            <ol className="mb-10 space-y-5">
+              {[
+                [
+                  'We read your message',
+                  'Someone at SG2 will review your inquiry and reply using the email you provide.',
+                ],
+                [
+                  'We talk through the problem',
+                  'The first conversation covers your current tools, the work you want to improve and whether SG2 is a good fit.',
+                ],
+                [
+                  'We agree on a next step',
+                  'That may be a focused product walkthrough or a discussion of scope. We confirm available features and what would need building.',
+                ],
+              ].map(([title, detail], i) => (
+                <li key={title} className="rule-tick pt-4">
+                  <p className="font-medium">
+                    {i + 1}. {title}
+                  </p>
+                  <p className="t-body mt-2 text-sm">{detail}</p>
+                </li>
+              ))}
+            </ol>
+            <h2 className="t-label mb-4 text-copper-deep">Helpful to include</h2>
+            <p className="t-body mb-10 text-sm">
+              Tell us which tools you use, how many locations or teams are involved and one task you
+              would like to make easier. A short description is enough.
+            </p>
             <h2 className="t-label mb-6 text-copper-deep">Two ways to start</h2>
             <dl className="space-y-8">
               <div className="rule-tick pt-5">
@@ -370,7 +399,14 @@ export function ContactPage() {
 
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <p className="t-caption max-w-md">
-                  We will use the details you submit only to respond to your inquiry.
+                  We will use the details you submit only to respond to your inquiry. Read our{' '}
+                  <a
+                    href="https://sg2tech.com/privacy-policy/"
+                    className="underline underline-offset-4"
+                  >
+                    Privacy Policy
+                  </a>
+                  .
                 </p>
                 <button
                   type="submit"

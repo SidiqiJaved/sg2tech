@@ -34,7 +34,7 @@ import {
 const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
 /** Currency with a true minus sign, for deductions and differences. */
 const usdSigned = (n: number) => (n < 0 ? `−${usd(-n)}` : n > 0 ? `+${usd(n)}` : usd(0))
-const deduct = (n: number) => (n === 0 ? '—' : `−${usd(n)}`)
+const deduct = (n: number) => (n === 0 ? '$0' : `−${usd(n)}`)
 const pct = (n: number, digits = 1) => `${(n * 100).toFixed(digits)}%`
 const pctSigned = (n: number) => `${n < 0 ? '−' : '+'}${Math.abs(n * 100).toFixed(1)}%`
 
@@ -553,7 +553,7 @@ export function ChannelMixMock() {
                     {pct(rate(a.gross, total.gross))}
                   </td>
                   <td className="py-2 text-right text-ink-soft">
-                    {a.fees === 0 ? '—' : pct(rate(a.fees, a.gross))}
+                    {a.fees === 0 ? '0.0%' : pct(rate(a.fees, a.gross))}
                   </td>
                 </tr>
               )

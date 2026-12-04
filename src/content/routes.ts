@@ -4,25 +4,29 @@ export interface RouteMeta {
   description: string
   /** Included in sitemap.xml */
   indexable: boolean
+  shareImage?: string
 }
 
 export const routeMeta: RouteMeta[] = [
   {
     path: '/',
+    shareImage: '/social/home.png',
     title: 'SG2 Technologies | Software Products & Engineering',
     description:
-      'SG2 builds AI-Enabled Financial Intelligence and Franchise Management software for multi-location restaurants and franchises, plus custom business applications that connect data and simplify operations.',
+      'SG2 builds Financial Intelligence and Franchise Management software for multi-location restaurants and franchises, plus custom business applications that connect data and simplify operations.',
     indexable: true,
   },
   {
     path: '/solutions/financial-intelligence',
-    title: 'AI-Enabled Financial Intelligence for Restaurants | SG2',
+    shareImage: '/social/financial-intelligence.png',
+    title: 'Financial Intelligence for Restaurants | SG2',
     description:
-      'AI-Enabled Financial Intelligence for multi-location restaurants: revenue, platform fees and payouts in one view, with reconciliation, discrepancy identification, natural-language analysis and AI anomaly detection.',
+      'Financial Intelligence for multi-location restaurants: revenue, platform fees and payouts in one view, with reporting, reconciliation workflows and location comparison.',
     indexable: true,
   },
   {
     path: '/solutions/franchise-management',
+    shareImage: '/social/franchise-management.png',
     title: 'Franchise Management Software | SG2 Technologies',
     description:
       'One system for franchise inspections, standards, training, invoicing and royalty reporting. Operational oversight for franchisors and multi-unit operators.',
@@ -30,6 +34,7 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/services/custom-software-development',
+    shareImage: '/social/engineering.png',
     title: 'Custom Software Development | SG2 Technologies',
     description:
       'Custom web applications, integrations, workflow automation and business intelligence built around how your organization actually works.',
@@ -37,20 +42,30 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/about',
+    shareImage: '/social/about.png',
     title: 'About SG2 | Software Products & Engineering',
     description:
-      'SG2 Technologies develops software products and custom business applications around real operational challenges. Our mission: to help businesses operate with greater clarity, confidence, and ease.',
+      'SG2 builds restaurant financial reporting tools and custom software. Learn why we work with growing businesses and how we approach each project.',
     indexable: true,
   },
   {
+    path: '/about/team',
+    shareImage: '/social/team.png',
+    title: 'Meet the Team | SG2 Technologies',
+    description: 'Meet the people behind SG2 Technologies. Team profiles are coming soon.',
+    indexable: false,
+  },
+  {
     path: '/work',
+    shareImage: '/social/work.png',
     title: 'Our Work | How We Deliver Software | SG2 Technologies',
     description:
-      'How SG2 Technologies designs, engineers, tests, documents and delivers software, from understanding the business to long-term maintainability.',
+      'Explore SG2’s restaurant software development and see how we plan, build and review software. Client outcomes will be shared after verification and approval.',
     indexable: true,
   },
   {
     path: '/contact',
+    shareImage: '/social/contact.png',
     title: 'Book a Demo or Discuss a Project | SG2 Technologies',
     description:
       'Request a product demonstration of SG2 Financial Intelligence or Franchise Management, or start a conversation about custom software.',

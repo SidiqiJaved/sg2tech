@@ -7,8 +7,6 @@ import { FeatureTabs, type FeatureTab } from '@/components/product/FeatureTabs'
 import { contact } from '@/content/site'
 import { InspectionChecklistMock, NetworkOverviewMock } from '@/components/product/fmMocks'
 import {
-  AnomalyInsightsMock,
-  AskYourDataMock,
   DashboardMock,
   GrossToNetMock,
   LocationComparisonMock,
@@ -58,33 +56,17 @@ const featureTabs: FeatureTab[] = [
     id: 'platforms',
     label: 'Delivery platform reporting',
     heading: 'Follow the money from order to payout',
-    body: 'Break each platform’s statement into sales, discounts, commissions and fees, so the gap between what you sold and what you keep is explained.',
+    body: 'Break each platform’s statement into sales, discounts, commissions and fees, so the gap between gross sales and reported payouts is explained.',
     frameTitle: 'Gross to net',
     visual: <GrossToNetMock />,
   },
   {
     id: 'payouts',
     label: 'Payout reconciliation',
-    heading: 'Reconcile payouts and surface discrepancies',
-    body: 'Reconcile reported sales against platform payouts and identify the discrepancies worth a closer look.',
+    heading: 'Compare payouts and investigate differences',
+    body: 'Compare expected and reported payouts, then look into any differences.',
     frameTitle: 'Payout reconciliation',
     visual: <PayoutVisibilityMock />,
-  },
-  {
-    id: 'ask',
-    label: 'Natural-language analysis',
-    heading: 'Ask your financial data a question',
-    body: 'Ask why net payout moved or which platform is driving fees, and get an answer grounded in your reconciled figures. Illustrative experience; introduced through our next rollout phase and included by agreed scope.',
-    frameTitle: 'AI-Enabled Financial Intelligence · Ask',
-    visual: <AskYourDataMock />,
-  },
-  {
-    id: 'anomalies',
-    label: 'AI anomaly detection',
-    heading: 'Surface what looks unusual',
-    body: 'Unusual fee rates, refund spikes and payout gaps are surfaced for review, so your team investigates early. Illustrative experience; introduced through our next rollout phase and included by agreed scope.',
-    frameTitle: 'AI-Enabled Financial Intelligence · Insights',
-    visual: <AnomalyInsightsMock />,
   },
   {
     id: 'locations',
@@ -132,25 +114,26 @@ export function HomePage() {
           <p className="t-label mb-8 flex items-center gap-3 text-copper-deep">
             <span aria-hidden className="h-px w-8 bg-copper" /> Software products &amp; engineering
           </p>
-          <h1 className="t-display max-w-[15ch]">
-            Complex operations. <em className="font-normal italic text-copper-deep">Clearer</em>{' '}
-            decisions.
-          </h1>
+          <h1 className="t-display max-w-[15ch]">One clear view of every restaurant dollar.</h1>
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="t-lead max-w-2xl">
-              SG2 Technologies builds AI-Enabled Financial Intelligence and custom business software
-              that connect data, reconcile reported figures, surface discrepancies and support
-              better decisions.
+              Bring sales, fees, payouts, and financial reporting together across your restaurant
+              locations.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button to="/solutions/financial-intelligence">Explore Our Solutions</Button>
+              <Button to="/solutions/financial-intelligence">Explore Financial Intelligence</Button>
               <Button to="/contact?inquiry=custom" variant="secondary">
-                Discuss a Project
+                Discuss Your Operations
               </Button>
             </div>
           </div>
         </div>
 
+        <p className="container-page mt-6 text-ink-soft">
+          SG2 builds software products and engineering solutions, currently specializing in
+          restaurant financial intelligence.{' '}
+          <TextLink to="/services/custom-software-development">Explore Custom Engineering</TextLink>
+        </p>
         <div className="container-page mt-14 lg:mt-20">
           <Reveal>
             <div className="relative overflow-hidden rounded-xl bg-ink p-4 sm:p-8 lg:p-12">
@@ -159,14 +142,9 @@ export function HomePage() {
                 className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-copper/20 blur-3xl"
               />
               <div className="relative grid gap-6 lg:grid-cols-12">
-                <div className="min-w-0 lg:col-span-8">
+                <div className="min-w-0 lg:col-span-12">
                   <ProductFrame title="Financial Intelligence · Overview">
                     <DashboardMock />
-                  </ProductFrame>
-                </div>
-                <div className="min-w-0 lg:col-span-4 lg:mt-24">
-                  <ProductFrame title="AI-Enabled Financial Intelligence · Ask">
-                    <AskYourDataMock />
                   </ProductFrame>
                 </div>
               </div>
@@ -228,17 +206,17 @@ export function HomePage() {
       <Section>
         <SectionHeader
           index="02"
-          eyebrow="Product · AI-Enabled Financial Intelligence"
-          title="Know what your restaurants earn, not just what they sell."
-          lead="Sales are the start of the story. Fees, adjustments and payout timing are where margin quietly changes. Ask questions in plain language and surface what looks unusual."
+          eyebrow="Product · Financial Intelligence"
+          title="Understand sales, deductions and payouts across every location."
+          lead="Follow gross sales through discounts, refunds and platform fees to expected payouts. Payouts are not profit; operating costs belong in your accounting records."
         />
         <div className="mt-14">
           <FeatureTabs tabs={featureTabs} />
         </div>
         <div className="rule-tick mt-14 flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[0.95rem] text-ink-soft">
-            Natural-language analysis and AI anomaly detection are introduced through our next
-            rollout phase and included in implementations by agreed scope.
+            Financial reporting, integrations, royalties and invoicing are in active development.
+            Availability is confirmed during discovery.
           </p>
           <Button to="/solutions/financial-intelligence" variant="secondary">
             See the full product
@@ -295,13 +273,13 @@ export function HomePage() {
         <SectionHeader
           index="04"
           eyebrow="Technology, security & innovation"
-          title="Intelligent analytics, built on dependable engineering."
-          lead="Connected data, reliable reconciliation and a clear path to AI-enabled analysis."
+          title="Useful reporting starts with reliable data."
+          lead="Connected data, clear financial definitions and workflows shaped around your operations."
         />
         <div className="mt-14 grid gap-px bg-line-dark lg:grid-cols-3">
           <article className="bg-ink py-8 sm:py-10 lg:p-10">
             <p className="t-label text-[#ff9a55]">Advanced data engineering</p>
-            <h3 className="t-h3 mt-4">Reliable data. More informed decisions.</h3>
+            <h3 className="t-h3 mt-4">Bring your reports together.</h3>
             <p className="t-body mt-4 text-[0.95rem]">
               Source reports and files are brought through structured pipelines into one consistent
               model, so every location and channel is measured the same way before it reaches a
@@ -323,7 +301,7 @@ export function HomePage() {
           </article>
           <article className="bg-ink py-8 sm:py-10 lg:p-10">
             <p className="t-label text-[#ff9a55]">Security &amp; data protection</p>
-            <h3 className="t-h3 mt-4">Security considered throughout the architecture.</h3>
+            <h3 className="t-h3 mt-4">Customer data needs careful handling.</h3>
             <p className="t-body mt-4 text-[0.95rem]">
               SG2 takes a security-focused approach to application architecture and data protection.
               We treat customer financial data as sensitive from the first design decision, not as
@@ -334,17 +312,17 @@ export function HomePage() {
             </p>
           </article>
           <article className="bg-ink py-8 sm:py-10 lg:p-10">
-            <p className="t-label text-[#ff9a55]">AI-Enabled Financial Intelligence</p>
-            <h3 className="t-h3 mt-4">Ask your data. Catch what looks unusual.</h3>
+            <p className="t-label text-[#ff9a55]">Future direction · Insights and alerts</p>
+            <h3 className="t-h3 mt-4">Find the numbers that need a closer look.</h3>
             <p className="t-body mt-4 text-[0.95rem]">
-              Natural-language financial analysis and AI anomaly detection, built on reconciled
-              data. Introduced through our next rollout phase and included in customer
-              implementations based on agreed requirements and scope.
+              Future enhancements may highlight unusual fees, missing payouts and location
+              performance changes. These are planned directions; automated detection and AI analysis
+              are not verified in this repository.
             </p>
             <ul className="mt-4 space-y-2 text-[0.9rem]">
               {[
-                'Natural-language financial analysis',
-                'AI anomaly detection',
+                'Unusual fee review',
+                'Missing payout investigation',
                 'Built on existing reporting and reconciliation',
               ].map((x) => (
                 <li key={x} className="flex gap-3">
@@ -365,7 +343,7 @@ export function HomePage() {
               index="05"
               eyebrow="Engineering capabilities"
               title="When off-the-shelf stops fitting, we build."
-              lead="Custom software for organizations whose needs standard tools don’t meet, delivered by the same team that builds our products. Your systems should work together. No black boxes. No unnecessary complexity."
+              lead="Custom software for organizations whose needs standard tools don’t meet, delivered by the same team that builds our products. Your systems should work together. Software your team can understand and maintain."
             />
             <div className="mt-8">
               <TextLink to="/services/custom-software-development">
