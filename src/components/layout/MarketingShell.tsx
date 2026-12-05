@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import compactLogo from '@/assets/sg2-simplified-dark.svg'
 import { company, contact } from '@/content/site'
@@ -15,39 +15,13 @@ const navLinks = [
 ] as const
 
 function useActiveSection(onHome: boolean) {
-  const [section, setSection] = useState('home')
-
-  useEffect(() => {
-    if (!onHome) return
-
-    const sections = [...navLinks].reverse().map(({ section }) => ({
-      section,
-      element: document.getElementById(section),
-    }))
-    let frame = 0
-    function update() {
-      frame = 0
-      const threshold = window.innerHeight * 0.42
-      const current = sections.find(
-        ({ element }) => element && element.getBoundingClientRect().top <= threshold,
-      )
-      setSection(current?.section ?? 'home')
-    }
-    function schedule() {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    return () => {
-      window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [onHome])
-
-  return onHome ? section : 'products'
+  const { hash } = useLocation()
+  const requestedSection = hash.slice(1)
+  return onHome && navLinks.some(({ section }) => section === requestedSection)
+    ? requestedSection
+    : onHome
+      ? 'home'
+      : 'products'
 }
 
 export function MarketingHeader({ onHome }: { onHome: boolean }) {

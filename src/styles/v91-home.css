@@ -88,7 +88,6 @@
 .v91-story-panel,
 .v91-tech-panel {
   max-width: 1248px;
-  min-height: 75svh;
   margin-inline: auto;
   padding: 120px 48px 105px;
   align-content: center;
@@ -445,28 +444,6 @@
   max-width: 720px;
 }
 
-@media (min-width: 900px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .v91-thinking[data-motion],
-  .v91-technology[data-motion] {
-    height: 135svh;
-  }
-
-  .v91-thinking[data-motion] .v91-story-panel,
-  .v91-technology[data-motion] .v91-tech-panel {
-    position: sticky;
-    top: 0;
-    min-height: 100svh;
-    padding-top: 115px;
-    padding-bottom: 75px;
-  }
-
-  .v91-technology[data-motion] .v91-tech-panel {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-}
-
 @media (max-width: 899px) {
   .v91-home-visual {
     max-width: 340px;
@@ -474,7 +451,6 @@
 
   .v91-story-panel,
   .v91-tech-panel {
-    min-height: auto;
     padding: 96px 24px;
   }
 
