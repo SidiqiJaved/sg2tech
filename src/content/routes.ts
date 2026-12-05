@@ -34,9 +34,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/',
     shareImage: '/social/home.png',
-    title: 'SG2 Technologies | Software Products & Engineering',
+    title: 'SG2 Technologies | Software, Data & Intelligence',
     description:
-      'SG2 builds Financial Intelligence and Franchise Management software for multi-location restaurants and franchises, plus custom business applications that connect data and simplify operations.',
+      'SG2 Technologies builds intelligent systems that connect information, simplify operations and enable better decisions.',
     indexable: true,
   },
   {
@@ -50,9 +50,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/solutions/franchise-management',
     shareImage: '/social/franchise-management.png',
-    title: 'Franchise Management Software | SG2 Technologies',
+    title: 'Franchise Management Solutions | SG2 Technologies',
     description:
-      'One system for franchise inspections, standards, training, invoicing and royalty reporting. Operational oversight for franchisors and multi-unit operators.',
+      'A connected approach to finance, inventory, workforce, operations and predictive intelligence for growing restaurant businesses.',
     indexable: true,
   },
   {

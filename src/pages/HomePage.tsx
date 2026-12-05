@@ -1,419 +1,250 @@
-import { Button, TextLink } from '@/components/ui/Button'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
-import { Section } from '@/components/ui/Section'
-import { SectionHeader } from '@/components/ui/SectionHeader'
-import { ProductFrame } from '@/components/product/ProductFrame'
-import { FeatureTabs, type FeatureTab } from '@/components/product/FeatureTabs'
-import { contact } from '@/content/site'
-import { InspectionChecklistMock, NetworkOverviewMock } from '@/components/product/fmMocks'
-import {
-  DashboardMock,
-  GrossToNetMock,
-  LocationComparisonMock,
-  PayoutVisibilityMock,
-  RevenueOverviewMock,
-} from '@/components/product/fiMocks'
+import { Ecosystem } from '@/components/v91/Ecosystem'
+import { HomeHeroVisual } from '@/components/v91/HomeHeroVisual'
+import { HomeThinkingVisual } from '@/components/v91/HomeThinkingVisual'
+import { useHomeMotion } from '@/components/v91/useHomeMotion'
+import '@/styles/v91-home.css'
 
-const problems = [
-  {
-    t: 'Fragmented systems',
-    d: 'Applications, reports and platforms each hold part of the picture, so nobody can say with confidence what the number is. SG2 builds the systems and integrations that bring related information together.',
-    help: [
-      ['Financial Intelligence', '/solutions/financial-intelligence'],
-      ['Integrations & automation', '/services/custom-software-development#integrations'],
-    ],
-  },
-  {
-    t: 'Financial discrepancies',
-    d: 'A restaurant reports one sales figure, while fees, adjustments and payouts tell a different story. SG2’s financial reporting and reconciliation workflows help investigate the differences.',
-    help: [['Reconciliation and discrepancy identification', '/solutions/financial-intelligence']],
-  },
-  {
-    t: 'Multi-location visibility',
-    d: 'Organizations managing multiple locations need consistent reporting, standards and oversight. SG2’s products and tailored workflows support a centralized view.',
-    help: [
-      ['Multi-location comparison', '/solutions/financial-intelligence'],
-      ['Franchise Management', '/solutions/franchise-management'],
-    ],
-  },
-  {
-    t: 'Manual operations',
-    d: 'Teams spend their time assembling reports, chasing follow-ups, reconciling figures and moving data between tools. SG2 develops software and automation to reduce unnecessary manual work.',
-    help: [['Custom software and integrations', '/services/custom-software-development']],
-  },
-] as const
+const technologyDisciplines = [
+  { name: 'Integration', detail: 'Connects the systems you rely on.' },
+  { name: 'Data', detail: 'Turns what they hold into a clear picture.' },
+  { name: 'Software', detail: 'Puts that picture to work in daily operations.' },
+  { name: 'AI', detail: 'Helps analyze, automate and support decisions where it adds real value.' },
+]
 
-const featureTabs: FeatureTab[] = [
+const expertise = [
   {
-    id: 'revenue',
-    label: 'Revenue visibility',
-    heading: 'See every sales channel in one place',
-    body: 'Gross sales, platform fees and net payout side by side, by week and by location, so a question like “how did last week go?” has one answer.',
-    frameTitle: 'Revenue overview',
-    visual: <RevenueOverviewMock />,
+    name: 'Data & Analytics',
+    detail: 'Business intelligence, reporting modernization and connected data platforms.',
   },
   {
-    id: 'platforms',
-    label: 'Delivery platform reporting',
-    heading: 'Follow the money from order to payout',
-    body: 'Break each platform’s statement into sales, discounts, commissions and fees, so the gap between gross sales and reported payouts is explained.',
-    frameTitle: 'Gross to net',
-    visual: <GrossToNetMock />,
+    name: 'Healthcare Technology',
+    detail: 'Healthcare analytics, data integration and operational visibility.',
   },
   {
-    id: 'payouts',
-    label: 'Payout reconciliation',
-    heading: 'Compare payouts and investigate differences',
-    body: 'Compare expected and reported payouts, then look into any differences.',
-    frameTitle: 'Payout reconciliation',
-    visual: <PayoutVisibilityMock />,
+    name: 'Marketing Technology',
+    detail: 'Salesforce, marketing intelligence and campaign performance.',
   },
   {
-    id: 'locations',
-    label: 'Location comparison',
-    heading: 'Compare locations on the same basis',
-    body: 'Measure each restaurant with the same definitions, so differences point to operations rather than to how the numbers were assembled.',
-    frameTitle: 'Location comparison',
-    visual: <LocationComparisonMock />,
+    name: 'Enterprise Operations',
+    detail: 'Connected workflows, process improvement and operational intelligence.',
+  },
+  {
+    name: 'Product Engineering',
+    detail: 'Product discovery, digital systems and scalable software.',
+  },
+  {
+    name: 'AI & Automation',
+    detail: 'Intelligent workflows, predictive analytics and decision support.',
   },
 ]
 
-const steps = [
-  [
-    'Discover',
-    'We learn how the business runs, where the numbers come from and who relies on them. No code yet.',
-  ],
-  [
-    'Design',
-    'We define the workflow and the screens people will use, and agree on what “done” means.',
-  ],
-  ['Build', 'Engineering in small increments that you can see and react to.'],
-  ['Integrate', 'We connect the systems you already use so people stop re-entering data.'],
-  [
-    'Improve',
-    'We improve software based on how people actually use it, making everyday workflows clearer and more effective.',
-  ],
-]
-
-const capabilities = [
-  'Web application development',
-  'API and system integrations',
-  'Cloud-backed applications',
-  'Business intelligence dashboards',
-  'Workflow automation',
-  'Data integration',
-  'Software modernization',
-]
+const solutionFocus = ['Finance', 'Inventory', 'Workforce', 'Operations', 'Predictive Intelligence']
 
 export function HomePage() {
+  const { heroRef, frameRef, svgRef, thinkingRef, technologyRef, countRef } = useHomeMotion()
+
   return (
-    <>
-      {/* HERO */}
-      <section className="relative overflow-hidden pb-20 pt-14 sm:pt-20 lg:pb-28">
-        <div className="container-page">
-          <p className="t-label mb-8 flex items-center gap-3 text-copper-deep">
-            <span aria-hidden className="h-px w-8 bg-copper" /> Software products &amp; engineering
-          </p>
-          <h1 className="t-display max-w-[15ch]">One clear view of every restaurant dollar.</h1>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <p className="t-lead max-w-2xl">
-              Bring sales, fees, payouts, and financial reporting together across your restaurant
-              locations.
+    <div className="v91-home">
+      <section id="home" ref={heroRef} className="v91-hero v91-dark" aria-labelledby="home-title">
+        <div className="v91-wrap v91-hero-grid">
+          <div>
+            <p className="v91-eyebrow v91-hero-entry">Software. Data. Intelligence.</p>
+            <h1 id="home-title" className="v91-hero-entry">
+              Engineering clarity <br />
+              from complexity.
+            </h1>
+            <p className="v91-lead v91-hero-entry">
+              We build intelligent systems that connect information, simplify operations and enable
+              better decisions.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button to="/solutions/financial-intelligence">Explore Financial Intelligence</Button>
-              <Button to="/contact?inquiry=custom" variant="secondary">
-                Discuss Your Operations
-              </Button>
+            <div className="v91-actions v91-hero-entry">
+              <Link to="#technology" className="v91-pill v91-primary">
+                Explore our technology
+              </Link>
+              <Link to="#expertise" className="v91-pill v91-secondary">
+                Our expertise
+              </Link>
             </div>
           </div>
-        </div>
-
-        <p className="container-page mt-6 text-ink-soft">
-          SG2 builds software products and engineering solutions, currently specializing in
-          restaurant financial intelligence.{' '}
-          <TextLink to="/services/custom-software-development">Explore Custom Engineering</TextLink>
-        </p>
-        <div className="container-page mt-14 lg:mt-20">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-xl bg-ink p-4 sm:p-8 lg:p-12">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-copper/20 blur-3xl"
-              />
-              <div className="relative grid gap-6 lg:grid-cols-12">
-                <div className="min-w-0 lg:col-span-12">
-                  <ProductFrame title="Financial Intelligence · Overview">
-                    <DashboardMock />
-                  </ProductFrame>
-                </div>
-              </div>
-              <p className="relative mt-5 text-[0.8rem] text-[#a9adb3]">
-                Illustrative interfaces with invented sample data.
-              </p>
-            </div>
-          </Reveal>
+          <HomeHeroVisual frameRef={frameRef} svgRef={svgRef} />
         </div>
       </section>
 
-      {/* PROBLEM */}
-      <Section tone="soft">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeader
-                index="01"
-                eyebrow="The problem we solve"
-                title={
-                  <>
-                    The data exists. <span className="text-ink-mute">It just doesn’t agree.</span>
-                  </>
-                }
-                lead="Most growing businesses are not short of information. They are short of a single, trustworthy view of it."
-              />
-            </div>
-          </div>
-          <ol className="lg:col-span-7">
-            {problems.map((p, i) => (
-              <Reveal
-                as="li"
-                key={p.t}
-                delay={i * 40}
-                className="rule-tick grid gap-2 py-7 sm:grid-cols-[3rem_1fr] sm:gap-6"
-              >
-                <span className="t-label pt-1.5 text-copper-deep">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="t-h3">{p.t}</h3>
-                  <p className="t-body mt-2 max-w-xl">{p.d}</p>
-                  <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9rem]">
-                    <span className="t-label text-[0.75rem] text-ink-mute">How SG2 helps</span>
-                    {p.help.map(([label, to]) => (
-                      <TextLink key={label} to={to}>
-                        {label}
-                      </TextLink>
-                    ))}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-      </Section>
-
-      {/* FINANCIAL INTELLIGENCE */}
-      <Section id="products">
-        <SectionHeader
-          index="02"
-          eyebrow="Product · Financial Intelligence"
-          title="Understand sales, deductions and payouts across every location."
-          lead="Follow gross sales through discounts, refunds and platform fees to expected payouts. Payouts are not profit; operating costs belong in your accounting records."
-        />
-        <div className="mt-14">
-          <FeatureTabs tabs={featureTabs} />
-        </div>
-        <div className="rule-tick mt-14 flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-[0.95rem] text-ink-soft">
-            Financial reporting, integrations, royalties and invoicing are in active development.
-            Availability is confirmed during discovery.
-          </p>
-          <Button to="/solutions/financial-intelligence" variant="secondary">
-            See the full product
-          </Button>
-        </div>
-      </Section>
-
-      {/* FRANCHISE MANAGEMENT */}
-      <Section tone="soft">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <SectionHeader
-              index="03"
-              eyebrow="Product · Franchise Management"
-              title="One network. One standard. Full visibility."
-              lead="Headquarters and every location work from the same standards, checklists and records, with solutions shaped to your network."
-            />
-            <ul className="mt-8">
-              {[
-                'Franchise oversight and reporting',
-                'Inspections and operational checklists',
-                'Training and employee management workflows',
-                'Operational follow-ups',
-                'Franchise invoicing and royalties',
-              ].map((x) => (
-                <li
-                  key={x}
-                  className="flex gap-3 border-b border-line py-3 text-[0.95rem] first:border-t"
-                >
-                  <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-copper" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <Button to="/solutions/franchise-management" variant="secondary">
-                Explore Franchise Management
-              </Button>
-            </div>
-          </div>
-          <Reveal className="grid min-w-0 gap-6 lg:col-span-7">
-            <ProductFrame title="Network overview">
-              <NetworkOverviewMock />
-            </ProductFrame>
-            <ProductFrame title="Inspection checklist">
-              <InspectionChecklistMock />
-            </ProductFrame>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* TECHNOLOGY, SECURITY & INNOVATION */}
-      <Section tone="ink">
-        <SectionHeader
-          index="04"
-          eyebrow="Technology, security & innovation"
-          title="Useful reporting starts with reliable data."
-          lead="Connected data, clear financial definitions and workflows shaped around your operations."
-        />
-        <div className="mt-14 grid gap-px bg-line-dark lg:grid-cols-3">
-          <article className="bg-ink py-8 sm:py-10 lg:p-10">
-            <p className="t-label text-[#ff9a55]">Advanced data engineering</p>
-            <h3 className="t-h3 mt-4">Bring your reports together.</h3>
-            <p className="t-body mt-4 text-[0.95rem]">
-              Source reports and files are brought through structured pipelines into one consistent
-              model, so every location and channel is measured the same way before it reaches a
-              report.
+      <section
+        id="thinking"
+        ref={thinkingRef}
+        className="v91-thinking v91-warm"
+        aria-labelledby="thinking-title"
+      >
+        <div className="v91-story-panel">
+          <div className="v91-story-copy">
+            <p className="v91-eyebrow">01 / Our Thinking</p>
+            <h2 id="thinking-title">The problem comes first. Technology follows.</h2>
+            <p className="v91-lead">
+              Before we design anything, we learn how your organization works: the people, the
+              processes and the decisions behind them. That's how we find where the complexity is,
+              what needs to change and what's worth building.
             </p>
-            <ol className="mt-6 space-y-2 text-[0.9rem]">
-              {[
-                'Ingest source data',
-                'Structure and map it',
-                'Reconcile and identify discrepancies',
-                'Report',
-              ].map((x, i) => (
-                <li key={x} className="flex gap-3">
-                  <span className="t-label mt-0.5 text-ivory/50">{i + 1}</span>
-                  {x}
+            <div className="v91-story-progress" aria-hidden="true">
+              <div className="v91-story-rail">
+                <i />
+                <b />
+                <b />
+                <b />
+              </div>
+              <span ref={countRef}>01 / 03</span>
+            </div>
+          </div>
+          <HomeThinkingVisual />
+        </div>
+      </section>
+
+      <section
+        id="technology"
+        ref={technologyRef}
+        className="v91-technology v91-light"
+        aria-labelledby="technology-title"
+      >
+        <div className="v91-tech-panel">
+          <div className="v91-tech-copy">
+            <p className="v91-eyebrow">02 / Our Technology</p>
+            <h2 id="technology-title">Connected by design.</h2>
+            <p className="v91-lead">
+              A system is only as useful as the connections inside it. We design software, data and
+              AI to work as one.
+            </p>
+          </div>
+          <div className="v91-tech-flow">
+            <div className="v91-flow-track" aria-hidden="true">
+              <i />
+            </div>
+            <ol aria-label="Connected technology disciplines">
+              {technologyDisciplines.map(({ name, detail }, index) => (
+                <li key={name} data-tech-stage className="v91-tech-stage">
+                  <span className="v91-tech-node" aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{detail}</p>
                 </li>
               ))}
             </ol>
-          </article>
-          <article className="bg-ink py-8 sm:py-10 lg:p-10">
-            <p className="t-label text-[#ff9a55]">Security &amp; data protection</p>
-            <h3 className="t-h3 mt-4">Customer data needs careful handling.</h3>
-            <p className="t-body mt-4 text-[0.95rem]">
-              SG2 takes a security-focused approach to application architecture and data protection.
-              We treat customer financial data as sensitive from the first design decision, not as
-              something added at the end.
-            </p>
-            <p className="t-caption mt-6">
-              Questions about specific safeguards are welcome at any stage of an evaluation.
-            </p>
-          </article>
-          <article className="bg-ink py-8 sm:py-10 lg:p-10">
-            <p className="t-label text-[#ff9a55]">Future direction · Insights and alerts</p>
-            <h3 className="t-h3 mt-4">Find the numbers that need a closer look.</h3>
-            <p className="t-body mt-4 text-[0.95rem]">
-              Future enhancements may highlight unusual fees, missing payouts and location
-              performance changes. These are planned directions; automated detection and AI analysis
-              are not verified in this repository.
-            </p>
-            <ul className="mt-4 space-y-2 text-[0.9rem]">
-              {[
-                'Unusual fee review',
-                'Missing payout investigation',
-                'Built on existing reporting and reconciliation',
-              ].map((x) => (
-                <li key={x} className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 h-px w-4 shrink-0 bg-copper" />
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
-      </Section>
-
-      {/* CUSTOM SOFTWARE */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <SectionHeader
-              index="05"
-              eyebrow="Engineering capabilities"
-              title="When off-the-shelf stops fitting, we build."
-              lead="Custom software for organizations whose needs standard tools don’t meet, delivered by the same team that builds our products. Your systems should work together. Software your team can understand and maintain."
-            />
-            <div className="mt-8">
-              <TextLink to="/services/custom-software-development">
-                Custom software development
-              </TextLink>
-            </div>
           </div>
-          <ul className="lg:col-span-5 lg:col-start-8">
-            {capabilities.map((c) => (
-              <li
-                key={c}
-                className="flex items-baseline gap-4 border-b border-ink/20 py-4 font-display text-xl tracking-tight first:border-t"
-              >
-                <span
-                  aria-hidden
-                  className="h-1.5 w-1.5 shrink-0 translate-y-[-3px] rounded-full bg-copper-deep"
-                />
-                {c}
-              </li>
-            ))}
-          </ul>
         </div>
-      </Section>
+      </section>
 
-      {/* HOW WE WORK */}
-      <Section divider>
-        <SectionHeader
-          index="06"
-          eyebrow="How we work"
-          title="We start with the business, not the code."
-          lead="Every engagement and every product decision follows the same five steps."
-        />
-        <ol className="mt-16 grid gap-0 md:grid-cols-5">
-          {steps.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={i * 70} className="rule-tick py-6 md:pr-6">
-              <span className="t-label text-copper-deep">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="t-h3 mt-3">{t}</h3>
-              <p className="t-body mt-3 text-[0.95rem]">{d}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </Section>
-
-      {/* FINAL CTA */}
-      <section className="on-dark bg-ink py-24 text-ivory sm:py-32">
-        <div className="container-page">
-          <Reveal>
-            <h2 className="t-h1 max-w-4xl">Let’s build something that works for your business.</h2>
-            <p className="mt-8 text-lg text-ivory/80">
-              <a href={contact.emailHref} className="underline underline-offset-4">
-                {contact.email}
-              </a>
-              <span aria-hidden className="mx-3 opacity-50">
-                ·
-              </span>
-              <a href={contact.phoneHref} className="underline underline-offset-4">
-                {contact.phone}
-              </a>
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button to="/contact?inquiry=demo" variant="copper">
-                Book a Demo
-              </Button>
-              <Button to="/contact?inquiry=custom" variant="ghost-dark">
-                Discuss a Custom Project
-              </Button>
+      <section
+        id="expertise"
+        className="v91-section v91-home-section v91-dark"
+        aria-labelledby="expertise-title"
+      >
+        <div className="v91-wrap">
+          <Reveal className="v91-expertise-head">
+            <div>
+              <p className="v91-eyebrow">03 / Our Expertise</p>
+              <h2 id="expertise-title">Intelligence across industries.</h2>
             </div>
+            <div>
+              <p className="v91-lead">
+                We bring together expertise in data, software and enterprise technology to address
+                complex challenges across industries.
+              </p>
+              <p className="v91-expertise-basis">
+                Our perspective is grounded in our founder’s experience in enterprise analytics,
+                healthcare and marketing technology.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal className="v91-expertise-grid">
+            {expertise.map(({ name, detail }, index) => (
+              <article key={name} className="v91-expertise-item">
+                <span aria-hidden="true">0{index + 1}</span>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{detail}</p>
+                </div>
+              </article>
+            ))}
           </Reveal>
         </div>
       </section>
-    </>
+
+      <section
+        id="products"
+        className="v91-section v91-home-section v91-warm"
+        aria-labelledby="products-title"
+      >
+        <div className="v91-wrap">
+          <Reveal className="v91-product-intro">
+            <p className="v91-eyebrow">04 / Our Products</p>
+            <h2 id="products-title">Technology made tangible.</h2>
+            <p className="v91-lead">
+              We turn our understanding of complex business problems into connected products and
+              platforms.
+            </p>
+          </Reveal>
+          <Reveal className="v91-product-showcase">
+            <div>
+              <p className="v91-product-kicker">Featured industry solution</p>
+              <h3>Franchise Management Solutions</h3>
+              <p className="v91-product-summary">
+                Connecting finance, people and operations across growing restaurant businesses.
+              </p>
+              <ul className="v91-product-tags" aria-label="Solution focus">
+                {solutionFocus.map((label) => (
+                  <li key={label}>{label}</li>
+                ))}
+              </ul>
+              <div className="v91-actions">
+                <Link className="v91-pill v91-product-cta" to="/solutions/franchise-management">
+                  Explore franchise solutions{' '}
+                  <ArrowUpRight className="ml-1 size-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <Ecosystem tone="light" />
+          </Reveal>
+        </div>
+      </section>
+
+      <section
+        id="purpose"
+        className="v91-section v91-home-section v91-purpose v91-light"
+        aria-labelledby="purpose-title"
+      >
+        <Reveal className="v91-wrap">
+          <p className="v91-eyebrow">05 / Our Purpose</p>
+          <h2 id="purpose-title">Measured by what it makes possible.</h2>
+          <p className="v91-lead">
+            The value of technology lies not in its sophistication, but in what it enables people
+            and organizations to do.
+          </p>
+        </Reveal>
+      </section>
+
+      <section
+        id="contact"
+        className="v91-section v91-home-section v91-home-contact v91-dark"
+        aria-labelledby="contact-title"
+      >
+        <Reveal className="v91-wrap">
+          <p className="v91-eyebrow">Start a conversation</p>
+          <h2 id="contact-title">What are you trying to solve?</h2>
+          <p className="v91-lead">
+            Tell us what isn't working, what could work better or what you want to make possible.
+            You don't need a finished brief.
+          </p>
+          <div className="v91-actions">
+            <Link to="/contact" className="v91-pill v91-primary">
+              Start a conversation{' '}
+              <ArrowUpRight className="ml-1 size-4 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </div>
   )
 }

@@ -23,21 +23,23 @@ const orgJsonLd = {
   name: 'SG2 Technologies, LLC',
   url: SITE_URL,
   description:
-    'Software products and engineering: restaurant Financial Intelligence and franchise management software, plus custom business applications.',
+    'SG2 Technologies builds intelligent systems that connect information, simplify operations and enable better decisions.',
 }
 
 function head(meta, { home = false } = {}) {
   const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
+  const robots = NOINDEX ? 'noindex,nofollow' : meta.indexable ? '' : 'noindex'
+  const canonical = meta.indexable && !NOINDEX && meta.path !== '/404'
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
-    meta.indexable && !NOINDEX ? '' : '<meta name="robots" content="noindex" />',
-    meta.indexable && !NOINDEX ? `<link rel="canonical" href="${url}" />` : '',
+    robots ? `<meta name="robots" content="${robots}" />` : '',
+    canonical ? `<link rel="canonical" href="${url}" />` : '',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="SG2 Technologies" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
-    meta.indexable && !NOINDEX ? `<meta property="og:url" content="${url}" />` : '',
+    canonical ? `<meta property="og:url" content="${url}" />` : '',
     `<meta property="og:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,

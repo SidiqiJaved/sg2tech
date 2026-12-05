@@ -16,7 +16,7 @@ export function usePageMeta(pathname: string) {
       element.content = value
     }
     document.title = meta.title
-    const url = SITE_URL + (meta.canonicalPath ?? meta.path)
+    const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
     const image = SITE_URL + (meta.shareImage ?? '/social/home.png')
     setMeta('name', 'description', meta.description)
     for (const [key, value] of Object.entries({
@@ -35,12 +35,12 @@ export function usePageMeta(pathname: string) {
       image,
     }))
       setMeta('name', `twitter:${key}`, value)
-    const robots = document.head.querySelector('meta[name="robots"]')
-    const staging = import.meta.env.VITE_NOINDEX === 'true'
-    if (!meta.indexable || staging) setMeta('name', 'robots', 'noindex')
-    else robots?.remove()
+    const preview = import.meta.env.DEV || import.meta.env.VITE_NOINDEX === 'true'
+    if (preview) setMeta('name', 'robots', 'noindex,nofollow')
+    else if (!meta.indexable) setMeta('name', 'robots', 'noindex')
+    else document.head.querySelector('meta[name="robots"]')?.remove()
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (meta.indexable && !staging) {
+    if (meta.indexable && !preview) {
       if (!canonical) {
         canonical = document.createElement('link')
         canonical.rel = 'canonical'
