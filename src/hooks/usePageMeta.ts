@@ -19,8 +19,9 @@ export function usePageMeta(pathname: string) {
       }
       element.setAttribute('content', value)
     }
-    const noindex = !meta.indexable || import.meta.env.VITE_NOINDEX === 'true'
-    if (noindex) setMeta('name', 'robots', 'noindex')
+    const preview = import.meta.env.DEV || import.meta.env.VITE_NOINDEX === 'true'
+    if (preview) setMeta('name', 'robots', 'noindex,nofollow')
+    else if (!meta.indexable) setMeta('name', 'robots', 'noindex')
     else document.head.querySelector('meta[name="robots"]')?.remove()
     const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')

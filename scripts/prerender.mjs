@@ -23,15 +23,16 @@ const orgJsonLd = {
   name: 'SG2 Technologies, LLC',
   url: SITE_URL,
   description:
-    'Software products and engineering: AI-Enabled Financial Intelligence and franchise management software, plus custom business applications.',
+    'SG2 Technologies builds intelligent systems that connect information, simplify operations and enable better decisions.',
 }
 
 function head(meta, { home = false } = {}) {
   const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
+  const robots = NOINDEX ? 'noindex,nofollow' : meta.indexable ? '' : 'noindex'
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
-    meta.indexable && !NOINDEX ? '' : '<meta name="robots" content="noindex" />',
+    robots ? `<meta name="robots" content="${robots}" />` : '',
     meta.path !== '/404' ? `<link rel="canonical" href="${url}" />` : '',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="SG2 Technologies" />`,
