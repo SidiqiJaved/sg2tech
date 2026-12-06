@@ -1,9 +1,9 @@
 // Static generation: renders every route to HTML, injects per-page <head> tags,
 // writes sitemap.xml and the 404 page. Runs after `build:client` and `build:server`.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { formsEnabled, isProduction } from './deploy-env.mjs'
+import { formsEnabled, isProduction, previewTools } from './deploy-env.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
@@ -130,6 +130,17 @@ await writeFile(
 )
 
 await rm(serverDir, { recursive: true, force: true })
+
+// A production-context build must contain no trace of the design-review palette switcher.
+if (!previewTools()) {
+  for (const file of await readdir(dist, { recursive: true })) {
+    if (!/\.(js|css|html)$/.test(file)) continue
+    if (/sg2-palette|data-palette/.test(await readFile(join(dist, file), 'utf8'))) {
+      console.error(`Production build blocked, preview palette code found in ${file}`)
+      process.exit(1)
+    }
+  }
+}
 if (PRODUCTION && placeholders.length && !ALLOW_PLACEHOLDERS) {
   console.error(`Production build blocked, content still missing:\n  ${placeholders.join('\n  ')}`)
   process.exit(1)

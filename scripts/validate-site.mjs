@@ -126,7 +126,8 @@ for (const [route, html] of pages) {
 // Colour values live in the token file only.
 for (const entry of await readdir('src', { recursive: true })) {
   const file = entry.replaceAll('\\', '/')
-  if (!/\.(tsx?|css)$/.test(file) || file === 'styles/tokens.css') continue
+  if (!/\.(tsx?|css)$/.test(file) || ['styles/tokens.css', 'preview/palettes.css'].includes(file))
+    continue
   const source = await readFile(join('src', file), 'utf8')
   assert.doesNotMatch(
     source,

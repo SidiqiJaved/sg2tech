@@ -132,9 +132,6 @@ body {
 .on-dark :focus-visible {
   outline-color: var(--color-accent-lift);
 }
-.on-dark .light-surface :focus-visible {
-  outline-color: var(--color-fg);
-}
 main:focus {
   outline: none;
 }
@@ -185,24 +182,11 @@ main:focus {
   border-color: var(--color-edge-dark);
 }
 
-/* Light product frames placed inside charcoal sections keep light-surface text colors. */
-.on-dark .light-surface .t-caption {
-  color: var(--color-fg-muted);
-}
-.on-dark .light-surface .t-body {
-  color: var(--color-fg-soft);
-}
-.on-dark .light-surface .text-accent-text {
-  color: var(--color-accent-text);
-}
-
 /* ---------- Logo: the variant follows the background ---------- */
-img.logo-for-dark,
-.on-dark .light-surface img.logo-for-dark {
+img.logo-for-dark {
   display: none;
 }
-img.logo-for-light,
-.on-dark .light-surface img.logo-for-light {
+img.logo-for-light {
   display: block;
 }
 .on-dark img.logo-for-dark {

@@ -102,6 +102,13 @@ Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
 Security headers (CSP, frame denial, referrer policy, HSTS) and asset caching are defined in `public/_headers`. There is no analytics, tracking script, cookie or third-party request. If analytics is added later, update the CSP and add a privacy notice.
 
+## Palette review (temporary)
+
+Deploy previews, branch deploys and local builds show a switcher, also reachable with
+`?palette=current|navy|graphite|light`. It lives in `src/preview/`. Netlify production-context
+builds drop it at compile time, and `scripts/prerender.mjs` fails the build if any trace remains.
+Delete `src/preview/`, the import in `src/main.tsx` and the guard once a palette is chosen.
+
 ## Indexing
 
 Only the Netlify production deploy of `https://sg2tech.com` is indexable. Every other build gets

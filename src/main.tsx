@@ -16,6 +16,10 @@ const app = (
   </StrictMode>
 )
 
+// Design-review palettes. The condition is a build-time constant, so production drops the import.
+if (import.meta.env.VITE_PREVIEW_TOOLS === 'true')
+  void import('./preview/palette').then((m) => m.startPaletteSwitcher())
+
 // Production pages are prerendered, so hydrate. In `vite dev` the root is empty.
 if (container.childElementCount > 0) hydrateRoot(container, app)
 else createRoot(container).render(app)
