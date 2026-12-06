@@ -170,24 +170,6 @@ main:focus {
 }
 
 /* ---------- Motion ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible='true'] {
-  opacity: 1;
-  transform: none;
-}
-/* Without JS, content must stay visible. */
-.no-js .reveal {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html:focus-within {
     scroll-behavior: auto;
@@ -198,10 +180,6 @@ main:focus {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -272,13 +250,6 @@ main:focus {
     grid-template-columns: 1fr 1.2fr;
     align-items: start;
     gap: 3rem;
-  }
-}
-@media (max-width: 39.999rem) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 }
 

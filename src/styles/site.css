@@ -194,23 +194,6 @@
   fill: #ff8a4d;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-entry {
-    animation: rise 0.8s var(--ease-out-expo) both;
-    animation-delay: var(--delay, 0s);
-  }
-}
-@keyframes rise {
-  from {
-    transform: translateY(16px);
-    opacity: 0.001;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
 /* ---------- Expertise: three stages joined by one spine ---------- */
 .pillar-stage {
   display: grid;
