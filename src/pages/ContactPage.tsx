@@ -23,7 +23,7 @@ const encode = (d: FormData) =>
   new URLSearchParams(Array.from(d.entries()).map(([k, v]) => [k, String(v)])).toString()
 
 const inputCls =
-  'mt-2 block w-full rounded-none border border-fg/40 bg-page px-4 py-3.5 text-base text-fg placeholder:text-fg-muted/70 focus:border-fg aria-[invalid=true]:border-danger'
+  'mt-2 block w-full rounded-none border border-fg/50 bg-page px-4 py-3.5 text-base text-fg placeholder:text-fg-muted/70 focus:border-fg aria-[invalid=true]:border-danger'
 
 function Field({
   id,
