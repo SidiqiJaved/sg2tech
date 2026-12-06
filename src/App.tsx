@@ -2,19 +2,19 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
-import { CustomSoftwarePage } from '@/pages/CustomSoftwarePage'
 import { FinancialIntelligencePage } from '@/pages/FinancialIntelligencePage'
 import { FranchiseManagementPage } from '@/pages/FranchiseManagementPage'
 import { HomePage } from '@/pages/HomePage'
 import { IndustriesPage } from '@/pages/IndustriesPage'
-import { MarketingIntelligencePage } from '@/pages/MarketingIntelligencePage'
+import { SolutionPage } from '@/pages/SolutionPage'
+import { SolutionsPage } from '@/pages/SolutionsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { TeamPage } from '@/pages/TeamPage'
 import { WorkPage } from '@/pages/WorkPage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsPage } from '@/pages/LegalPages'
 import { CloverEulaPage } from '@/pages/CloverLegalPages'
-import { ExpertisePage, SolutionsPage, TechnologyPage } from '@/pages/ArchitecturePages'
+import { ExpertisePage, TechnologyPage } from '@/pages/ArchitecturePages'
 import { ExpertiseDetailPage } from '@/pages/ExpertiseDetailPage'
 
 function PrivacyPolicyRedirect() {
@@ -34,10 +34,25 @@ export function App() {
         <Route path="expertise/intelligence" element={<ExpertiseDetailPage id="intelligence" />} />
         <Route path="industries" element={<IndustriesPage />} />
         <Route path="solutions" element={<SolutionsPage />} />
-        <Route path="solutions/marketing-intelligence" element={<MarketingIntelligencePage />} />
+        <Route
+          path="solutions/enterprise-modernization"
+          element={<SolutionPage key="modernization" id="modernization" />}
+        />
+        <Route
+          path="solutions/marketing-intelligence"
+          element={<SolutionPage key="marketing" id="marketing" />}
+        />
+        <Route
+          path="solutions/custom-software-integration"
+          element={<SolutionPage key="custom" id="custom" />}
+        />
+        <Route path="solutions/ai-workflows" element={<SolutionPage key="ai" id="ai" />} />
         <Route path="solutions/financial-intelligence" element={<FinancialIntelligencePage />} />
         <Route path="solutions/franchise-management" element={<FranchiseManagementPage />} />
-        <Route path="services/custom-software-development" element={<CustomSoftwarePage />} />
+        <Route
+          path="services/custom-software-development"
+          element={<SolutionPage key="custom-old" id="custom" />}
+        />
         <Route path="about" element={<AboutPage />} />
         <Route path="about/team" element={<TeamPage />} />
         <Route path="work" element={<WorkPage />} />

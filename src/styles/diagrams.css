@@ -31,6 +31,16 @@
   stroke: #ff5900;
   stroke-width: 1.6;
 }
+.dg-gate {
+  fill: #fff;
+  stroke: #ff5900;
+  stroke-width: 2;
+}
+.dg-gate-person {
+  fill: none;
+  stroke: #171717;
+  stroke-width: 2;
+}
 .dg-bit {
   fill: #7b7e85;
 }

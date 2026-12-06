@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react'
-import { pillars, type PillarId } from '@/content/expertise'
 import { useDiagramMotion } from './motion'
 import { Signal } from './Signal'
 
@@ -237,6 +236,9 @@ function Intelligence() {
       ))}
       <circle cx={374} cy={170} r={13} className="dg-core" />
       <circle cx={374} cy={170} r={4.5} className="dg-hot" />
+      <circle cx={418} cy={170} r={15} className="dg-gate" />
+      <circle cx={418} cy={165} r={4} className="dg-gate-person" />
+      <path d="M410 179 a8 7 0 0 1 16 0" className="dg-gate-person" />
       {actions.map((y) => (
         <g key={y}>
           <rect
@@ -259,24 +261,40 @@ function Intelligence() {
 
 const diagrams = { software: Software, data: Data, intelligence: Intelligence }
 
-export function PillarDiagram({ id }: { id: PillarId }) {
+const captions = {
+  software: {
+    from: 'Separate applications',
+    to: 'One connected system',
+    label:
+      'Independent system modules move into place and connect through a shared core, with signals travelling between them.',
+  },
+  data: {
+    from: 'Legacy reporting',
+    to: 'One current platform',
+    label:
+      'Scattered points of information stream together into ordered layers, where a pattern becomes visible.',
+  },
+  intelligence: {
+    from: 'Structured information',
+    to: 'Actions a person approves',
+    label:
+      'Structured information passes through processing layers to a suggested action. A person approves it before it is carried out, and the result feeds back.',
+  },
+}
+
+export function PillarDiagram({ id }: { id: keyof typeof captions }) {
   const ref = useDiagramMotion<HTMLElement>()
-  const pillar = pillars.find((item) => item.id === id)!
+  const caption = captions[id]
   const Drawing = diagrams[id]
   return (
     <figure ref={ref}>
-      <svg
-        className="dg"
-        viewBox="0 0 560 356"
-        role="img"
-        aria-label={`${pillar.name}: ${pillar.visual}`}
-      >
+      <svg className="dg" viewBox="0 0 560 356" role="img" aria-label={caption.label}>
         <Drawing />
       </svg>
       <figcaption className="dg-caption">
-        <span>{pillar.from}</span>
+        <span>{caption.from}</span>
         <i aria-hidden />
-        <span>{pillar.to}</span>
+        <span>{caption.to}</span>
       </figcaption>
     </figure>
   )

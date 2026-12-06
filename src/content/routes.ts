@@ -85,18 +85,40 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
   {
-    path: '/solutions/marketing-intelligence',
-    shareImage: '/social/marketing-intelligence.png',
-    title: 'Marketing Intelligence Solutions | SG2 Technologies',
-    description:
-      'Connect fragmented marketing data, consolidate campaign performance and engineer reporting that shows what your marketing achieves.',
-    indexable: true,
-  },
-  {
     path: '/solutions',
     title: 'Solutions | SG2 Technologies',
     description:
-      'Franchise management, marketing, financial and operational intelligence, connected business systems and custom technology solutions.',
+      'Enterprise modernization, marketing intelligence, custom software and integration, and AI and agentic workflows from SG2 Technologies.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/enterprise-modernization',
+    title: 'Enterprise Modernization | SG2 Technologies',
+    description:
+      'Modernize legacy applications, reporting, data platforms and manual workflows, including Tableau to Power BI migration.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/marketing-intelligence',
+    shareImage: '/social/marketing-intelligence.png',
+    title: 'Marketing Intelligence | SG2 Technologies',
+    description:
+      'Unified campaign and channel measurement with Salesforce Marketing Cloud Intelligence, Power BI and marketing analytics.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/custom-software-integration',
+    shareImage: '/social/engineering.png',
+    title: 'Custom Software & Integration | SG2 Technologies',
+    description:
+      'Custom software engineering, enterprise product development, connected business systems and system integrations.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/ai-workflows',
+    title: 'AI & Agentic Workflows | SG2 Technologies',
+    description:
+      'AI agents, agentic workflows, knowledge retrieval and decision support designed around your processes, with people approving the key steps.',
     indexable: true,
   },
   {
@@ -117,11 +139,9 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/services/custom-software-development',
-    shareImage: '/social/engineering.png',
-    title: 'Custom Software Development | SG2 Technologies',
-    description:
-      'Custom web applications, integrations, workflow automation and business intelligence built around how your organization actually works.',
-    indexable: true,
+    title: 'Custom Software & Integration | SG2 Technologies',
+    description: 'Moved to Custom Software and Integration.',
+    indexable: false,
   },
   {
     path: '/about',
