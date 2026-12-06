@@ -107,4 +107,20 @@ for (const [route, html] of pages) {
     `${route}: footer policy links`,
   )
 }
+// No development-status wording on marketing pages, and no unlisted modules on the product page.
+const status =
+  /\b(in development|active development|coming soon|planned|future|not built|roadmap|explore with you|directions|beta|pilot)\b/i
+const unlisted =
+  /workforce|inventory|inspections?|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
+for (const [route, html] of pages) {
+  if (['/privacy-policy', '/terms-and-conditions', '/eula'].includes(route)) continue
+  // Keep markup (alt text, labels, meta) and JSON-LD; drop other scripts and inline styles.
+  const copy = html.replace(
+    /<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,
+    ' ',
+  )
+  assert.doesNotMatch(copy, status, `${route}: development-status wording`)
+  if (route.startsWith('/products/'))
+    assert.doesNotMatch(copy, unlisted, `${route}: module that is not listed`)
+}
 console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)
