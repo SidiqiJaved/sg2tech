@@ -60,7 +60,7 @@ function Field({
 
 export function ContactPage() {
   const [params] = useSearchParams()
-  const [inquiry, setInquiry] = useState<Inquiry>('demo')
+  const [inquiry, setInquiry] = useState<Inquiry>('custom')
   const [product, setProduct] = useState<Product>('')
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Errors>({})
@@ -73,7 +73,7 @@ export function ContactPage() {
   // Read the query after hydration so server and client markup match.
   useEffect(() => {
     const q = params.get('inquiry')
-    setInquiry(q === 'custom' ? 'custom' : 'demo')
+    setInquiry(q === 'demo' || (!q && params.get('product')) ? 'demo' : 'custom')
     const selected = params.get('product')
     setProduct(
       selected === 'financial-intelligence' ||
@@ -101,9 +101,10 @@ export function ContactPage() {
       formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
-    // Spam: only bots fill the hidden honeypot field. Drop silently.
+    // Spam: the hidden field should stay empty. Never claim success for a dropped message,
+    // because browser autofill can occasionally fill it for a real visitor.
     if (data.get('bot-field')) {
-      setStatus('sent')
+      setStatus('error')
       return
     }
     if (!FORMS_ENABLED) {
@@ -117,6 +118,7 @@ export function ContactPage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encode(recordSmsConsent(data, new Date().toISOString())),
+        signal: AbortSignal.timeout(15000),
       })
       if (!res.ok) throw new Error(String(res.status))
       setSentTo({
@@ -140,11 +142,13 @@ export function ContactPage() {
     <>
       <PageIntro
         eyebrow="Contact"
-        title={inquiry === 'demo' ? 'Request a demo.' : 'Discuss a project.'}
-        lead="Tell us a little about your business. We’ll reply to arrange the next step."
+        title={
+          inquiry === 'demo' ? 'Request a product demo.' : 'What challenge are you trying to solve?'
+        }
+        lead="Tell us a little about your organization. We will read it and reply to arrange a conversation. You do not need a finished brief."
       />
 
-      <section className="pb-24 sm:pb-32">
+      <div className="py-14 sm:py-20">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="min-w-0 lg:col-span-7 lg:row-start-1">
             <div ref={summaryRef} tabIndex={-1} aria-live="polite" className="outline-none">
@@ -173,8 +177,12 @@ export function ContactPage() {
                 >
                   <CircleAlert aria-hidden className="mt-0.5 shrink-0" size={20} />
                   <p>
-                    <strong>We could not send your message.</strong> Please try again or contact us
-                    by email.
+                    <strong>We could not send your message.</strong> Please try again, or email us
+                    at{' '}
+                    <a className="underline" href={contact.emailHref}>
+                      {contact.email}
+                    </a>
+                    .
                   </p>
                 </div>
               )}
@@ -185,8 +193,12 @@ export function ContactPage() {
                 >
                   <CircleAlert aria-hidden className="mt-0.5 shrink-0" size={20} />
                   <p>
-                    <strong>Message not sent.</strong> Form delivery is not connected on this
-                    preview site yet, so your details were not transmitted anywhere.
+                    <strong>Message not sent.</strong> Online submission is switched off in this
+                    environment, so your details were not transmitted. Email{' '}
+                    <a className="underline" href={contact.emailHref}>
+                      {contact.email}
+                    </a>{' '}
+                    instead.
                   </p>
                 </div>
               )}
@@ -216,7 +228,7 @@ export function ContactPage() {
               <input type="hidden" name="sms-consent-version" value={smsConsentVersion} />
               <input type="hidden" name="sms-consent-disclosure" value={smsConsentDisclosure} />
               <input type="hidden" name="sms-consent-at" value="" />
-              <p className="sr-only" aria-hidden>
+              <p hidden>
                 <label>
                   Leave this field empty <input name="bot-field" tabIndex={-1} autoComplete="off" />
                 </label>
@@ -227,8 +239,8 @@ export function ContactPage() {
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {(
                     [
-                      ['demo', 'Product demo'],
-                      ['custom', 'Custom project'],
+                      ['custom', 'A business challenge or project'],
+                      ['demo', 'A product demo'],
                     ] as const
                   ).map(([v, l]) => (
                     <label
@@ -257,7 +269,7 @@ export function ContactPage() {
               </fieldset>
 
               <div hidden={inquiry !== 'demo'}>
-                <Field id="product" label="Which product? (optional)">
+                <Field id="product" label="Which solution? (optional)">
                   <select
                     id="product"
                     name="product"
@@ -266,10 +278,10 @@ export function ContactPage() {
                     onChange={(event) => setProduct(event.target.value as Product)}
                     className={inputCls}
                   >
-                    <option value="">Not sure yet</option>
+                    <option value="">Help me choose</option>
                     <option value="financial-intelligence">Financial Intelligence</option>
                     <option value="franchise-management">Franchise Management</option>
-                    <option value="both">Both products</option>
+                    <option value="both">Both</option>
                   </select>
                 </Field>
               </div>
@@ -353,7 +365,7 @@ export function ContactPage() {
                 label={
                   inquiry === 'demo'
                     ? 'What would you like to see? (optional)'
-                    : 'What do you need to build?'
+                    : 'What are you trying to solve?'
                 }
                 error={errors.message}
                 hint="A few sentences is plenty. Please do not include passwords or financial account numbers."
@@ -405,13 +417,13 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-copper px-8 py-4 font-medium text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control bg-copper px-8 py-4 font-bold text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-wait disabled:opacity-60"
                 >
                   {status === 'sending'
                     ? 'Sending…'
                     : inquiry === 'demo'
                       ? 'Request a demo'
-                      : 'Send project inquiry'}
+                      : 'Send message'}
                 </button>
               </div>
             </form>
@@ -441,7 +453,7 @@ export function ContactPage() {
                 <span className="t-label block text-ink-mute">Email</span>
                 <a
                   href={contact.emailHref}
-                  className="font-display text-2xl tracking-tight underline decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
+                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
                 >
                   {contact.email}
                 </a>
@@ -450,7 +462,7 @@ export function ContactPage() {
                 <span className="t-label block text-ink-mute">Phone</span>
                 <a
                   href={contact.phoneHref}
-                  className="font-display text-2xl tracking-tight underline decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
+                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
                 >
                   {contact.phone}
                 </a>
@@ -488,22 +500,23 @@ export function ContactPage() {
             <h2 className="t-label mb-6 text-copper-deep">Two ways to start</h2>
             <dl className="space-y-8">
               <div className="rule-tick pt-5">
+                <dt className="t-h3">A business challenge</dt>
+                <dd className="t-body mt-2 text-[0.95rem]">
+                  For organizations that need systems connected, information made clearer or
+                  software built around how they work.
+                </dd>
+              </div>
+              <div className="rule-tick pt-5">
                 <dt className="t-h3">Product demonstration</dt>
                 <dd className="t-body mt-2 text-[0.95rem]">
                   For multi-location restaurants and franchises interested in Financial Intelligence
                   or Franchise Management.
                 </dd>
               </div>
-              <div className="rule-tick pt-5">
-                <dt className="t-h3">Custom software consultation</dt>
-                <dd className="t-body mt-2 text-[0.95rem]">
-                  For organizations that need an application, integration or automation built.
-                </dd>
-              </div>
             </dl>
           </aside>
         </div>
-      </section>
+      </div>
     </>
   )
 }

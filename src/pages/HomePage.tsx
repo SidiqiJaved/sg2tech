@@ -1,207 +1,188 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
+import { ApproachPath } from '@/components/diagrams/ApproachPath'
+import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
+import { Converge } from '@/components/diagrams/Converge'
+import { Ecosystem } from '@/components/diagrams/Ecosystem'
+import { HeroPanorama } from '@/components/diagrams/HeroPanorama'
+import { MotionToggle } from '@/components/diagrams/MotionToggle'
+import { IndustryExplorer } from '@/components/sections/IndustryExplorer'
+import { DeferOffscreen } from '@/components/sections/DeferOffscreen'
+import { PillarStages } from '@/components/sections/PillarStages'
+import { PlatformMarquee } from '@/components/sections/PlatformMarquee'
+import { WhySg2 } from '@/components/sections/WhySg2'
+import { CtaBand } from '@/components/ui/Blocks'
+import { Button } from '@/components/ui/Button'
 import { Reveal } from '@/components/ui/Reveal'
-import { Ecosystem } from '@/components/v91/Ecosystem'
-import { HomeHeroVisual } from '@/components/v91/HomeHeroVisual'
-import { HomeThinkingVisual } from '@/components/v91/HomeThinkingVisual'
-import { useHomeMotion } from '@/components/v91/useHomeMotion'
-import { PillarCard } from '@/components/v91/PillarCard'
-import { pillars } from '@/content/expertise'
-import '@/styles/v91-home.css'
+import { Section } from '@/components/ui/Section'
+import { SectionHeader } from '@/components/ui/SectionHeader'
+import { mission, people, vision } from '@/content/identity'
+import { company } from '@/content/site'
+import { featuredSolution, solutions } from '@/content/solutions'
 
-const solutionFocus = ['Finance', 'Inventory', 'Workforce', 'Operations', 'Predictive Intelligence']
+const delay = (seconds: number) => ({ '--delay': `${seconds}s` }) as CSSProperties
 
 export function HomePage() {
-  const { heroRef, frameRef, svgRef, thinkingRef, technologyRef, countRef } = useHomeMotion()
-
   return (
-    <div className="v91-home">
-      <section id="home" ref={heroRef} className="v91-hero v91-dark" aria-labelledby="home-title">
-        <div className="v91-wrap v91-hero-grid">
+    <>
+      <section id="home" className="hero on-dark" aria-labelledby="home-title">
+        <div className="container-page hero-intro">
           <div>
-            <p className="v91-eyebrow v91-hero-entry">Software. Data. Intelligence.</p>
-            <h1 id="home-title" className="v91-hero-entry">
-              Engineering clarity <br />
-              from complexity.
+            <p className="t-label hero-entry text-copper-lift">{company.tagline}</p>
+            <h1 id="home-title" className="hero-title hero-entry" style={delay(0.08)}>
+              <span>Engineering clarity </span>
+              <span>from complexity.</span>
             </h1>
-            <p className="v91-lead v91-hero-entry">
-              We build intelligent systems that connect information, simplify operations and enable
-              better decisions.
+          </div>
+          <div className="hero-entry" style={delay(0.2)}>
+            <p className="t-lead !text-wrap">
+              We design connected software, data and intelligent systems that help organizations
+              simplify operations, understand their business and move forward with confidence.
             </p>
-            <div className="v91-actions v91-hero-entry">
-              <Link to="/technology" className="v91-pill v91-primary">
-                Explore our technology
-              </Link>
-              <Link to="/expertise" className="v91-pill v91-secondary">
-                Our expertise
-              </Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button to="/contact">Start a conversation</Button>
+              <Button to="/expertise" variant="secondary" arrow={false}>
+                Explore our expertise
+              </Button>
             </div>
           </div>
-          <HomeHeroVisual frameRef={frameRef} svgRef={svgRef} />
         </div>
-      </section>
-
-      <section
-        id="thinking"
-        ref={thinkingRef}
-        className="v91-thinking v91-warm"
-        aria-labelledby="thinking-title"
-      >
-        <div className="v91-story-panel">
-          <div className="v91-story-copy">
-            <p className="v91-eyebrow">01 / Our Thinking</p>
-            <h2 id="thinking-title">The problem comes first. Technology follows.</h2>
-            <p className="v91-lead">
-              Before we design anything, we learn how your organization works: the people, the
-              processes and the decisions behind them. That's how we find where the complexity is,
-              what needs to change and what's worth building.
-            </p>
-            <div className="v91-story-progress" aria-hidden="true">
-              <div className="v91-story-rail">
-                <i />
-                <b />
-                <b />
-                <b />
-              </div>
-              <span ref={countRef}>01 / 03</span>
-            </div>
-          </div>
-          <HomeThinkingVisual />
-        </div>
-      </section>
-
-      <section
-        id="technology"
-        ref={technologyRef}
-        className="v91-technology v91-light"
-        aria-labelledby="technology-title"
-      >
-        <div className="v91-tech-panel">
-          <div className="v91-tech-copy">
-            <p className="v91-eyebrow">02 / Our Technology</p>
-            <h2 id="technology-title">Connected by design.</h2>
-            <p className="v91-lead">
-              Our three disciplines, Software, Data and Intelligence, work together. Integration
-              connects the systems behind them, while AI supports intelligent decisions and action.
-            </p>
-          </div>
-          <div className="v91-tech-flow">
-            <div className="v91-flow-track" aria-hidden="true">
-              <i />
-            </div>
-            <ol aria-label="Connected technology disciplines">
-              {pillars.map(({ name, technology }, index) => (
-                <li key={name} data-tech-stage className="v91-tech-stage">
-                  <span className="v91-tech-node" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                  <h3>{name}</h3>
-                  <p>{technology}</p>
-                </li>
-              ))}
-            </ol>
+        <div className="container-page hero-stage">
+          <HeroPanorama />
+          <div className="hero-toggle">
+            <MotionToggle />
           </div>
         </div>
       </section>
 
-      <section
-        id="expertise"
-        className="v91-section v91-home-section v91-dark"
-        aria-labelledby="expertise-title"
-      >
-        <div className="v91-wrap">
-          <Reveal className="v91-expertise-head">
+      <PlatformMarquee />
+
+      <DeferOffscreen>
+        <Section id="thinking" tone="soft" labelledBy="thinking-title">
+          <Reveal className="split-head">
             <div>
-              <p className="v91-eyebrow">03 / Our Expertise</p>
-              <h2 id="expertise-title">Intelligence across industries.</h2>
+              <p className="t-label mb-5 text-copper-deep">Our approach</p>
+              <h2 id="thinking-title" className="t-h1">
+                The problem comes first. Technology follows.
+              </h2>
             </div>
-            <div>
-              <p className="v91-lead">
-                Three connected disciplines. One approach to solving complex problems.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal className="v91-expertise-grid">
-            {pillars.map(({ id }, index) => (
-              <PillarCard key={id} id={id} index={index} />
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        id="products"
-        className="v91-section v91-home-section v91-warm"
-        aria-labelledby="products-title"
-      >
-        <div className="v91-wrap">
-          <Reveal className="v91-product-intro">
-            <p className="v91-eyebrow">04 / Our Products</p>
-            <h2 id="products-title">Technology made tangible.</h2>
-            <p className="v91-lead">
-              We turn our understanding of complex business problems into connected products and
-              platforms.
+            <p className="t-lead">
+              We do not arrive with a predetermined product. Your challenges, operations and
+              objectives decide what gets built.
             </p>
           </Reveal>
-          <Reveal className="v91-product-showcase">
+          <ApproachPath />
+        </Section>
+
+        <Section id="expertise" tone="ink" labelledBy="expertise-title">
+          <SectionHeader
+            eyebrow="Our expertise"
+            title={<span id="expertise-title">Three disciplines. One way through complexity.</span>}
+            lead="Software, data and intelligence are not separate services. Each one makes the next possible."
+            className="mb-12"
+          />
+          <PillarStages />
+        </Section>
+
+        <Section id="technology" tone="deep" labelledBy="technology-title">
+          <div className="split-head mb-14">
             <div>
-              <p className="v91-product-kicker">Featured industry solution</p>
-              <h3>Franchise Management Solutions</h3>
-              <p className="v91-product-summary">
-                Connecting finance, people and operations across growing restaurant businesses.
-              </p>
-              <ul className="v91-product-tags" aria-label="Solution focus">
-                {solutionFocus.map((label) => (
-                  <li key={label}>{label}</li>
+              <p className="t-label mb-5 text-copper-lift">How it fits together</p>
+              <h2 id="technology-title" className="t-h1">
+                Connected by design.
+              </h2>
+            </div>
+            <p className="t-lead">{company.connected}</p>
+          </div>
+          <ConnectedLayers />
+        </Section>
+
+        <Section id="products" labelledBy="products-title">
+          <SectionHeader
+            eyebrow="Solutions"
+            title={<span id="products-title">Expertise, applied to real problems.</span>}
+            lead="Software, data and intelligence combine differently for every challenge."
+          />
+          <div className="feature">
+            <Reveal className="feature-copy">
+              <p className="t-label text-copper-deep">{featuredSolution.kind}</p>
+              <h3 className="t-h2 mt-3">{featuredSolution.name}</h3>
+              <p className="t-lead mt-5">{featuredSolution.body}</p>
+              <ul className="tag-list mt-6">
+                {featuredSolution.areas.map((area) => (
+                  <li key={area}>{area}</li>
                 ))}
               </ul>
-              <div className="v91-actions">
-                <Link className="v91-pill v91-product-cta" to="/solutions/franchise-management">
-                  Explore franchise solutions{' '}
-                  <ArrowUpRight className="ml-1 size-4 shrink-0" aria-hidden="true" />
-                </Link>
+              <div className="mt-8">
+                <Button to={featuredSolution.to}>{featuredSolution.action}</Button>
               </div>
+            </Reveal>
+            <div className="feature-stage on-dark">
+              <Ecosystem />
             </div>
-            <Ecosystem tone="light" />
-          </Reveal>
-        </div>
-      </section>
-
-      <section
-        id="purpose"
-        className="v91-section v91-home-section v91-purpose v91-light"
-        aria-labelledby="purpose-title"
-      >
-        <Reveal className="v91-wrap">
-          <p className="v91-eyebrow">05 / Our Purpose</p>
-          <h2 id="purpose-title">Measured by what it makes possible.</h2>
-          <p className="v91-lead">
-            The value of technology lies not in its sophistication, but in what it enables people
-            and organizations to do.
-          </p>
-        </Reveal>
-      </section>
-
-      <section
-        id="contact"
-        className="v91-section v91-home-section v91-home-contact v91-dark"
-        aria-labelledby="contact-title"
-      >
-        <Reveal className="v91-wrap">
-          <p className="v91-eyebrow">Start a conversation</p>
-          <h2 id="contact-title">What are you trying to solve?</h2>
-          <p className="v91-lead">
-            Tell us what isn't working, what could work better or what you want to make possible.
-            You don't need a finished brief.
-          </p>
-          <div className="v91-actions">
-            <Link to="/contact" className="v91-pill v91-primary">
-              Start a conversation{' '}
-              <ArrowUpRight className="ml-1 size-4 shrink-0" aria-hidden="true" />
-            </Link>
           </div>
-        </Reveal>
-      </section>
-    </div>
+          <ul className="solution-index">
+            {solutions.map(({ kind, name, body, to }) => (
+              <Reveal as="li" key={name}>
+                <Link to={to}>
+                  <span className="t-label text-copper-deep">{kind}</span>
+                  <h3 className="t-h3">{name}</h3>
+                  <span className="t-body">{body}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </Section>
+
+        <Section id="industries" tone="soft" labelledBy="industries-title">
+          <SectionHeader
+            eyebrow="Industries"
+            title={<span id="industries-title">Different industries. Familiar complexity.</span>}
+            lead="Every sector has its own language and obligations. Our approach adapts to both."
+          />
+          <IndustryExplorer />
+        </Section>
+
+        <Section id="why" labelledBy="why-title">
+          <SectionHeader
+            eyebrow="Why SG2"
+            title={<span id="why-title">A different starting point.</span>}
+            lead="What sets the work apart is how we think about it."
+            className="mb-8"
+          />
+          <WhySg2 />
+        </Section>
+
+        <Section id="purpose" tone="soft" labelledBy="purpose-title">
+          <Reveal>
+            <p className="t-label mb-6 text-copper-deep">Our vision</p>
+            <h2 id="purpose-title" className="statement">
+              {vision.statement}
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <Reveal className="rule-tick pt-6">
+              <p className="t-label text-ink-soft">Our mission</p>
+              <p className="t-h3 mt-4">{mission.statement}</p>
+              <Link to="/about" className="arrow-link mt-5">
+                About SG2 <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </Reveal>
+            <Reveal className="rule-tick pt-6" delay={90}>
+              <p className="t-label text-ink-soft">Our people</p>
+              <p className="t-h3 mt-4">{people.headline}</p>
+              <p className="t-body mt-3">{people.description[0]}</p>
+              <Link to="/about#people" className="arrow-link mt-2">
+                How we work together <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </Reveal>
+          </div>
+        </Section>
+
+        <CtaBand id="contact" visual={<Converge />} />
+      </DeferOffscreen>
+    </>
   )
 }

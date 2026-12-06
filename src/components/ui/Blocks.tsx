@@ -70,30 +70,49 @@ export function Faq({ items }: { items: Array<{ q: string; a: ReactNode }> }) {
   )
 }
 
-/** Page-closing call to action. */
+/** Page-closing invitation. */
 export function CtaBand({
-  title,
-  primary,
+  eyebrow = 'Start a conversation',
+  title = 'What challenge are you trying to solve?',
+  lead = 'Tell us what is not working, what could work better or what you want to make possible. You do not need a finished brief.',
+  primary = { label: 'Start a conversation', to: '/contact' },
   secondary,
+  id,
+  visual,
 }: {
-  title: ReactNode
-  primary: { label: string; to: string }
+  eyebrow?: string
+  title?: ReactNode
+  lead?: ReactNode
+  primary?: { label: string; to: string }
   secondary?: { label: string; to: string }
+  id?: string
+  visual?: ReactNode
 }) {
   return (
-    <section className="on-dark bg-ink py-12 text-ivory sm:py-20">
+    <section
+      id={id}
+      className={cn(
+        'on-dark section-y border-t border-line-dark bg-ink text-white',
+        !!visual && '!pt-0',
+      )}
+    >
       <div className="container-page">
-        <Reveal>
-          <h2 className="t-h1 max-w-4xl">{title}</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Button to={primary.to} variant="copper">
-              {primary.label}
-            </Button>
-            {secondary && (
-              <Button to={secondary.to} variant="ghost-dark">
-                {secondary.label}
-              </Button>
-            )}
+        {visual}
+        <Reveal className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>
+            <h2 className="t-h1 max-w-3xl">{title}</h2>
+          </div>
+          <div>
+            <p className="t-lead">{lead}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button to={primary.to}>{primary.label}</Button>
+              {secondary && (
+                <Button to={secondary.to} variant="secondary">
+                  {secondary.label}
+                </Button>
+              )}
+            </div>
           </div>
         </Reveal>
       </div>
@@ -101,42 +120,36 @@ export function CtaBand({
   )
 }
 
-/** Opening block for interior pages. */
+/** Opening block for interior pages: the same charcoal stage as the homepage hero. */
 export function PageIntro({
   eyebrow,
   title,
   lead,
   actions,
   aside,
-  footer,
 }: {
   eyebrow: string
   title: ReactNode
   lead: ReactNode
   actions?: ReactNode
   aside?: ReactNode
-  footer?: ReactNode
 }) {
   return (
-    <section className="pb-10 pt-8 sm:py-16 lg:pb-20">
+    <section className="on-dark bg-ink py-14 text-white sm:py-20 lg:py-24">
       <div
         className={cn(
-          'container-page grid gap-12',
-          !!aside && 'lg:grid-cols-12 lg:items-end lg:gap-16',
+          'container-page grid gap-10',
+          !!aside && 'lg:grid-cols-2 lg:items-center lg:gap-16',
         )}
       >
-        <div className={cn(!!aside && 'lg:col-span-7')}>
-          <p className="t-label mb-5 flex items-center gap-3 text-copper-deep">
-            <span aria-hidden className="h-px w-8 bg-copper" />
-            {eyebrow}
-          </p>
-          <h1 className="t-h1">{title}</h1>
-          <p className="t-lead mt-5 max-w-2xl">{lead}</p>
-          {actions && <div className="mt-5 flex flex-wrap gap-3">{actions}</div>}
+        <div className="min-w-0">
+          <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>
+          <h1 className="t-h1 max-w-3xl">{title}</h1>
+          <p className="t-lead mt-6 max-w-2xl">{lead}</p>
+          {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         </div>
-        {aside && <div className="min-w-0 lg:col-span-5">{aside}</div>}
+        {aside && <div className="min-w-0">{aside}</div>}
       </div>
-      {footer && <div className="container-page mt-12 lg:mt-16">{footer}</div>}
     </section>
   )
 }

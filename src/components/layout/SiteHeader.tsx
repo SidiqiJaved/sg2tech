@@ -1,0 +1,125 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
+import logo from '@/assets/sg2-simplified-dark.svg'
+import { contact, contactLink, primaryNav, type NavLink } from '@/content/site'
+
+function useCurrent() {
+  const { pathname } = useLocation()
+  const path = pathname.replace(/\/+$/, '')
+  return ({ to, also = [] }: NavLink): 'page' | 'true' | undefined => {
+    if (path === to) return 'page'
+    return [to, ...also].some((prefix) => path.startsWith(`${prefix}/`) || path === prefix)
+      ? 'true'
+      : undefined
+  }
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const header = useRef<HTMLElement>(null)
+  const { key } = useLocation()
+  const current = useCurrent()
+
+  useEffect(() => setOpen(false), [key])
+
+  useEffect(() => {
+    if (!open) return
+    const background = [document.getElementById('main'), document.querySelector('footer')]
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    background.forEach((el) => el?.setAttribute('inert', ''))
+    const desktop = window.matchMedia('(min-width: 58rem)')
+    const onResize = () => desktop.matches && setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setOpen(false)
+        trigger.current?.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+      // Keep focus inside the header while the menu covers the page.
+      const items = [...(header.current?.querySelectorAll<HTMLElement>('a, button') ?? [])].filter(
+        (el) => el.getClientRects().length > 0,
+      )
+      const first = items[0]
+      const last = items.at(-1)
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last?.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first?.focus()
+      }
+    }
+    desktop.addEventListener('change', onResize)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = overflow
+      background.forEach((el) => el?.removeAttribute('inert'))
+      desktop.removeEventListener('change', onResize)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <header ref={header} className="site-header on-dark">
+      <div className="container-page site-header-bar">
+        <Link to="/" className="site-brand" aria-label="SG2 Technologies home">
+          <img src={logo} alt="" width={144} height={67} />
+        </Link>
+        <nav className="site-nav" aria-label="Primary">
+          {primaryNav.map((link) => (
+            <Link key={link.to} to={link.to} aria-current={current(link)}>
+              {link.label}
+            </Link>
+          ))}
+          <Link
+            to={contactLink.to}
+            className="site-nav-contact"
+            aria-current={current(contactLink)}
+          >
+            {contactLink.label}
+          </Link>
+        </nav>
+        <button
+          ref={trigger}
+          type="button"
+          className="site-menu-button"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X aria-hidden size={26} /> : <Menu aria-hidden size={26} />}
+        </button>
+      </div>
+      <nav id="mobile-nav" className="site-mobile-nav" aria-label="Mobile" hidden={!open}>
+        <div className="container-page pb-10 pt-2">
+          <ul>
+            {[...primaryNav, contactLink].map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} aria-current={current(link)} onClick={() => setOpen(false)}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="t-label mt-8 text-copper-lift">Reach us directly</p>
+          <p className="mt-1">
+            <a className="footer-link" href={contact.emailHref}>
+              {contact.email}
+            </a>
+          </p>
+          <p>
+            <a className="footer-link" href={contact.phoneHref}>
+              {contact.phone}
+            </a>
+          </p>
+        </div>
+      </nav>
+    </header>
+  )
+}

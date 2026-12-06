@@ -1,14 +1,15 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
-export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(
-  /\/$/,
-  '',
-)
+export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(/\/$/, '')
 
 export const company = {
   name: 'SG2 Technologies',
   legalName: 'SG2 Technologies, LLC',
   tagline: 'Software. Data. Intelligence.',
-  mission: 'To help businesses understand their numbers and spend less time on manual work.',
+  positioning: 'Engineering clarity from complexity.',
+  connected:
+    'A system is only as useful as the connections inside it. We design software, data and AI to work as one.',
+  purpose:
+    'We believe thoughtfully engineered technology should help organizations operate with greater clarity, efficiency and intelligence.',
   year: new Date().getFullYear(),
 } as const
 
@@ -22,73 +23,48 @@ export const contact = {
 export interface NavLink {
   label: string
   to: string
-  description?: string
-}
-export interface NavGroup {
-  label: string
-  links: NavLink[]
+  /** Other route prefixes that belong to this section, for the active state. */
+  also?: string[]
 }
 
-export const navGroups: NavGroup[] = [
+/** Primary navigation. Add a section here; new industries belong under Solutions. */
+export const primaryNav: NavLink[] = [
+  { label: 'Expertise', to: '/expertise' },
+  { label: 'Solutions', to: '/solutions', also: ['/services'] },
+  { label: 'Industries', to: '/industries' },
+  { label: 'Our Approach', to: '/technology' },
+  { label: 'About', to: '/about', also: ['/work'] },
+]
+
+export const contactLink: NavLink = { label: 'Contact', to: '/contact' }
+
+export const footerGroups: { label: string; links: NavLink[] }[] = [
+  {
+    label: 'Expertise',
+    links: [
+      { label: 'Software', to: '/expertise/software' },
+      { label: 'Data', to: '/expertise/data' },
+      { label: 'Intelligence', to: '/expertise/intelligence' },
+    ],
+  },
   {
     label: 'Solutions',
     links: [
-      {
-        label: 'Financial Intelligence',
-        to: '/solutions/financial-intelligence',
-        description: 'Restaurant sales, fees, payouts and reporting across every location.',
-      },
-      {
-        label: 'Franchise Management',
-        to: '/solutions/franchise-management',
-        description: 'Franchise oversight, inspections, invoicing and royalties.',
-      },
+      { label: 'Franchise Management', to: '/solutions/franchise-management' },
+      { label: 'Marketing Intelligence', to: '/solutions/marketing-intelligence' },
+      { label: 'Financial Intelligence', to: '/solutions/financial-intelligence' },
+      { label: 'Custom Solutions', to: '/services/custom-software-development' },
     ],
   },
   {
-    label: 'Engineering',
+    label: 'Company',
     links: [
-      {
-        label: 'Custom Software Development',
-        to: '/services/custom-software-development',
-        description: 'Applications built around how your business works.',
-      },
-      {
-        label: 'Integrations & Automation',
-        to: '/services/custom-software-development#integrations',
-        description: 'Connect systems and remove repeat manual work.',
-      },
-    ],
-  },
-  {
-    label: 'About',
-    links: [
-      { label: 'About SG2', to: '/about', description: 'Who we are and what we believe.' },
-      { label: 'Meet the Team', to: '/about/team', description: 'The people behind SG2.' },
-      {
-        label: 'Our Work',
-        to: '/work',
-        description: 'How we design, engineer and deliver software.',
-      },
-    ],
-  },
-]
-
-export const homeLink: NavLink = { label: 'Home', to: '/' }
-
-export const topLevelLinks: NavLink[] = [{ label: 'Contact', to: '/contact' }]
-
-export const mobileLinks: NavLink[] = [homeLink, ...navGroups.flatMap((group) => group.links), ...topLevelLinks]
-
-export const demoCta = { label: 'Book a Demo', to: '/contact?inquiry=demo' }
-
-export const footerGroups: NavGroup[] = [
-  ...navGroups,
-  {
-    label: 'Get in touch',
-    links: [
-      { label: 'Book a Demo', to: '/contact?inquiry=demo' },
-      { label: 'Discuss a project', to: '/contact?inquiry=custom' },
+      { label: 'Industries', to: '/industries' },
+      { label: 'Our Approach', to: '/technology' },
+      { label: 'About SG2', to: '/about' },
+      { label: 'Our People', to: '/about#people' },
+      { label: 'How We Deliver', to: '/work' },
+      { label: 'Start a Conversation', to: '/contact' },
     ],
   },
 ]

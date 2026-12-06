@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { MarketingFooter, MarketingHeader } from './MarketingShell'
+import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from './SiteHeader'
 
 /** Restore history positions, while following explicit fragments and new page links. */
 function useRouteEffects() {
@@ -50,30 +51,17 @@ export function Layout() {
   const { pathname } = useLocation()
   usePageMeta(pathname)
   useRouteEffects()
-  const route = pathname.replace(/\/+$/, '')
-  const v91Page =
-    [
-      '',
-      '/technology',
-      '/expertise',
-      '/solutions',
-      '/solutions/franchise-management',
-    ].includes(route) || route.startsWith('/expertise/')
 
   return (
-    <div className="v91-shell">
+    <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <MarketingHeader />
-      <main
-        id="main"
-        tabIndex={-1}
-        className={`v91-main outline-none${v91Page ? '' : ' v91-legacy-main'}`}
-      >
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <MarketingFooter />
-    </div>
+      <SiteFooter />
+    </>
   )
 }

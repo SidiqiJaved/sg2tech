@@ -1,207 +1,144 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { PillarVisual } from '@/components/v91/PillarVisual'
-import { pillars } from '@/content/expertise'
-import '@/styles/v92-pages.css'
-import '@/styles/technology-page.css'
+import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
+import { HeroSystem } from '@/components/diagrams/HeroSystem'
+import { ThinkingDiagram } from '@/components/diagrams/ThinkingDiagram'
+import { PillarStages } from '@/components/sections/PillarStages'
+import { CtaBand, PageIntro } from '@/components/ui/Blocks'
+import { Button } from '@/components/ui/Button'
+import { Reveal } from '@/components/ui/Reveal'
+import { Section } from '@/components/ui/Section'
+import { SectionHeader } from '@/components/ui/SectionHeader'
+import { company } from '@/content/site'
+import { featuredSolution, solutions } from '@/content/solutions'
 
-function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead: string }) {
-  return (
-    <section className="v92-page-hero v91-dark">
-      <div className="v91-wrap">
-        <p className="v91-eyebrow">{eyebrow}</p>
-        <h1>{title}</h1>
-        <p className="v91-lead">{lead}</p>
-      </div>
-    </section>
-  )
-}
-
-function ContactBand() {
-  return (
-    <section className="v91-section v91-dark v92-contact-band">
-      <div className="v91-wrap">
-        <p className="v91-eyebrow">Start a conversation</p>
-        <h2>What are you trying to solve?</h2>
-        <p className="v91-lead">
-          Tell us what could work better or what you want to make possible.
-        </p>
-        <div className="v91-actions">
-          <Link className="v91-pill v91-primary" to="/contact">
-            Contact SG2 <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function ConnectedPillarsDiagram() {
-  return (
-    <figure id="connected-system" className="technology-connected-diagram">
-      {pillars.map(({ id, name, tagline, technology }, index) => (
-        <article className="technology-connected-stage" key={id}>
-          <span className="technology-connected-index">
-            0{index + 1} / {name}
-          </span>
-          <div className="technology-connected-visual">
-            <PillarVisual kind={id} flow />
-          </div>
-          <h3>{name}</h3>
-          <p className="technology-connected-tagline">{tagline}</p>
-          <p>{technology}</p>
-        </article>
-      ))}
-    </figure>
-  )
-}
+const principles = [
+  [
+    'Connect',
+    'Bring the pieces together.',
+    'Integration links systems and information across the organization, so important work can move between them.',
+  ],
+  [
+    'Understand',
+    'Make information meaningful.',
+    'Organized, traceable information gives a clearer view of what is happening and what needs attention.',
+  ],
+  [
+    'Act',
+    'Support the next decision.',
+    'Intelligent capabilities, including AI where it fits the problem, help teams anticipate change and respond.',
+  ],
+] as const
 
 export function TechnologyPage() {
   return (
-    <div className="v92-page technology-page">
-      <section className="technology-hero v91-dark">
-        <div className="v91-wrap technology-hero-content">
-          <p className="v91-eyebrow">Our Technology</p>
-          <h1>Three disciplines. Built to connect.</h1>
-          <p className="v91-lead">
-            Start with what you need. Build it to connect with what comes next.
-          </p>
-          <ConnectedPillarsDiagram />
+    <>
+      <PageIntro
+        eyebrow="Our approach"
+        title="The problem comes first. Technology follows."
+        lead="We start with your challenges, existing systems and objectives. Only then do we decide what to build."
+        aside={<HeroSystem />}
+      />
+      <Section tone="soft">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <SectionHeader
+            eyebrow="Before the technology"
+            title="We study the people, processes and decisions."
+            lead="That is how we find where the complexity is, what needs to change and what is worth building."
+          />
+          <ThinkingDiagram />
         </div>
-      </section>
-      <section id="built-around-the-work" className="v91-section v91-warm technology-application">
-        <div className="v91-wrap technology-application-grid">
-          <div>
-            <p className="v91-eyebrow">Built around the work</p>
-            <h2>Connections that make a difference.</h2>
-            <p className="v91-lead">
-              Technology creates value when it helps people see more clearly and work more
-              effectively.
-            </p>
-          </div>
-          <div className="technology-principles">
-            <article>
-              <span>01 / CONNECT</span>
-              <h3>Bring the pieces together.</h3>
-              <p>
-                Integration connects systems and information across the organization, so important
-                work can move between them.
-              </p>
-            </article>
-            <article>
-              <span>02 / UNDERSTAND</span>
-              <h3>Make information meaningful.</h3>
-              <p>
-                Organized, reliable information provides a clearer view of what is happening and
-                what needs attention.
-              </p>
-            </article>
-            <article>
-              <span>03 / ACT</span>
-              <h3>Support the next decision.</h3>
-              <p>
-                Intelligent solutions, including AI where it fits the problem, can help teams
-                anticipate change and act with confidence.
-              </p>
-            </article>
-          </div>
-          <div className="v91-actions technology-engineering">
-            <Link className="v91-pill v92-outline" to="/services/custom-software-development">
-              Explore custom engineering <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
-            </Link>
+        <ol className="columns-3 mt-16">
+          {principles.map(([verb, title, body]) => (
+            <Reveal as="li" key={verb} className="rule-tick pt-6">
+              <p className="t-label text-copper-deep">{verb}</p>
+              <h3 className="t-h3 mt-3">{title}</h3>
+              <p className="t-body mt-3">{body}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </Section>
+      <Section tone="ink" id="connected-system">
+        <SectionHeader
+          eyebrow="Connected by design"
+          title="Each layer depends on the one before it."
+          lead={company.connected}
+          className="mb-14"
+        />
+        <ConnectedLayers />
+      </Section>
+      <Section>
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+          <SectionHeader
+            eyebrow="Built around the work"
+            title="Start with what you need. Build it to connect with what comes next."
+          />
+          <div className="flex flex-wrap gap-3">
+            <Button to="/expertise">Explore our expertise</Button>
+            <Button to="/work" variant="secondary">
+              How we deliver
+            </Button>
           </div>
         </div>
-      </section>
-      <ContactBand />
-    </div>
+      </Section>
+      <CtaBand />
+    </>
   )
 }
 
 export function ExpertisePage() {
   return (
-    <div className="v92-page v92-expertise-page">
-      <PageHero
-        eyebrow="Our Expertise"
-        title="Capabilities for complex work."
-        lead="We apply software, data and intelligence to practical challenges in how organizations operate."
+    <>
+      <PageIntro
+        eyebrow="Our expertise"
+        title="Three disciplines. Built to connect."
+        lead="We apply software, data and intelligence to practical challenges in how organizations operate. Start with one. It is designed to work with the others."
       />
-      <section className="v91-section v91-warm">
-        <div className="v91-wrap">
-          <p className="v91-eyebrow">Applied expertise</p>
-          <h2>Specialist capabilities, shaped around your work.</h2>
-          <p className="v91-lead">
-            Explore the services and solution areas behind the systems we design, connect and
-            improve.
-          </p>
-          <div className="v92-expertise-grid">
-            {pillars.map(({ id, name, summary, areas }, index) => (
-              <article className="v92-expertise-card" key={id}>
-                <span>0{index + 1} / {name}</span>
-                <h3>{name}</h3>
-                <p>{summary}</p>
-                <ul className="v92-expertise-areas">
-                  {areas.map((area) => <li key={area}>{area}</li>)}
-                </ul>
-                <Link to={`/expertise/${id}`}>
-                  Explore {name} <ArrowUpRight size={17} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <ContactBand />
-    </div>
+      <Section tone="ink" className="!pt-0">
+        <h2 className="sr-only">Software, Data and Intelligence</h2>
+        <PillarStages detailed />
+      </Section>
+      <CtaBand />
+    </>
   )
 }
 
+const allSolutions = [featuredSolution, ...solutions]
+
 export function SolutionsPage() {
   return (
-    <div className="v92-page">
-      <PageHero
-        eyebrow="Our Solutions"
-        title="Technology made tangible."
-        lead="We turn our understanding of complex business problems into connected products and platforms."
+    <>
+      <PageIntro
+        eyebrow="Solutions"
+        title="Expertise, applied to the problems businesses face."
+        lead="Each solution brings software, data and intelligence to a specific challenge. Yours may be one of these, or something we shape with you."
       />
-      <section className="v91-section v91-warm">
-        <div className="v91-wrap">
-          <p className="v91-eyebrow">Products and engineering</p>
-          <h2>Built around the work.</h2>
-          <div className="v92-solutions">
-            <article className="v92-solution">
-              <span>01 / Product</span>
-              <h3>Financial Intelligence</h3>
-              <p>
-                Revenue, platform fees and payouts in one view, with reporting, reconciliation
-                workflows and location comparison.
-              </p>
-              <Link to="/solutions/financial-intelligence">
-                Explore Financial Intelligence <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="v92-solution">
-              <span>02 / Industry solution</span>
-              <h3>Franchise Management Solutions</h3>
-              <p>Connecting finance, people and operations across growing restaurant businesses.</p>
-              <Link to="/solutions/franchise-management">
-                Explore franchise solutions <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </article>
-            <article className="v92-solution">
-              <span>03 / Engineering</span>
-              <h3>Custom Software</h3>
-              <p>
-                Applications, integrations and automation designed around the needs of each
-                business.
-              </p>
-              <Link to="/services/custom-software-development">
-                Explore custom engineering <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-      <ContactBand />
-    </div>
+      <Section>
+        <h2 className="sr-only">Our solutions</h2>
+        <ul>
+          {allSolutions.map((solution) => (
+            <Reveal
+              as="li"
+              key={solution.name}
+              className="rule-tick grid gap-5 py-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16"
+            >
+              <div>
+                <p className="t-label text-copper-deep">{solution.kind}</p>
+                <h3 className="t-h2 mt-3">{solution.name}</h3>
+              </div>
+              <div>
+                <p className="t-lead">{solution.body}</p>
+                <p className="mt-3">
+                  <Link to={solution.to} className="arrow-link">
+                    {solution.action} <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+      <CtaBand />
+    </>
   )
 }

@@ -6,12 +6,13 @@ import { cn } from '@/lib/cn'
 type Variant = 'primary' | 'secondary' | 'copper' | 'ghost-dark'
 
 const base =
-  'group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[0.95rem] font-medium leading-none transition-[background,color,box-shadow,transform] duration-300 active:translate-y-px'
+  'group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-control px-6 py-3.5 text-[0.95rem] font-bold leading-snug transition-[background,color,box-shadow,transform] duration-300 active:translate-y-px'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-copper text-ink hover:bg-ink hover:text-white',
-  copper: 'bg-copper text-ink hover:bg-white hover:text-ink',
-  secondary: 'border border-ink/70 text-ink hover:bg-ink hover:text-ivory',
+  primary: 'bg-copper text-ink hover:bg-[#ff7a33]',
+  copper: 'bg-copper text-ink hover:bg-white',
+  secondary:
+    'border border-ink/70 text-ink hover:bg-ink hover:text-white [.on-dark_&]:border-white/40 [.on-dark_&]:text-white [.on-dark_&]:hover:bg-white [.on-dark_&]:hover:text-ink',
   'ghost-dark': 'border border-ivory/50 text-ivory hover:bg-ivory hover:text-ink',
 }
 

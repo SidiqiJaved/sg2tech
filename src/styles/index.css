@@ -1,102 +1,103 @@
-@import '@fontsource-variable/inter/index.css';
-@import '@fontsource-variable/plus-jakarta-sans/index.css';
+@import '@fontsource-variable/sora/index.css';
+@import '@fontsource-variable/manrope/index.css';
 @import 'tailwindcss';
 
-/* ---------- Design tokens (see DESIGN.md) ---------- */
+/* ---------- Brand tokens: SG2 Brand Identity v1.0 (see DESIGN.md) ---------- */
 @theme {
-  --color-ivory: #f7f6f3;
-  --color-ivory-deep: #eeece6;
   --color-paper: #ffffff;
-  --color-ink: #25282c;
-  --color-ink-soft: #474c52;
-  --color-ink-mute: #5f656b;
-  --color-copper: #f26a1b;
-  --color-copper-deep: #a8400a; /* AA text on ivory (5.9:1) */
-  --color-copper-ink: #7a3208; /* text on copper-soft badges */
-  --color-copper-soft: #fbd9bf;
-  --color-sage: #e8e6e0;
-  --color-sage-deep: #3e5a48; /* AA text on sage / ivory */
-  --color-line: #e0ddd4;
-  --color-line-dark: #3d4147;
-  --color-ink-deep: #1c1f22; /* footer: a deeper tint of ink, separates it from the CTA band */
+  --color-ivory: #f5f5f5; /* brand Soft Gray: secondary surfaces */
+  --color-ivory-deep: #ececee;
+  --color-ink: #171717; /* brand Charcoal Black */
+  --color-ink-soft: #404348;
+  --color-ink-mute: #5f6573; /* Secondary Gray, darkened to stay AA on Soft Gray */
+  --color-ink-deep: #101010;
+  --color-line: #e5e7eb; /* brand Light Border Gray: decoration only */
+  --color-line-dark: #333333;
+  --color-copper: #ff5900; /* brand SG2 Orange: fills and large accents, never small text on white */
+  --color-copper-deep: #b33e00; /* orange text on light surfaces */
+  --color-copper-ink: #8a3000;
+  --color-copper-soft: #ffe3d3;
+  --color-copper-lift: #ff7a33; /* orange text on charcoal */
+  --color-sage: #eef3ef; /* success state only */
+  --color-sage-deep: #2f5740;
 
-  --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-mono: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Sora Variable', system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'Manrope Variable', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --breakpoint-3xl: 112rem;
+  --radius-control: 0.375rem;
 }
 
 :root {
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-y: clamp(4.5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4.25rem, 7.5vw, 6.5rem);
+  --header-h: 4.5rem;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Smooth only once the reader is interacting. Applied during page load it fights the jump to a
+   #fragment and can overshoot the section by a screen or more. */
+html:focus-within {
+  scroll-behavior: smooth;
 }
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
 ::selection {
-  background: var(--color-copper-soft);
+  background: var(--color-copper);
   color: var(--color-ink);
 }
 
-/* ---------- Type roles ---------- */
-.t-display {
-  font-family: var(--font-display);
-  font-variation-settings:
-    'opsz' 144,
-    'SOFT' 30;
-  font-weight: 380;
-  font-size: clamp(2.9rem, 8.2vw, 7.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.028em;
-  text-wrap: balance;
-}
-.t-h1 {
-  font-family: var(--font-display);
-  font-variation-settings:
-    'opsz' 144,
-    'SOFT' 30;
-  font-weight: 380;
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.t-h2 {
-  font-family: var(--font-display);
-  font-variation-settings:
-    'opsz' 96,
-    'SOFT' 30;
-  font-weight: 400;
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
+/* ---------- Type roles (brand guide p.5) ---------- */
+.t-display,
+.t-h1,
+.t-h2,
 .t-h3 {
   font-family: var(--font-display);
-  font-variation-settings: 'opsz' 36;
-  font-weight: 450;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  line-height: 1.2;
+  text-wrap: balance;
+}
+.t-display {
+  font-weight: 600;
+  font-size: clamp(2.25rem, 1.1rem + 4.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.t-h1 {
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.t-h2 {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.35rem + 1.65vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.t-h3 {
+  font-weight: 600;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  line-height: 1.35;
   letter-spacing: -0.015em;
 }
 .t-lead {
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-  line-height: 1.5;
+  font-size: clamp(1.0625rem, 0.98rem + 0.36vw, 1.25rem);
+  line-height: 1.6;
   color: var(--color-ink-soft);
   text-wrap: pretty;
 }
@@ -105,29 +106,32 @@ body {
   text-wrap: pretty;
 }
 .t-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .t-caption {
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--color-ink-mute);
 }
 .on-dark .t-lead,
 .on-dark .t-body {
-  color: #cdd0d4;
+  color: #c9cbd0;
 }
 .on-dark .t-caption {
-  color: #a9adb3;
+  color: #a8abb3;
+}
+.on-dark .text-copper-deep {
+  color: var(--color-copper-lift);
 }
 
 /* ---------- Layout ---------- */
 .container-page {
   width: 100%;
-  max-width: 84rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -137,27 +141,32 @@ body {
 
 /* ---------- Focus ---------- */
 :focus-visible {
-  outline: 3px solid var(--color-copper);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 .on-dark :focus-visible {
-  outline-color: #ff9a55;
+  outline-color: var(--color-copper-lift);
+}
+.on-dark .light-surface :focus-visible {
+  outline-color: var(--color-ink);
+}
+main:focus {
+  outline: none;
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -4rem;
+  top: -5rem;
   z-index: 100;
-  background: var(--color-ink);
-  color: var(--color-ivory);
+  background: var(--color-copper);
+  color: var(--color-ink);
+  font-weight: 700;
   padding: 0.75rem 1rem;
-  border-radius: 0.25rem;
-  transition: top 0.2s;
+  border-radius: var(--radius-control);
 }
 .skip-link:focus {
-  top: 1rem;
+  top: 0.75rem;
 }
 
 /* ---------- Motion ---------- */
@@ -180,7 +189,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within {
     scroll-behavior: auto;
   }
   *,
@@ -196,7 +205,7 @@ body {
   }
 }
 
-/* Editorial rule with a copper tick */
+/* Section rule with a short orange lead */
 .rule-tick {
   position: relative;
   border-top: 1px solid var(--color-line);
@@ -206,27 +215,11 @@ body {
   position: absolute;
   top: -1px;
   left: 0;
-  width: 3rem;
+  width: 2.5rem;
   border-top: 2px solid var(--color-copper);
 }
 .on-dark .rule-tick {
   border-color: var(--color-line-dark);
-}
-
-/* Subtle paper grain, no image dependency */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
-}
-
-/* Copper text tokens are tuned for light backgrounds; lift them on charcoal. */
-.on-dark .text-copper-deep {
-  color: #ff9a55;
 }
 
 /* Light product frames placed inside charcoal sections keep light-surface text colors. */
@@ -282,18 +275,6 @@ body {
   }
 }
 @media (max-width: 39.999rem) {
-  .t-display {
-    font-size: clamp(2.5rem, 10vw, 3.25rem);
-    line-height: 1.08;
-  }
-  .t-h1 {
-    font-size: clamp(2.1rem, 8.4vw, 2.8rem);
-    line-height: 1.08;
-  }
-  .t-lead {
-    font-size: 1.0625rem;
-    line-height: 1.55;
-  }
   .reveal {
     opacity: 1;
     transform: none;

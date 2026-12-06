@@ -1,89 +1,93 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { PillarVisual } from '@/components/v91/PillarVisual'
+import { PillarDiagram } from '@/components/diagrams/PillarDiagram'
+import { CtaBand, PageIntro } from '@/components/ui/Blocks'
+import { Button } from '@/components/ui/Button'
+import { Reveal } from '@/components/ui/Reveal'
+import { Section } from '@/components/ui/Section'
+import { SectionHeader } from '@/components/ui/SectionHeader'
 import { pillars, type PillarId } from '@/content/expertise'
-
-const approach = [
-  ['Understand', 'Discover the problem and its business context.'],
-  ['Design', 'Define the right solution around organizational needs.'],
-  ['Engineer', 'Turn the design into working software.'],
-  ['Evolve', 'Improve the solution as the organization grows.'],
-]
 
 export function ExpertiseDetailPage({ id }: { id: PillarId }) {
   const pillar = pillars.find((item) => item.id === id)!
+  const others = pillars.filter((item) => item.id !== id)
   return (
-    <div className="v92-page pillar-page">
-      <section className="pillar-page-hero v91-dark">
-        <div className="v91-wrap pillar-page-hero-grid">
+    <>
+      <PageIntro
+        eyebrow={`Expertise / ${pillar.name}`}
+        title={pillar.tagline}
+        lead={pillar.outcome}
+        actions={
+          <>
+            <Button to="/contact">Start a conversation</Button>
+            <Button to="/expertise" variant="secondary">
+              All expertise
+            </Button>
+          </>
+        }
+        aside={<PillarDiagram key={id} id={id} />}
+      />
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
+          <SectionHeader
+            eyebrow="The problem we start from"
+            title={pillar.detailTitle}
+            lead={pillar.problem}
+          />
           <div>
-            <p className="v91-eyebrow">Our Expertise / {pillar.name}</p>
-            <h1>{pillar.headline}</h1>
-            <p className="v91-lead">{pillar.introduction}</p>
-          </div>
-          <div className="pillar-page-visual">
-            <PillarVisual kind={id} detailed />
-          </div>
-        </div>
-      </section>
-      <section className="v91-section v91-warm">
-        <div className="v91-wrap">
-          <p className="v91-eyebrow">Solution areas</p>
-          <h2 className="pillar-page-areas">
-            {id === 'software'
-              ? 'Engineering for the way organizations work.'
-              : id === 'data'
-                ? 'A clearer view of what matters.'
-                : 'From patterns to better decisions.'}
-          </h2>
-          <p className="v91-lead">
-            {id === 'software'
-              ? 'Practical digital solutions shaped by the problem and the people involved.'
-              : id === 'data'
-                ? 'Connecting and organizing information helps make it reliable, meaningful and actionable.'
-                : 'Intelligent solutions can support decisions and help organizations respond to change.'}
-          </p>
-          <ul className="pillar-area-list">
-            {pillar.areas.map((area) => (
-              <li key={area}>{area}</li>
+            {pillar.groups.map((group) => (
+              <Reveal key={group.title} className="mt-9 first:mt-0">
+                <h3 className="t-label text-copper-deep">{group.title}</h3>
+                <ul className="mt-3 border-t border-line">
+                  {group.items.map((item) => (
+                    <li key={item} className="border-b border-line py-3.5 font-semibold">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </div>
-      </section>
-      {id === 'software' && (
-        <section className="v91-section v91-dark">
-          <div className="v91-wrap">
-            <p className="v91-eyebrow">Our engineering approach</p>
-            <h2>From understanding to evolution.</h2>
-            <ol className="pillar-process">
-              {approach.map(([title, text], index) => (
-                <li key={title}>
-                  <span>0{index + 1}</span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </li>
+        <Reveal className="mt-14 border-l-2 border-copper bg-ivory p-6 sm:p-8">
+          <h3 className="t-h3">The expertise applied</h3>
+          <p className="t-body mt-3 max-w-3xl">{pillar.practice}</p>
+        </Reveal>
+        {pillar.platforms.length > 0 && (
+          <div className="rule-tick mt-10 pt-6">
+            <h3 className="t-label text-ink-soft">Platforms and ecosystems</h3>
+            <ul className="tag-list mt-3">
+              {pillar.platforms.map((name) => (
+                <li key={name}>{name}</li>
               ))}
-            </ol>
+            </ul>
+            <p className="t-caption mt-3 max-w-3xl">
+              Platform names belong to their owners. The business problem decides which of them a
+              solution involves.
+            </p>
           </div>
-        </section>
-      )}
-      <section className="v91-section v91-dark">
-        <div className="v91-wrap">
-          <p className="v91-eyebrow">Start a conversation</p>
-          <h2>What are you trying to solve?</h2>
-          <p className="v91-lead">
-            Tell us what could work better or what you want to make possible.
-          </p>
-          <div className="v91-actions">
-            <Link to="/contact" className="v91-pill v91-primary">
-              Contact SG2 <ArrowUpRight className="ml-1 size-4" aria-hidden="true" />
-            </Link>
-            <Link to="/expertise" className="v91-pill v91-secondary">
-              Explore all expertise
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+        )}
+      </Section>
+      <Section tone="soft">
+        <SectionHeader
+          eyebrow="Connected by design"
+          title={`${pillar.name} does not work alone.`}
+          lead={pillar.feeds}
+        />
+        <ul className="mt-12 grid gap-8 md:grid-cols-2">
+          {others.map((other) => (
+            <li key={other.id} className="rule-tick pt-6">
+              <p className="t-label text-copper-deep">{other.name}</p>
+              <h3 className="t-h3 mt-3">{other.tagline}</h3>
+              <p className="t-body mt-2">{other.outcome}</p>
+              <Link to={`/expertise/${other.id}`} className="arrow-link mt-3">
+                Explore {other.name} <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <CtaBand />
+    </>
   )
 }

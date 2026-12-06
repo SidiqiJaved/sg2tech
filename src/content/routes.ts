@@ -1,3 +1,5 @@
+import { teamMembers } from './team'
+
 export interface RouteMeta {
   path: string
   title: string
@@ -34,51 +36,67 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/',
     shareImage: '/social/home.png',
-    title: 'SG2 Technologies | Software, Data & Intelligence',
+    title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
-      'SG2 Technologies builds intelligent systems that connect information, simplify operations and enable better decisions.',
+      'SG2 engineers connected software, data and intelligent systems that help organizations across industries simplify operations and understand their business.',
     indexable: true,
   },
   {
     path: '/technology',
-    title: 'Technology | SG2 Technologies',
+    title: 'Our Approach | SG2 Technologies',
     description:
-      'Explore how Software, Data and Intelligence work together to address business challenges.',
+      'The problem comes first and technology follows. See how SG2 connects integration, data, software and intelligence.',
     indexable: true,
   },
   {
     path: '/expertise',
-    title: 'Expertise | SG2 Technologies',
+    title: 'Expertise: Software, Data and Intelligence | SG2',
     description:
-      'Explore SG2’s three connected disciplines: Software, Data and Intelligence.',
+      'Three connected disciplines: complexity into connected systems, information into understanding, and understanding into action.',
     indexable: true,
   },
   {
     path: '/expertise/software',
-    title: 'Software Expertise | SG2 Technologies',
+    title: 'Software Engineering Expertise | SG2 Technologies',
     description:
-      'Software engineering around organizational needs, from digital products to connected systems and modernization.',
+      'Software that brings disconnected processes, applications and business operations together.',
     indexable: true,
   },
   {
     path: '/expertise/data',
-    title: 'Data Expertise | SG2 Technologies',
+    title: 'Data and Visibility Expertise | SG2 Technologies',
     description:
-      'Bring fragmented information together for meaningful visibility through analytics, integration and data quality.',
+      'Connect, organize and transform fragmented information into meaningful business visibility.',
     indexable: true,
   },
   {
     path: '/expertise/intelligence',
-    title: 'Intelligence Expertise | SG2 Technologies',
+    title: 'Intelligent Systems Expertise | SG2 Technologies',
     description:
-      'Explore intelligent automation, decision support, predictive intelligence and AI-enabled business solutions.',
+      'Capabilities that help organizations move beyond reporting toward informed decisions and more effective operations.',
+    indexable: true,
+  },
+  {
+    path: '/industries',
+    shareImage: '/social/industries.png',
+    title: 'Industries | SG2 Technologies',
+    description:
+      'Software, data and intelligence for healthcare, government, restaurants, retail, financial services, supply chain, media and enterprise organizations.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/marketing-intelligence',
+    shareImage: '/social/marketing-intelligence.png',
+    title: 'Marketing Intelligence Solutions | SG2 Technologies',
+    description:
+      'Connect fragmented marketing data, consolidate campaign performance and engineer reporting that shows what your marketing achieves.',
     indexable: true,
   },
   {
     path: '/solutions',
     title: 'Solutions | SG2 Technologies',
     description:
-      'Explore SG2 Financial Intelligence, Franchise Management and custom software engineering.',
+      'Franchise management, marketing, financial and operational intelligence, connected business systems and custom technology solutions.',
     indexable: true,
   },
   {
@@ -94,7 +112,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/franchise-management.png',
     title: 'Franchise Management Solutions | SG2 Technologies',
     description:
-      'A connected approach to finance, inventory, workforce, operations and predictive intelligence for growing restaurant businesses.',
+      'Connected solutions for multi-location restaurant businesses: consolidated sales, payout reconciliation, royalties and operational visibility.',
     indexable: true,
   },
   {
@@ -108,32 +126,33 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/about',
     shareImage: '/social/about.png',
-    title: 'About SG2 | Software, Data & Intelligence',
+    title: 'About SG2 Technologies',
     description:
-      'Learn how SG2 brings Software, Data and Intelligence together to help organizations solve complex problems.',
+      'Who SG2 is, what we believe, and the vision, mission, principles and people behind our software, data and intelligence engineering.',
     indexable: true,
   },
   {
     path: '/about/team',
     shareImage: '/social/team.png',
-    title: 'Meet the Team | SG2 Technologies',
-    description: 'Meet the people behind SG2 Technologies. Team profiles are coming soon.',
-    indexable: false,
+    title: 'Our People | SG2 Technologies',
+    description:
+      'Different perspectives. One purpose. How engineering, product, design and business work together at SG2 Technologies.',
+    indexable: teamMembers.length > 0,
   },
   {
     path: '/work',
     shareImage: '/social/work.png',
-    title: 'Our Work | How We Deliver Software | SG2 Technologies',
+    title: 'How We Deliver | SG2 Technologies',
     description:
-      'Explore SG2’s restaurant software development and see how we plan, build and review software. Client outcomes will be shared after verification and approval.',
+      'How SG2 understands, defines, engineers and validates software around real operational needs, with documentation you can maintain from.',
     indexable: true,
   },
   {
     path: '/contact',
     shareImage: '/social/contact.png',
-    title: 'Book a Demo or Discuss a Project | SG2 Technologies',
+    title: 'Start a Conversation | SG2 Technologies',
     description:
-      'Request a product demonstration of SG2 Financial Intelligence or Franchise Management, or start a conversation about custom software.',
+      'Tell SG2 about the business challenge you are trying to solve, or request a product demonstration.',
     indexable: true,
   },
 ]

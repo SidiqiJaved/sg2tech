@@ -7,5 +7,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
-  build: { sourcemap: false },
+  // Never inline fonts: the production CSP is font-src 'self', which blocks data: URIs.
+  build: {
+    sourcemap: false,
+    assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined),
+  },
 })

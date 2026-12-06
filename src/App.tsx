@@ -6,6 +6,8 @@ import { CustomSoftwarePage } from '@/pages/CustomSoftwarePage'
 import { FinancialIntelligencePage } from '@/pages/FinancialIntelligencePage'
 import { FranchiseManagementPage } from '@/pages/FranchiseManagementPage'
 import { HomePage } from '@/pages/HomePage'
+import { IndustriesPage } from '@/pages/IndustriesPage'
+import { MarketingIntelligencePage } from '@/pages/MarketingIntelligencePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { TeamPage } from '@/pages/TeamPage'
 import { WorkPage } from '@/pages/WorkPage'
@@ -30,7 +32,9 @@ export function App() {
         <Route path="expertise/software" element={<ExpertiseDetailPage id="software" />} />
         <Route path="expertise/data" element={<ExpertiseDetailPage id="data" />} />
         <Route path="expertise/intelligence" element={<ExpertiseDetailPage id="intelligence" />} />
+        <Route path="industries" element={<IndustriesPage />} />
         <Route path="solutions" element={<SolutionsPage />} />
+        <Route path="solutions/marketing-intelligence" element={<MarketingIntelligencePage />} />
         <Route path="solutions/financial-intelligence" element={<FinancialIntelligencePage />} />
         <Route path="solutions/franchise-management" element={<FranchiseManagementPage />} />
         <Route path="services/custom-software-development" element={<CustomSoftwarePage />} />

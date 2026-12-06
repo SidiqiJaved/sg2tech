@@ -29,10 +29,7 @@ const stages = [
 
 const documents = [
   ['Business and functional requirements', 'What the software must do, and why.'],
-  [
-    'Product roadmaps and priorities',
-    'What is being built now, what is next, and what is deferred.',
-  ],
+  ['Priorities and delivery plan', 'What matters most, and the order in which it is delivered.'],
   ['User workflows', 'How people move through the software to get their work done.'],
   ['Architecture and integration documentation', 'How the pieces fit together and exchange data.'],
   ['Technical decisions', 'The options considered and the reasons for the choice made.'],
@@ -45,73 +42,38 @@ export function WorkPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Our work"
+        eyebrow="How we deliver"
         title="Software built around the work you do."
         lead="Every solution begins with understanding the business behind it. At SG2 Technologies, we bring discovery, product thinking, engineering, testing and documentation together to develop software around practical operational needs."
       />
 
       <Section>
         <SectionHeader
-          eyebrow="Restaurant software · Active development"
+          eyebrow="Applied engineering · Restaurant groups"
           title="Restaurant Financial Intelligence"
-          lead="We are developing Financial Intelligence around the reporting and operational needs of multi-location restaurants."
+          lead="This way of working, applied to the reporting and operational needs of multi-location restaurants."
         />
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           <div className="rule-tick pt-5">
-            <h3 className="t-h3">The problem we are working on</h3>
+            <h3 className="t-h3">The problem</h3>
             <p className="t-body mt-3">
               Multi-location restaurant reporting brings together sales, platform deductions and
-              payouts from different sources. This implementation focuses on making those figures
-              easier to review alongside franchise finance workflows.
+              payouts from different sources, each with its own definitions and timing.
             </p>
           </div>
           <div className="rule-tick pt-5">
-            <h3 className="t-h3">SG2's role</h3>
+            <h3 className="t-h3">What we engineer</h3>
             <p className="t-body mt-3">
-              We are developing the reporting and integration workflows, along with tools for
-              franchise management, invoicing and royalties. Each workflow needs clear financial
-              definitions and supporting records.
+              Reporting and integration workflows, with franchise management, invoicing and royalty
+              tools that keep clear financial definitions and supporting records.
             </p>
           </div>
-        </div>
-        <dl className="mt-10 grid gap-6 md:grid-cols-3">
-          {[
-            [
-              'Current stage',
-              'Active development. We are not presenting this as a completed production rollout.',
-            ],
-            [
-              'Active development',
-              'Financial reporting, POS and delivery-platform workflows, franchise management, invoicing and royalties.',
-            ],
-            [
-              'Planned enhancements',
-              'Insights and alerts; additional integrations subject to discovery and implementation verification.',
-            ],
-          ].map(([title, detail]) => (
-            <div key={title} className="rule-tick pt-5">
-              <dt className="font-semibold">{title}</dt>
-              <dd className="t-body mt-3">{detail}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-8 rounded-lg border border-line bg-ivory p-6">
-          <h3 className="font-semibold">Results will follow verified milestones</h3>
-          <p className="t-body mt-2">
-            We will share delivery milestones and outcomes once they are verified and approved for
-            publication. We are not claiming time savings, revenue gains or financial results at
-            this stage.
-          </p>
         </div>
         <div className="mt-8">
           <Button to="/solutions/financial-intelligence#walkthrough" variant="secondary">
             Try the Illustrative Walkthrough
           </Button>
         </div>
-        <p className="t-caption mt-8">
-          Engagement context supplied by SG2. Product previews use synthetic data. No client
-          financial results, internal architecture, screenshots or testimonials are presented.
-        </p>
       </Section>
       <Section tone="soft">
         <SectionHeader eyebrow="How we work" title="Understand the problem, then build and test." />
@@ -137,7 +99,6 @@ export function WorkPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeader
-              index="05"
               eyebrow="How we document our work"
               title="Documentation is part of the product."
               lead="It keeps the work transparent while it is built, preserves continuity when people change, and lets you maintain and own the software long after delivery."

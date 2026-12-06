@@ -10,6 +10,10 @@ const capabilities = [
     'Customer-facing and internal tools designed around a specific workflow.',
   ],
   [
+    'CRM and revenue technology',
+    'Salesforce, marketing technology and sales technology shaped around how your teams win and serve customers.',
+  ],
+  [
     'Internal business platforms',
     'One system for the work that currently spans spreadsheets, email and several tools.',
   ],
@@ -75,7 +79,7 @@ export function CustomSoftwarePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Engineering · Custom Software Development"
+        eyebrow="Engineering · Custom Technology Solutions"
         title="Built around your business, not the other way around."
         lead="Some requirements cannot be met by off-the-shelf tools. SG2 designs and builds the software your organization actually needs, from connected data and integrations to workflow platforms and intelligent applications."
         actions={
@@ -219,7 +223,7 @@ export function CustomSoftwarePage() {
       <CtaBand
         title="Tell us what you need to build."
         primary={{ label: 'Discuss a Custom Project', to: '/contact?inquiry=custom' }}
-        secondary={{ label: 'Explore our products', to: '/solutions/financial-intelligence' }}
+        secondary={{ label: 'Explore our solutions', to: '/solutions' }}
       />
     </>
   )

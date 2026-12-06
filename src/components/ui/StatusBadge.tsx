@@ -1,18 +1,14 @@
 import { cn } from '@/lib/cn'
 
-/** Capability maturity. Keep honest: only mark `available` for shipped functionality. */
-export type Status = 'available' | 'development' | 'planned' | 'illustrative'
+/** Labels a visual or capability. Public pages do not publish internal delivery status. */
+export type Status = 'available' | 'illustrative'
 
 const labels: Record<Status, string> = {
   available: 'Available now',
-  development: 'In development',
-  planned: 'Planned',
   illustrative: 'Illustrative',
 }
 const styles: Record<Status, string> = {
   available: 'bg-sage text-sage-deep',
-  development: 'bg-copper-soft text-copper-ink',
-  planned: 'border border-ink-mute/50 text-ink-soft',
   illustrative: 'border border-dashed border-ink-mute/60 text-ink-soft',
 }
 

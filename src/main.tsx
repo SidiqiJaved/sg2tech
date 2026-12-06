@@ -3,7 +3,9 @@ import { hydrateRoot, createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import './styles/index.css'
-import './styles/typography.css'
+import './styles/site.css'
+import './styles/diagrams.css'
+import './styles/narrative.css'
 
 const container = document.getElementById('root')!
 const app = (

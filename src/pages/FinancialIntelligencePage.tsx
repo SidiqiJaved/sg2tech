@@ -36,18 +36,17 @@ export function FinancialIntelligencePage() {
           </>
         }
       />
-      <div className="container-page pb-10">
+      <div className="container-page pb-4 pt-10">
         <p className="t-caption max-w-3xl">
-          Financial Intelligence is in active development. These previews use made-up data to show
-          how the product could work. We will confirm which features and integrations are available
-          when we discuss your needs.
+          The views below use illustrative data. We shape measures, rules and connections around how
+          your restaurants operate.
         </p>
         <nav aria-label="Financial Intelligence capabilities" className="mt-6 flex flex-wrap gap-3">
           {capabilities.map(([id, label], i) => (
             <a
               key={id}
               href={`#${id}`}
-              className="rounded-full border border-line px-4 py-2 text-sm hover:border-copper-deep hover:text-copper-deep"
+              className="inline-flex min-h-11 items-center rounded-control border border-line px-4 py-2 text-sm hover:border-copper-deep hover:text-copper-deep"
             >
               0{i + 1} · {label}
             </a>
@@ -76,9 +75,9 @@ export function FinancialIntelligencePage() {
       <Section id="workflows">
         <span id="walkthrough" />
         <SectionHeader
-          eyebrow="Try it with sample data"
+          eyebrow="Try it with illustrative data"
           title="Choose a location. Review a payout."
-          lead="Use this short walkthrough to see how a finance team could investigate a difference. The controls change only the made-up data shown here."
+          lead="Use this short walkthrough to see how a finance team could investigate a difference. The controls change only the illustrative data shown here."
         />
         <div className="mt-10">
           <ProductFrame title="Interactive walkthrough">
@@ -91,7 +90,7 @@ export function FinancialIntelligencePage() {
           index="02"
           eyebrow="Sales and Channels"
           title="Know where each number comes from."
-          lead="Compare sales channels while keeping the source and ingestion method visible. File-based reporting and direct API connectivity are different capabilities."
+          lead="Compare sales channels while every figure stays traceable to the platform it came from."
         />
         <div className="mt-10">
           <IntegrationFlow />
@@ -113,9 +112,8 @@ export function FinancialIntelligencePage() {
           </ProductFrame>
         </div>
         <p className="t-caption mt-5">
-          The preview uses fictional platform names and hypothetical fee rates. Reported payouts are
-          source statement amounts, not verified bank deposits. Transaction-level investigation is
-          an intended workflow; this preview does not open real transaction records.
+          This view uses fictional platform names and hypothetical fee rates. Reported payouts are
+          source statement amounts, not verified bank deposits.
         </p>
       </Section>
       <Section id="royalties">
@@ -128,9 +126,8 @@ export function FinancialIntelligencePage() {
               lead="Calculate franchise royalties from agreed sales definitions and rates. Review invoices, financial reports and supporting transaction records together."
             />
             <p className="t-body mt-6">
-              Royalty calculation and invoice management are in active development. Rules,
-              adjustments, approvals and delivery are defined per engagement; the synthetic invoice
-              illustrates a workflow rather than a completed billing system.
+              We configure rules, adjustments, approvals and delivery around your franchise
+              agreements. The invoice shown uses illustrative data.
             </p>
             <div className="mt-6">
               <Button to="/solutions/franchise-management" variant="secondary">
@@ -146,13 +143,13 @@ export function FinancialIntelligencePage() {
       <Section tone="soft" id="insights">
         <SectionHeader
           index="05"
-          eyebrow="Future direction · Planned"
+          eyebrow="Insights and Alerts"
           title="Spot fees and payouts that need a closer look."
-          lead="We plan to help teams spot unusual fees, find missing payouts and notice changes in location performance."
+          lead="We design intelligent checks that surface unusual fees, missing payouts and changes in location performance for your team to review."
         />
         <p className="t-body mt-6 max-w-3xl">
-          Insights and alerts are planned. They are not available in this preview. We will agree on
-          what gets flagged and how your team reviews it before building these features.
+          Your finance team decides what is worth flagging and how it is reviewed, and each check is
+          validated against your own data.
         </p>
       </Section>
       <Section>
@@ -161,34 +158,29 @@ export function FinancialIntelligencePage() {
           <Faq
             items={[
               {
-                q: 'Which integrations are live?',
+                q: 'How does platform information get in?',
                 a: (
                   <p>
-                    This website documents report-based Uber Eats and DoorDash workflows and Clover
-                    file ingestion, but does not contain their implementation. Live connectivity
-                    must be confirmed during discovery. Clover API connectivity is planned; Toast
-                    and Grubhub are unverified.
+                    Through platform reports, files or APIs, depending on what each platform and
+                    your account make available. We confirm the right method for every source when
+                    we scope your solution.
                   </p>
                 ),
               },
               {
-                q: 'Does this show profit?',
+                q: 'Can this show profitability?',
                 a: (
                   <p>
-                    No. Gross sales, deductions, expected payouts and reported payouts are separate
-                    measures. Profit requires operating costs and accounting records beyond this
-                    preview.
+                    Profitability needs your cost data, such as labor, food and rent, alongside
+                    sales and deductions. We design that analysis around your accounting records.
+                    The views on this page cover sales, fees and payouts.
                   </p>
                 ),
               },
               {
-                q: 'Can I use this dashboard today?',
+                q: 'Is any real business data shown here?',
                 a: (
-                  <p>
-                    This is an illustrative product preview. SG2 is developing the offering for
-                    restaurant operators. We confirm available workflows, implementation scope and
-                    onboarding before an engagement.
-                  </p>
+                  <p>No. Every location, platform name and figure on this page is illustrative.</p>
                 ),
               },
             ]}

@@ -116,7 +116,7 @@ function TrendChart() {
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={`Illustrative weekly gross sales and net payout over 12 weeks. In ${PERIOD.label}, gross sales were ${usd(lastPoint.gross)} and net payout was ${usd(lastPoint.net)}.`}
-      className="h-auto w-full text-ink-mute"
+      className="mx-auto h-auto w-full max-w-2xl text-ink-mute"
     >
       {[50000, 60000, 70000, 80000].map((g) => (
         <g key={g}>

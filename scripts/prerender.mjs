@@ -22,8 +22,12 @@ const orgJsonLd = {
   '@type': 'Organization',
   name: 'SG2 Technologies, LLC',
   url: SITE_URL,
+  logo: `${SITE_URL}/icon-512.png`,
+  email: 'hello@sg2tech.com',
+  telephone: '+1-202-468-1590',
+  slogan: 'Engineering clarity from complexity.',
   description:
-    'SG2 Technologies builds intelligent systems that connect information, simplify operations and enable better decisions.',
+    'SG2 Technologies designs connected software, data and intelligent systems that help organizations simplify operations and understand their business.',
 }
 
 function head(meta, { home = false } = {}) {

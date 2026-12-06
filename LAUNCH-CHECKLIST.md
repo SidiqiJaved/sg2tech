@@ -1,5 +1,32 @@
 # Launch checklist: real assets and business details needed
 
+## Redesign review (December 2026): resolve before production
+
+This section is current. The sections below it are the history of earlier reviews; where they
+conflict with this one (for example capability status badges), this section applies.
+
+### Needs your confirmation
+- [ ] **Platform experience claim.** The homepage shows Uber Eats, DoorDash, Grubhub and Clover under "Experience Across Leading Platforms". Confirm the nature of SG2's experience with each. Earlier notes below recorded Grubhub as unverified and Clover ingestion as SFTP/CSV with the direct API planned.
+- [ ] **Logo permission.** The files in `src/assets/platforms` are Wikimedia Commons copies. Review each company's brand guidelines, obtain permission where required and replace them with official brand-portal files.
+- [ ] **Capabilities now stated without "planned".** Per the new brief, AI insights, inventory, workforce, inspections, forecasting and similar are presented as things SG2 engineers. This replaces the earlier decision to mark AI items **Planned**. Confirm each is deliverable, and that nothing reads as a shipped product feature that is not.
+- [ ] **Salesforce, Salesforce Marketing Cloud Intelligence and Power BI.** Confirm whether this is SG2 company experience, the professional experience of individuals, or both.
+- [ ] **"Because SG2 also builds its own software products"** on the Custom Software page.
+- [ ] **Industry pages.** Confirm the healthcare and government wording is acceptable. No contracts, clearances, certifications or compliance claims are made.
+
+### Assets and content to supply
+- [ ] Approved team names, titles, biographies, expertise and photographs (`src/content/team.ts`).
+- [ ] Approved product screenshots (current product visuals are illustrative).
+- [ ] Complete brand package. The supplied folder's `START-HERE.html` points to subfolders that were not included (among them the simplified light SVG and `favicon.ico`).
+- [ ] Verified security practices, if you want specifics published.
+
+### Technical
+- [ ] **Canonical origin.** The build default is `https://sg2tech.com`; the live site is `https://www.sg2tech.com`. Decide, set `VITE_SITE_URL`, and update the validators that expect the non-www form.
+- [ ] **Contact delivery is untested** against Netlify. `netlify.toml` enables the form for every Netlify build.
+- [ ] Redirects for legacy URLs.
+- [ ] On a deploy preview: Lighthouse (mobile and desktop), screen-reader pass, CSP check in the console, Safari and Firefox, and a real phone.
+- [ ] Legal review of the policy pages if the new capability and industry statements affect them. Their content was not changed.
+- [ ] **Explicit approval before publishing.**
+
 ## STATUS SUMMARY (final review)
 
 Content direction is approved. The site is **not yet cleared for production**. Remaining blockers:

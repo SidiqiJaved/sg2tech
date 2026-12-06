@@ -1,31 +1,14 @@
-import { StatusBadge } from '@/components/ui/StatusBadge'
 import { cn } from '@/lib/cn'
 
 const sources = [
-  {
-    name: 'Uber Eats',
-    how: 'Platform financial reports',
-    badges: [['development', 'Report-based workflow']],
-  },
-  {
-    name: 'DoorDash',
-    how: 'Platform financial reports',
-    badges: [['development', 'Report-based workflow']],
-  },
-  {
-    name: 'Clover POS',
-    how: 'Sales data via SFTP or CSV file',
-    badges: [
-      ['development', 'SFTP / CSV workflow'],
-      ['planned', 'Direct API'],
-    ],
-  },
-  { name: 'Toast', how: 'Integration not verified', badges: [['planned', 'Requires discovery']] },
-  { name: 'Grubhub', how: 'Integration not verified', badges: [['planned', 'Requires discovery']] },
+  { name: 'Clover', how: 'Point of sale sales information' },
+  { name: 'Uber Eats', how: 'Delivery orders, fees and payouts' },
+  { name: 'DoorDash', how: 'Delivery orders, fees and payouts' },
+  { name: 'Grubhub', how: 'Delivery orders, fees and payouts' },
 ] as const
 
 const stages = [
-  ['Ingest', 'Bring source files and reports in'],
+  ['Connect', 'Bring platform information in'],
   ['Structure', 'Map every source to one consistent model'],
   ['Report', 'Statements, trends and location views'],
 ] as const
@@ -37,7 +20,7 @@ const outputs = [
   'Location comparison',
 ]
 
-/** Source-to-report data flow. Reflects confirmed ingestion methods only. */
+/** Source-to-report data flow. Claims experience with these sources, never a partnership. */
 export function IntegrationFlow({ dark = false }: { dark?: boolean }) {
   const box = dark ? 'border-line-dark bg-[#1f2227]' : 'border-line bg-paper'
   return (
@@ -48,14 +31,6 @@ export function IntegrationFlow({ dark = false }: { dark?: boolean }) {
             <li key={s.name} className={cn('rounded border p-4', box)}>
               <p className="font-display text-lg tracking-tight">{s.name}</p>
               <p className="t-caption mt-0.5">{s.how}</p>
-              <p className="mt-3 flex flex-wrap gap-1.5">
-                {s.badges.map(([st, label]) => (
-                  <span key={label} className="inline-flex items-center gap-1.5">
-                    <StatusBadge status={st} />
-                    <span className="text-[0.75rem] opacity-80">{label}</span>
-                  </span>
-                ))}
-              </p>
             </li>
           ))}
         </ul>
@@ -84,12 +59,8 @@ export function IntegrationFlow({ dark = false }: { dark?: boolean }) {
         </ul>
       </div>
       <figcaption className="t-caption mt-4 max-w-3xl">
-        Existing website documentation describes Uber Eats and DoorDash report workflows and Clover
-        SFTP / CSV ingestion. This website repository contains no integration implementation to
-        independently verify live connectivity. SG2 is not affiliated with or endorsed by Uber Eats,
-        DoorDash or Clover. Direct Clover API integration is planned; Clover report ingestion is
-        described in the existing documentation. Toast and Grubhub are unverified discovery
-        candidates, not live integrations. Scope and availability are confirmed per customer.
+        Connection methods depend on what each platform and account make available. SG2 is not
+        affiliated with or endorsed by Uber Eats, DoorDash, Grubhub or Clover.
       </figcaption>
     </figure>
   )
