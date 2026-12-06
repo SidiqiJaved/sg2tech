@@ -14,7 +14,8 @@ This section replaces everything below it where they conflict. Plan: `docs/site-
 - [ ] Case study: written client permission, then named or anonymized.
 - [ ] Founder name, title, bio, photo and experience wording. Team profiles with consent.
 - [ ] Homepage proof slot content.
-- [x] Grubhub is not listed.
+- [x] Logo band shows Uber Eats, DoorDash, Grubhub and Clover (owner decision).
+- [ ] Logo files are Wikimedia Commons copies: check each company’s brand guidelines.
 - [x] "Platforms our team works in" (Salesforce, Power BI, Tableau) approved.
 - [x] Illustrative examples approved. Code ownership statement removed from the site.
 - [ ] Favicon cut and side lockup (`docs/brand/`). The lockup is for proposals and slides only.

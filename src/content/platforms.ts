@@ -1,19 +1,31 @@
 /**
- * Platforms named on the homepage, as typeset text. Listing a name is not a partnership,
+ * Platforms named on the homepage. Naming a platform, or showing its logo, is not a partnership,
  * certification or endorsement, and copy must not suggest one.
  *
- * "Integrations delivered by SG2" lists confirmed integrations only. Do not add a name (for
- * example Grubhub or Toast) without confirmation.
+ * `integrations` appears under "Integrations delivered by SG2": add only confirmed work. The owner
+ * chose to include all four in December 2026. Do not add another name (for example Toast) without
+ * confirmation.
  */
-export const platformGroups = [
-  {
-    id: 'delivered',
-    label: 'Integrations delivered by SG2',
-    names: ['Uber Eats', 'DoorDash', 'Clover'],
-  },
-  {
-    id: 'team',
-    label: 'Platforms our team works in',
-    names: ['Salesforce', 'Microsoft Power BI', 'Tableau'],
-  },
-] as const
+import clover from '@/assets/platforms/clover.svg'
+import doordash from '@/assets/platforms/doordash.svg'
+import grubhub from '@/assets/platforms/grubhub.svg'
+import ubereats from '@/assets/platforms/ubereats.svg'
+
+export interface Integration {
+  name: string
+  logo: string
+  /** viewBox width divided by height */
+  ratio: number
+  /** Rendered height in pixels, tuned so the wordmarks look optically equal. */
+  height: number
+}
+
+export const integrations: Integration[] = [
+  { name: 'Uber Eats', logo: ubereats, ratio: 1052 / 170, height: 27 },
+  { name: 'DoorDash', logo: doordash, ratio: 154 / 18, height: 20 },
+  { name: 'Grubhub', logo: grubhub, ratio: 371 / 78, height: 30 },
+  { name: 'Clover', logo: clover, ratio: 164 / 40, height: 38 },
+]
+
+/** Typeset, without logos. */
+export const teamPlatforms = ['Salesforce', 'Microsoft Power BI', 'Tableau'] as const
