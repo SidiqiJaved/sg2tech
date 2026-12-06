@@ -2,44 +2,31 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { Horizon } from '@/components/diagrams/Horizon'
 import { PeopleDirectory } from '@/components/sections/PeopleDirectory'
-import { Perspectives } from '@/components/sections/Perspectives'
-import { Button } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
+import { WhySg2 } from '@/components/sections/WhySg2'
+import { CtaBand } from '@/components/ui/Blocks'
+import { DraftSlot } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { mission, people, principles, values, vision } from '@/content/identity'
-import { company, contact } from '@/content/site'
+import { stages } from '@/content/delivery'
+import { founder } from '@/content/founder'
+import { mission, people, vision } from '@/content/identity'
+import { company } from '@/content/site'
 import { teamMembers } from '@/content/team'
+import { isProduction } from '@/lib/env'
+
+const showFounder = !!founder || !isProduction
 
 const chapters = [
   ['who', 'Who we are'],
   ['vision', 'Vision'],
   ['mission', 'Mission'],
   ['why', 'Why SG2'],
+  ...(showFounder ? ([['founder', 'Leadership']] as const) : []),
   ['people', 'Our people'],
-  ['values', 'Our values'],
-] as const
-
-const ways = [
-  [
-    'Bring us a challenge',
-    'Something is slow, unclear or unreliable and you want it understood properly.',
-    '/contact?inquiry=custom',
-  ],
-  [
-    'See a solution',
-    'Walk through how we approach restaurant finance and franchise operations.',
-    '/contact?inquiry=demo',
-  ],
-  [
-    'Strengthen what you run',
-    'Connect, modernize or extend the systems you already depend on.',
-    '/services/custom-software-development#integrations',
-  ],
+  ['delivery', 'How we deliver'],
 ] as const
 
 export function AboutPage() {
-  const leaders = teamMembers.filter((member) => member.group === 'leadership')
   return (
     <>
       <section className="about-open on-dark">
@@ -50,9 +37,8 @@ export function AboutPage() {
           </h1>
           <div className="about-open-foot">
             <p className="t-lead">
-              SG2 Technologies is a software, data and intelligence engineering company. We help
-              organizations whose work has become more complicated than it needs to be, and we build
-              what makes it clear.
+              SG2 Technologies is a technology solutions and software product company. Software.
+              Data. Intelligence.
             </p>
             <nav aria-label="On this page">
               <ul className="about-index">
@@ -72,39 +58,36 @@ export function AboutPage() {
       <Section id="who">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeader eyebrow="Who we are" title="Engineers who begin with the business." />
-          <Reveal className="space-y-6">
+          <div className="space-y-6">
             <p className="t-lead">
               Organizations accumulate systems, spreadsheets and workarounds, each sensible when it
               arrived. Together they hide what is happening and make every change harder than the
               last.
             </p>
             <p className="t-body">
-              We untangle that across industries. In restaurant groups it means seeing sales,
-              platform payouts and royalties across many locations. In marketing it means one
-              measured view of many channels. In any enterprise it means systems that finally work
-              as one.
+              We help organizations in any industry modernize what has aged, connect what is
+              separate and build what is missing. We also make our own software, including SG2
+              Financial Intelligence.
             </p>
             <div className="rule-tick pt-6">
               <h3 className="t-label text-copper-deep">Our purpose</h3>
               <p className="t-h3 mt-4">{company.purpose}</p>
             </div>
-          </Reveal>
+          </div>
         </div>
       </Section>
 
       <Section id="vision" tone="ink" labelledBy="vision-title">
-        <Reveal>
-          <p className="t-label mb-6 text-copper-lift">Our vision</p>
-          <h2 id="vision-title" className="statement">
-            {vision.statement}
-          </h2>
-        </Reveal>
+        <p className="t-label mb-6 text-copper-lift">Our vision</p>
+        <h2 id="vision-title" className="statement">
+          {vision.statement}
+        </h2>
         <Horizon />
         <p className="t-lead max-w-3xl">{vision.narrative}</p>
       </Section>
 
       <Section id="mission" tone="soft" labelledBy="mission-title">
-        <Reveal className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
           <p className="t-label pt-3 text-copper-deep">Our mission</p>
           <div>
             <h2 id="mission-title" className="statement">
@@ -112,32 +95,51 @@ export function AboutPage() {
             </h2>
             <p className="t-lead mt-8 max-w-3xl">{mission.narrative}</p>
           </div>
-        </Reveal>
+        </div>
       </Section>
 
       <Section id="why">
-        <SectionHeader
-          eyebrow="Why SG2"
-          title="What our principles mean when you work with us."
-          className="mb-12"
-        />
-        <dl>
-          {principles.map(({ id, name, practice }) => (
-            <Reveal
-              key={id}
-              className="rule-tick grid gap-3 py-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16"
-            >
-              <dt className="t-h3">{name}</dt>
-              <dd className="t-lead">{practice}</dd>
-            </Reveal>
-          ))}
-        </dl>
-        <Link to="/work" className="arrow-link mt-4">
-          How we deliver software <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
+        <SectionHeader eyebrow="Why SG2" title="A different starting point." className="mb-8" />
+        <WhySg2 />
       </Section>
 
-      <Section id="people" tone="soft" labelledBy="people-title">
+      {showFounder && (
+        <Section id="founder" tone="soft">
+          <SectionHeader eyebrow="Founder and leadership" title="Who leads SG2." />
+          {founder ? (
+            <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
+              {founder.photo && (
+                <img
+                  className="person-photo"
+                  src={founder.photo}
+                  alt={`Portrait of ${founder.name}`}
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                />
+              )}
+              <div>
+                <h3 className="t-h3">{founder.name}</h3>
+                <p className="t-label mt-2 text-copper-deep">{founder.title}</p>
+                <p className="t-body mt-4 max-w-2xl">{founder.bio}</p>
+                <h4 className="t-label mt-8 text-ink-soft">Professional experience</h4>
+                <ul className="t-body mt-2">
+                  {founder.experience.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="t-caption mt-3">
+                  Individual professional experience, not SG2 client engagements.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <DraftSlot className="mt-10" label="Founder: name, title, bio, experience and photo" />
+          )}
+        </Section>
+      )}
+
+      <Section id="people" labelledBy="people-title">
         <div className="split-head">
           <div>
             <p className="t-label mb-5 text-copper-deep">Our people</p>
@@ -151,58 +153,28 @@ export function AboutPage() {
             ))}
           </div>
         </div>
-        <Perspectives />
-        <PeopleDirectory members={leaders} />
-        {teamMembers.length > leaders.length && (
-          <div className="mt-12">
-            <Button to="/about/team" variant="secondary">
-              Meet everyone
-            </Button>
-          </div>
+        <PeopleDirectory />
+        {teamMembers.length === 0 && (
+          <DraftSlot className="mt-10" label="Team profiles: names, titles, bios and photos" />
         )}
       </Section>
 
-      <Section id="values" labelledBy="values-title">
-        <p className="t-label mb-5 text-copper-deep">Our values</p>
-        <h2 id="values-title" className="sr-only">
-          Our values
-        </h2>
-        <Reveal>
-          <p className="manifesto">
-            {values.map(([value, meaning]) => (
-              <span key={value}>
-                <strong>{value}</strong> {meaning}{' '}
-              </span>
-            ))}
-          </p>
-        </Reveal>
-      </Section>
-
-      <Section id="engage" tone="ink" labelledBy="engage-title">
-        <SectionHeader
-          eyebrow="Work with us"
-          title={<span id="engage-title">Start where you are.</span>}
-          className="mb-10"
-        />
-        <ul className="engage-list">
-          {ways.map(([title, detail, to]) => (
-            <li key={title}>
-              <Link to={to}>
-                <h3 className="t-h3">{title}</h3>
-                <span className="t-body">{detail}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
+      <Section id="delivery" tone="soft">
+        <SectionHeader eyebrow="How we deliver" title="Four stages, in the open." />
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {stages.map(([title], i) => (
+            <li key={title} className="rule-tick pt-5">
+              <p className="t-label text-copper-deep">0{i + 1}</p>
+              <h3 className="t-h3 mt-2">{title}</h3>
             </li>
           ))}
-        </ul>
-        <p className="t-body mt-8">
-          Or write to{' '}
-          <a className="underline underline-offset-4 hover:text-white" href={contact.emailHref}>
-            {contact.email}
-          </a>
-          .
-        </p>
+        </ol>
+        <Link to="/work/#how-we-deliver" className="arrow-link mt-6">
+          How we deliver, in full <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </Section>
+
+      <CtaBand />
     </>
   )
 }
