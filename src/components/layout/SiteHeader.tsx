@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { contact, contactLink, primaryNav, type NavLink } from '@/content/site'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 
 function useCurrent() {
   const { pathname } = useLocation()
@@ -139,6 +140,7 @@ export function SiteHeader() {
             {contactLink.label}
           </Link>
         </nav>
+        <ThemeToggle className="theme-toggle-bar" />
         <button
           ref={trigger}
           type="button"
@@ -188,6 +190,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <ThemeToggle className="mt-8" />
           <p className="t-label mt-8 text-accent-lift">Reach us directly</p>
           <p className="mt-1">
             <a className="footer-link" href={contact.emailHref}>

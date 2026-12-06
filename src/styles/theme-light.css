@@ -1,0 +1,59 @@
+/*
+ * The light theme a visitor can choose instead of the default navy. It only re-assigns tokens
+ * from tokens.css. Dark remains in the footer and in one feature band per page.
+ */
+:root[data-theme='light'] {
+  --color-dark: #171717;
+  --color-dark-deep: #101010;
+  --color-panel: #222224;
+  --color-panel-accent: #2a1a12;
+  --color-edge-dark: #333333;
+  --color-on-dark-bright: #e5e7eb;
+  --color-on-dark-soft: #c9cbd0;
+  --color-on-dark-muted: #a8abb3;
+  --color-on-dark-faint: #989ca4;
+  --color-art: #6a6d73;
+  --color-art-mid: #8b8f97;
+  --color-art-bright: #b9bcc2;
+  --color-art-faint: #55585e;
+  --color-surface: #efece5;
+  --color-surface-deep: #e7e3da;
+  --color-edge: #ded9ce;
+  --color-fg: #171717;
+  --color-fg-soft: #404348;
+  --color-fg-muted: #575d6a;
+  --color-page: #f7f5f1;
+  --color-accent-text: #a33800;
+}
+
+/* Every dark band except the footer and each page's one feature band becomes light. */
+:root[data-theme='light']
+  .on-dark:not(.site-footer, #connected, #applies, #vision, #documentation) {
+  --color-dark: #ede9e1;
+  --color-dark-deep: #e7e3da;
+  --color-panel: #ffffff;
+  --color-panel-accent: #ffe6d8;
+  --color-edge-dark: #d3cdc0;
+  --color-on-dark: #171717;
+  --color-on-dark-bright: #26282b;
+  --color-on-dark-soft: #3f4247;
+  --color-on-dark-muted: #52565e;
+  --color-on-dark-faint: #6a6e76;
+  --color-accent-lift: #983400;
+  --color-art: #8b857a;
+  --color-art-mid: #746f66;
+  --color-art-bright: #57534c;
+  --color-art-faint: #bab3a5;
+
+  img.logo-for-dark {
+    display: none;
+  }
+  img.logo-for-light {
+    display: block;
+  }
+}
+
+/* Orange is too faint as a thin current-page line on the light header. */
+:root[data-theme='light'] .site-header .site-nav a:not(.site-nav-contact) {
+  background-image: linear-gradient(var(--color-accent-text) 0 0);
+}
