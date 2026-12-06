@@ -223,8 +223,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-signal,
-  .hero-layer,
-  .pillar-bridge::before {
+  .hero-layer {
     animation: none;
   }
   .dg-signal {
@@ -243,8 +242,7 @@
     display: none;
   }
   .dg-pulse,
-  .dg-dash,
-  .pillar-bridge::before {
+  .dg-dash {
     animation: none;
   }
 }

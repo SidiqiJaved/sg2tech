@@ -1,4 +1,6 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
+import { offerings } from './offerings'
+
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(/\/$/, '')
 
 export const company = {
@@ -25,46 +27,42 @@ export interface NavLink {
   to: string
   /** Other route prefixes that belong to this section, for the active state. */
   also?: string[]
+  /** Shown as a menu on wide screens and as an indented list on narrow ones. */
+  children?: NavLink[]
 }
 
-/** Primary navigation. Add a section here; new industries belong under Solutions. */
+const solutionLinks: NavLink[] = offerings.map(({ name, path }) => ({ label: name, to: path }))
+const product: NavLink = {
+  label: 'SG2 Financial Intelligence',
+  to: '/products/financial-intelligence/',
+}
+
 export const primaryNav: NavLink[] = [
-  { label: 'Expertise', to: '/expertise' },
-  { label: 'Solutions', to: '/solutions', also: ['/services'] },
-  { label: 'Industries', to: '/industries' },
-  { label: 'Our Approach', to: '/technology' },
-  { label: 'About', to: '/about', also: ['/work'] },
-]
-
-export const contactLink: NavLink = { label: 'Contact', to: '/contact' }
-
-export const footerGroups: { label: string; links: NavLink[] }[] = [
-  {
-    label: 'Expertise',
-    links: [
-      { label: 'Software', to: '/expertise/software' },
-      { label: 'Data', to: '/expertise/data' },
-      { label: 'Intelligence', to: '/expertise/intelligence' },
-    ],
-  },
   {
     label: 'Solutions',
-    links: [
-      { label: 'Franchise Management', to: '/solutions/franchise-management' },
-      { label: 'Marketing Intelligence', to: '/solutions/marketing-intelligence' },
-      { label: 'Financial Intelligence', to: '/solutions/financial-intelligence' },
-      { label: 'Custom Solutions', to: '/services/custom-software-development' },
-    ],
+    to: '/solutions/',
+    also: ['/industries'],
+    children: [...solutionLinks, { label: 'Industries', to: '/industries/' }],
   },
+  // One product, so the label goes straight to it. Add a menu when there is a second.
+  { label: 'Products', to: product.to, also: ['/products'] },
+  { label: 'Work', to: '/work/' },
+  { label: 'About', to: '/about/' },
+]
+
+export const contactLink: NavLink = { label: 'Start a conversation', to: '/contact/' }
+
+export const footerGroups: { label: string; links: NavLink[] }[] = [
+  { label: 'Solutions', links: solutionLinks },
+  { label: 'Product', links: [product] },
   {
     label: 'Company',
     links: [
-      { label: 'Industries', to: '/industries' },
-      { label: 'Our Approach', to: '/technology' },
-      { label: 'About SG2', to: '/about' },
-      { label: 'Our People', to: '/about#people' },
-      { label: 'How We Deliver', to: '/work' },
-      { label: 'Start a Conversation', to: '/contact' },
+      { label: 'Industries', to: '/industries/' },
+      { label: 'Work', to: '/work/' },
+      { label: 'About', to: '/about/' },
+      { label: 'Our people', to: '/about/#people' },
+      { label: 'Contact', to: '/contact/' },
     ],
   },
 ]

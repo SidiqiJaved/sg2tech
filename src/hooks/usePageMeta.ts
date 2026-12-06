@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { metaFor } from '@/content/routes'
+import { canonicalFor, metaFor } from '@/content/routes'
 import { SITE_URL } from '@/content/site'
 import { isProduction } from '@/lib/env'
 
@@ -17,7 +17,7 @@ export function usePageMeta(pathname: string) {
       element.content = value
     }
     document.title = meta.title
-    const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
+    const url = SITE_URL + canonicalFor(meta)
     const image = SITE_URL + (meta.shareImage ?? '/social/home.png')
     setMeta('name', 'description', meta.description)
     for (const [key, value] of Object.entries({

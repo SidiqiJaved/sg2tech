@@ -75,7 +75,7 @@ export function CtaBand({
   eyebrow = 'Start a conversation',
   title = 'What challenge are you trying to solve?',
   lead = 'Tell us what is not working, what could work better or what you want to make possible. You do not need a finished brief.',
-  primary = { label: 'Start a conversation', to: '/contact' },
+  primary = { label: 'Start a conversation', to: '/contact/' },
   secondary,
   id,
   visual,
