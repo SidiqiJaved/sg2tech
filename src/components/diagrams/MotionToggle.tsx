@@ -17,7 +17,7 @@ export function MotionToggle({
       onClick={() => setMotionPaused(!paused)}
       className={cn(
         'inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold motion-reduce:hidden',
-        light ? 'text-ink-mute hover:text-ink' : 'text-[#c9cbd0] hover:text-white',
+        light ? 'text-fg-muted hover:text-fg' : 'text-on-dark-soft hover:text-on-dark',
         className,
       )}
     >

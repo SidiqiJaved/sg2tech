@@ -11,7 +11,7 @@ export function ProofSlot() {
     <Section id="proof">
       {proof ? (
         <div className="rule-tick pt-6">
-          <p className="t-label text-copper-deep">{proof.label}</p>
+          <p className="t-label text-accent-text">{proof.label}</p>
           <p className="t-h3 mt-4 max-w-3xl">{proof.text}</p>
           {proof.link && (
             <Link to={proof.link.to} className="arrow-link mt-3">

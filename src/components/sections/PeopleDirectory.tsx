@@ -29,7 +29,7 @@ function Person({ member }: { member: TeamMember }) {
       )}
       <div>
         <h4 className="t-h3">{name}</h4>
-        <p className="t-label mt-2 text-copper-deep">{title}</p>
+        <p className="t-label mt-2 text-accent-text">{title}</p>
         <p className="t-body mt-3">{bio}</p>
         {expertise.length > 0 && (
           <ul className="tag-list mt-4" aria-label={`${name}: areas of expertise`}>
@@ -40,7 +40,7 @@ function Person({ member }: { member: TeamMember }) {
         )}
         {!!background?.length && (
           <>
-            <p className="t-label mt-5 text-ink-soft">Individual professional background</p>
+            <p className="t-label mt-5 text-fg-soft">Individual professional background</p>
             <ul className="t-body mt-1 text-[0.9375rem]">
               {background.map((item) => (
                 <li key={item}>{item}</li>

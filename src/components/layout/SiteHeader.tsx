@@ -188,7 +188,7 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <p className="t-label mt-8 text-copper-lift">Reach us directly</p>
+          <p className="t-label mt-8 text-accent-lift">Reach us directly</p>
           <p className="mt-1">
             <a className="footer-link" href={contact.emailHref}>
               {contact.email}

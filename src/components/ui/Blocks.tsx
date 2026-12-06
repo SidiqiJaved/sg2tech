@@ -1,28 +1,6 @@
 import type { ReactNode } from 'react'
-import { Plus } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button } from './Button'
-
-/** Native <details> accordion: accessible and works without JavaScript. */
-export function Faq({ items }: { items: Array<{ q: string; a: ReactNode }> }) {
-  return (
-    <div className="border-t border-ink/80">
-      {items.map((it) => (
-        <details key={it.q} className="group border-b border-line">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-xl tracking-tight marker:hidden [&::-webkit-details-marker]:hidden sm:text-2xl">
-            {it.q}
-            <Plus
-              aria-hidden
-              size={22}
-              className="shrink-0 text-copper-deep transition-transform duration-300 group-open:rotate-45"
-            />
-          </summary>
-          <div className="t-body max-w-3xl space-y-3 pb-8">{it.a}</div>
-        </details>
-      ))}
-    </div>
-  )
-}
 
 /** Page-closing invitation. */
 export function CtaBand({
@@ -46,7 +24,7 @@ export function CtaBand({
     <section
       id={id}
       className={cn(
-        'on-dark section-y border-t border-line-dark bg-ink text-white',
+        'on-dark section-y border-t border-edge-dark bg-dark text-on-dark',
         !!visual && '!pt-0',
       )}
     >
@@ -54,7 +32,7 @@ export function CtaBand({
         {visual}
         <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
           <div>
-            {eyebrow && <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>}
+            {eyebrow && <p className="t-label mb-5 text-accent-lift">{eyebrow}</p>}
             <h2 className="t-h1 max-w-3xl">{title}</h2>
           </div>
           <div>
@@ -89,7 +67,7 @@ export function PageIntro({
   aside?: ReactNode
 }) {
   return (
-    <section className="on-dark bg-ink py-14 text-white sm:py-20 lg:py-24">
+    <section className="on-dark bg-dark py-14 text-on-dark sm:py-20 lg:py-24">
       <div
         className={cn(
           'container-page grid gap-10',
@@ -97,7 +75,7 @@ export function PageIntro({
         )}
       >
         <div className="min-w-0">
-          <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>
+          <p className="t-label mb-5 text-accent-lift">{eyebrow}</p>
           <h1 className="t-h1 max-w-3xl">{title}</h1>
           <p className="t-lead mt-6 max-w-2xl">{lead}</p>
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}

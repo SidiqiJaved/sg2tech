@@ -55,9 +55,9 @@ export function SolutionPage({ id }: { id: OfferingId }) {
             title={item.problem.title}
             lead={item.problem.lead}
           />
-          <ul className="border-t border-line">
+          <ul className="border-t border-edge">
             {item.problem.points.map((point) => (
-              <li key={point} className="t-h3 border-b border-line py-6">
+              <li key={point} className="t-h3 border-b border-edge py-6">
                 {point}
               </li>
             ))}
@@ -97,7 +97,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
 
       <Section id="example">
         <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <p className="t-label pt-2 text-copper-deep">Illustrative example</p>
+          <p className="t-label pt-2 text-accent-text">Illustrative example</p>
           <div>
             <h2 className="t-h2">{item.example.title}</h2>
             <p className="t-lead mt-5 max-w-2xl">{item.example.text}</p>
@@ -114,9 +114,9 @@ export function SolutionPage({ id }: { id: OfferingId }) {
                 eyebrow="Integrations and automation"
                 title="Make your systems talk, and stop re-entering data."
               />
-              <ul className="border-t border-line">
+              <ul className="border-t border-edge">
                 {integrations.map((line) => (
-                  <li key={line} className="border-b border-line py-4 font-semibold">
+                  <li key={line} className="border-b border-edge py-4 font-semibold">
                     {line}
                   </li>
                 ))}
@@ -132,7 +132,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
                 {expectations.map(([term, detail]) => (
                   <div
                     key={term}
-                    className="grid gap-1 border-b border-line py-5 first:border-t sm:grid-cols-[11rem_1fr] sm:gap-6"
+                    className="grid gap-1 border-b border-edge py-5 first:border-t sm:grid-cols-[11rem_1fr] sm:gap-6"
                   >
                     <dt className="font-medium">{term}</dt>
                     <dd className="t-body">{detail}</dd>

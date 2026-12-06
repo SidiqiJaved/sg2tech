@@ -10,7 +10,7 @@
 }
 .dg-line {
   fill: none;
-  stroke: #6a6d73;
+  stroke: var(--color-art);
   stroke-width: 1.2;
 }
 .dg-faint {
@@ -18,53 +18,53 @@
 }
 .dg-link {
   fill: none;
-  stroke: #ff5900;
+  stroke: var(--color-accent);
   stroke-width: 1.6;
 }
 .dg-module {
-  fill: #222224;
-  stroke: #7b7e85;
+  fill: var(--color-panel);
+  stroke: var(--color-art-mid);
   stroke-width: 1.2;
 }
 .dg-core {
-  fill: #2a1a12;
-  stroke: #ff5900;
+  fill: var(--color-panel-accent);
+  stroke: var(--color-accent);
   stroke-width: 1.6;
 }
 .dg-gate {
-  fill: #fff;
-  stroke: #ff5900;
+  fill: var(--color-on-dark);
+  stroke: var(--color-accent);
   stroke-width: 2;
 }
 .dg-gate-person {
   fill: none;
-  stroke: #171717;
+  stroke: var(--color-on-accent);
   stroke-width: 2;
 }
 .dg-bit {
-  fill: #7b7e85;
+  fill: var(--color-art-mid);
 }
 .dg-hot {
-  fill: #ff5900;
+  fill: var(--color-accent);
 }
 .dg-ring {
-  fill: #171717;
-  stroke: #ff5900;
+  fill: var(--color-dark);
+  stroke: var(--color-accent);
   stroke-width: 1.6;
 }
 .dg-dot {
-  fill: #b9bcc2;
+  fill: var(--color-art-bright);
 }
 .dg-plane {
-  fill: #202022;
-  stroke: #6a6d73;
+  fill: var(--color-panel);
+  stroke: var(--color-art);
 }
 .dg-plane-hot {
-  fill: #ff5900;
-  stroke: #ff5900;
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
 }
 .dg-signal {
-  fill: #ff8a4d;
+  fill: var(--color-accent-lift);
   opacity: 0;
 }
 
@@ -139,16 +139,16 @@
   font-size: clamp(0.75rem, 0.6rem + 0.6vw, 0.8125rem);
   text-wrap: balance;
   font-weight: 600;
-  color: #c9cbd0;
+  color: var(--color-on-dark-soft);
 }
 .dg-caption i {
   flex: 1;
   min-width: 0.75rem;
   height: 1px;
-  background: linear-gradient(90deg, #55585e, #ff5900);
+  background: linear-gradient(90deg, var(--color-art-faint), var(--color-accent));
 }
 .dg-caption span:last-child {
-  color: #fff;
+  color: var(--color-on-dark);
   text-align: right;
 }
 
@@ -196,8 +196,8 @@
   translate: -14px 0;
 }
 .stack-plate.is-active .dg-plane {
-  fill: #ff5900;
-  stroke: #ff5900;
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
 }
 .layer-list button {
   display: grid;
@@ -205,12 +205,12 @@
   grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: 0.25rem 0.75rem;
   padding-block: 1.25rem;
-  border-top: 1px solid var(--color-line-dark);
+  border-top: 1px solid var(--color-edge-dark);
   text-align: left;
   cursor: pointer;
 }
 .layer-list li[data-active='true'] button {
-  border-top-color: var(--color-copper);
+  border-top-color: var(--color-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

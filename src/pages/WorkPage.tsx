@@ -69,7 +69,7 @@ export function WorkPage() {
         <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
           {useCases.map(([kind, title, detail]) => (
             <li key={title} className="rule-tick py-7">
-              <p className="t-label text-[0.75rem] text-copper-deep">Illustrative · {kind}</p>
+              <p className="t-label text-[0.75rem] text-accent-text">Illustrative · {kind}</p>
               <h3 className="t-h3 mt-2">{title}</h3>
               <p className="t-body mt-2 text-[0.95rem]">{detail}</p>
             </li>
@@ -86,7 +86,7 @@ export function WorkPage() {
         <ol className="grid gap-x-16 md:grid-cols-2">
           {stages.map(([title, detail], i) => (
             <li key={title} className="rule-tick grid grid-cols-[2.5rem_1fr] gap-3 py-8">
-              <span className="t-label pt-1.5 text-copper-deep">0{i + 1}</span>
+              <span className="t-label pt-1.5 text-accent-text">0{i + 1}</span>
               <span>
                 <span className="t-h3 block">{title}</span>
                 <span className="t-body mt-2 block text-[0.95rem]">{detail}</span>

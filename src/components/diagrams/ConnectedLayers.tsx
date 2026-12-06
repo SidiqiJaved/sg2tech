@@ -24,12 +24,12 @@ export function ConnectedLayers() {
       <ol className="layer-cards">
         {layers.map(({ name, does, without, example }, i) => (
           <li key={name}>
-            <p className="t-label text-copper-lift">0{i + 1}</p>
-            <h3 className="t-h3 mt-1 text-white">{name}</h3>
-            <p className="mt-2 text-[#c9cbd0]">{does}</p>
+            <p className="t-label text-accent-lift">0{i + 1}</p>
+            <h3 className="t-h3 mt-1 text-on-dark">{name}</h3>
+            <p className="mt-2 text-on-dark-soft">{does}</p>
             <p className="t-caption mt-2">Without it: {without}</p>
             <p className="layer-card-example">
-              <span className="t-label text-copper-lift">Illustrative example</span>
+              <span className="t-label text-accent-lift">Illustrative example</span>
               {example}
             </p>
           </li>
@@ -50,7 +50,7 @@ export function ConnectedLayers() {
                   <path d="M30 0 V12 L150 58 L270 12 V0" className="dg-line" />
                   <path
                     d="M70 -15 L190 31 M110 -31 L230 15 M70 15 L190 -31 M110 31 L230 -15"
-                    stroke={i === active ? '#171717' : '#6a6d73'}
+                    className={i === active ? 'stroke-on-accent' : 'stroke-art'}
                     strokeOpacity={0.5}
                   />
                 </g>
@@ -62,7 +62,7 @@ export function ConnectedLayers() {
             <Signal path="M282 316 C318 280 318 110 282 70" duration={4.2} />
           </svg>
           <p className="layer-example" aria-hidden="true">
-            <span className="t-label text-copper-lift">
+            <span className="t-label text-accent-lift">
               Illustrative example: follow one request · {layers[active]!.name}
             </span>
             <span key={active} className="layer-example-text">
@@ -86,9 +86,9 @@ export function ConnectedLayers() {
                     setChosen(true)
                   }}
                 >
-                  <span className="t-label pt-1.5 text-copper-lift">0{i + 1}</span>
-                  <span className="t-h3 text-white">{name}</span>
-                  <span className="col-start-2 block text-[#c9cbd0]">{does}</span>
+                  <span className="t-label pt-1.5 text-accent-lift">0{i + 1}</span>
+                  <span className="t-h3 text-on-dark">{name}</span>
+                  <span className="col-start-2 block text-on-dark-soft">{does}</span>
                   <span className="t-caption col-start-2 block">Without it: {without}</span>
                   <span className="sr-only">For example: {example}</span>
                 </button>

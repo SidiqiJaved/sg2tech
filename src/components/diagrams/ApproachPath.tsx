@@ -33,8 +33,8 @@ export function ApproachPath() {
         >
           <defs>
             <linearGradient id="unwind" gradientUnits="userSpaceOnUse" x1="0" x2="1200">
-              <stop offset="0" stopColor="#8b8f97" />
-              <stop offset="0.7" stopColor="#ff5900" />
+              <stop offset="0" style={{ stopColor: 'var(--color-art-mid)' }} />
+              <stop offset="0.7" style={{ stopColor: 'var(--color-accent)' }} />
             </linearGradient>
           </defs>
           <path d={ghost} className="approach-ghost" />

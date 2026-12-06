@@ -36,7 +36,14 @@ export function MarketingFlow() {
         {channels.map(({ label, y }) => (
           <g key={label}>
             <rect x={2} y={y - 22} width={120} height={44} rx={2} className="dg-module" />
-            <text x={62} y={y + 6} textAnchor="middle" fill="#fff" fontSize={18} fontWeight={600}>
+            <text
+              x={62}
+              y={y + 6}
+              textAnchor="middle"
+              className="fill-on-dark"
+              fontSize={18}
+              fontWeight={600}
+            >
               {label}
             </text>
           </g>
@@ -57,12 +64,12 @@ export function MarketingFlow() {
         )}
         {results.map(({ label, y }) => (
           <g key={label[0]}>
-            <rect x={330} y={y - 32} width={148} height={64} rx={2} fill="#fff" />
+            <rect x={330} y={y - 32} width={148} height={64} rx={2} className="fill-on-dark" />
             <text
               x={404}
               y={y - 3}
               textAnchor="middle"
-              fill="#171717"
+              className="fill-dark"
               fontSize={17}
               fontWeight={700}
             >

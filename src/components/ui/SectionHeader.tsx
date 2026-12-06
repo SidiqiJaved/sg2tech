@@ -15,9 +15,9 @@ export function SectionHeader({ eyebrow, index, title, lead, as: Tag = 'h2', cla
   return (
     <div className={cn('max-w-4xl', className)}>
       {eyebrow && (
-        <p className="t-label mb-5 flex items-center gap-3 text-copper-deep">
+        <p className="t-label mb-5 flex items-center gap-3 text-accent-text">
           {index && <span aria-hidden>{index}</span>}
-          {index && <span aria-hidden className="h-px w-8 bg-copper" />}
+          {index && <span aria-hidden className="h-px w-8 bg-accent" />}
           <span>{eyebrow}</span>
         </p>
       )}
