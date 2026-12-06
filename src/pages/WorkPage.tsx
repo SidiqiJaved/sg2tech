@@ -1,96 +1,97 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+import { ApproachPath } from '@/components/diagrams/ApproachPath'
 import { CtaBand, PageIntro } from '@/components/ui/Blocks'
-import { Button } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
+import { DraftSlot } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-
-const stages = [
-  [
-    '01',
-    'Understanding the Business',
-    'We examine how the work is actually done: the workflows, the people who depend on them, the constraints, the systems already in place and the outcome the business wants. Requirements come from that understanding, not from a feature list.',
-  ],
-  [
-    '02',
-    'Defining the Solution',
-    'Business requirements become product priorities, user experiences, technical decisions and a delivery plan. We agree on what “done” means before engineering begins, and on what can wait.',
-  ],
-  [
-    '03',
-    'Engineering & Integration',
-    'Applications, data pipelines, integrations and custom workflows are built in increments you can see and react to, and connected to the systems your teams already use.',
-  ],
-  [
-    '04',
-    'Testing & Validation',
-    'We check that the software does what the business needs, not only that it runs. Functionality is tested, defects are reviewed and fixed, requirements are verified, and findings feed the next iteration.',
-  ],
-]
-
-const documents = [
-  ['Business and functional requirements', 'What the software must do, and why.'],
-  ['Priorities and delivery plan', 'What matters most, and the order in which it is delivered.'],
-  ['User workflows', 'How people move through the software to get their work done.'],
-  ['Architecture and integration documentation', 'How the pieces fit together and exchange data.'],
-  ['Technical decisions', 'The options considered and the reasons for the choice made.'],
-  ['Testing and QA records', 'What was tested, what was found and how it was resolved.'],
-  ['Deployment documentation', 'How the software is released, configured and rolled back.'],
-  ['Handover and support guidance', 'What the people who run the software need to know.'],
-]
+import { documents, stages } from '@/content/delivery'
+import { founder } from '@/content/founder'
+import { caseStudy, useCases } from '@/content/work'
+import { isProduction } from '@/lib/env'
 
 export function WorkPage() {
   return (
     <>
       <PageIntro
-        eyebrow="How we deliver"
+        eyebrow="Work"
         title="Software built around the work you do."
-        lead="Every solution begins with understanding the business behind it. At SG2 Technologies, we bring discovery, product thinking, engineering, testing and documentation together to develop software around practical operational needs."
+        lead="What we have delivered, what we make and what we can engineer, kept clearly apart. Then how we go about it."
       />
 
-      <Section>
-        <SectionHeader
-          eyebrow="Applied engineering · Restaurant groups"
-          title="Restaurant Financial Intelligence"
-          lead="This way of working, applied to the reporting and operational needs of multi-location restaurants."
-        />
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          <div className="rule-tick pt-5">
-            <h3 className="t-h3">The problem</h3>
-            <p className="t-body mt-3">
-              Multi-location restaurant reporting brings together sales, platform deductions and
-              payouts from different sources, each with its own definitions and timing.
+      {(caseStudy || !isProduction) && (
+        <Section id="engagements">
+          <SectionHeader eyebrow="Client work" title="Client engagements delivered by SG2." />
+          {caseStudy ? (
+            <dl className="columns-3 mt-12">
+              {(
+                [
+                  ['The problem', caseStudy.problem],
+                  ['What SG2 delivered', caseStudy.delivered],
+                  ['Status', caseStudy.status],
+                ] as const
+              ).map(([term, detail]) => (
+                <div key={term} className="rule-tick pt-6">
+                  <dt className="t-h3">{term}</dt>
+                  <dd className="t-body mt-3">{detail}</dd>
+                </div>
+              ))}
+              <p className="t-caption">{caseStudy.client}</p>
+            </dl>
+          ) : (
+            <DraftSlot className="mt-10" label="Case study: awaiting written client permission" />
+          )}
+        </Section>
+      )}
+
+      <Section id="demonstrations" tone="soft">
+        <SectionHeader eyebrow="Our product" title="SG2 product demonstrations." />
+        <div className="rule-tick mt-10 grid gap-4 pt-6 lg:grid-cols-2 lg:gap-16">
+          <h3 className="t-h3">SG2 Financial Intelligence</h3>
+          <div>
+            <p className="t-body">
+              A software platform from SG2 for multi-location businesses, built for multi-location
+              restaurant groups.
             </p>
+            <Link to="/products/financial-intelligence/" className="arrow-link mt-2">
+              Explore the product <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="rule-tick pt-5">
-            <h3 className="t-h3">What we engineer</h3>
-            <p className="t-body mt-3">
-              Reporting and integration workflows, with franchise management, invoicing and royalty
-              tools that keep clear financial definitions and supporting records.
-            </p>
-          </div>
-        </div>
-        <div className="mt-8">
-          <Button to="/solutions/financial-intelligence#walkthrough" variant="secondary">
-            Try the Illustrative Walkthrough
-          </Button>
         </div>
       </Section>
-      <Section tone="soft">
-        <SectionHeader eyebrow="How we work" title="Understand the problem, then build and test." />
-        <ol className="mt-14 grid gap-x-16 md:grid-cols-2">
-          {stages.map(([n, t, d], i) => (
-            <Reveal
-              as="li"
-              key={t}
-              delay={(i % 2) * 70}
-              className="rule-tick grid grid-cols-[2.5rem_1fr] gap-3 py-8"
-            >
-              <span className="t-label pt-1.5 text-copper-deep">{n}</span>
+
+      <Section id="use-cases">
+        <SectionHeader
+          eyebrow="Not client work"
+          title="Illustrative use cases."
+          lead="Examples of the problems our integration, application, automation and analytics work addresses."
+        />
+        <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
+          {useCases.map(([kind, title, detail]) => (
+            <li key={title} className="rule-tick py-7">
+              <p className="t-label text-[0.75rem] text-copper-deep">Illustrative · {kind}</p>
+              <h3 className="t-h3 mt-2">{title}</h3>
+              <p className="t-body mt-2 text-[0.95rem]">{detail}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="how-we-deliver" tone="soft">
+        <SectionHeader
+          eyebrow="How we deliver"
+          title="Understand the problem, then build and test."
+        />
+        <ApproachPath />
+        <ol className="grid gap-x-16 md:grid-cols-2">
+          {stages.map(([title, detail], i) => (
+            <li key={title} className="rule-tick grid grid-cols-[2.5rem_1fr] gap-3 py-8">
+              <span className="t-label pt-1.5 text-copper-deep">0{i + 1}</span>
               <span>
-                <span className="t-h3 block">{t}</span>
-                <span className="t-body mt-2 block text-[0.95rem]">{d}</span>
+                <span className="t-h3 block">{title}</span>
+                <span className="t-body mt-2 block text-[0.95rem]">{detail}</span>
               </span>
-            </Reveal>
+            </li>
           ))}
         </ol>
       </Section>
@@ -109,21 +110,20 @@ export function WorkPage() {
             </p>
           </div>
           <ul className="lg:col-span-6 lg:col-start-7">
-            {documents.map(([t, d]) => (
-              <li key={t} className="rule-tick py-5">
-                <p className="font-display text-xl tracking-tight sm:text-2xl">{t}</p>
-                <p className="t-body mt-1 text-[0.95rem]">{d}</p>
+            {documents.map(([title, detail]) => (
+              <li key={title} className="rule-tick py-5">
+                <p className="font-display text-xl tracking-tight sm:text-2xl">{title}</p>
+                <p className="t-body mt-1 text-[0.95rem]">{detail}</p>
               </li>
             ))}
           </ul>
         </div>
       </Section>
 
-      <Section>
+      <Section id="maintained">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeader
-              index="06"
               eyebrow="Built to be maintained"
               title="Software your team can understand and maintain."
             />
@@ -138,14 +138,19 @@ export function WorkPage() {
               After release, we improve the software based on how people actually use it, making
               everyday workflows clearer and more effective.
             </p>
+            {(founder || !isProduction) && (
+              <Link to="/about/#founder" className="arrow-link">
+                Founder and team professional experience{' '}
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
       </Section>
 
       <CtaBand
         title="Have a software project to discuss?"
-        primary={{ label: 'Discuss a project', to: '/contact?inquiry=custom' }}
-        secondary={{ label: 'Book a demo', to: '/contact?inquiry=demo' }}
+        primary={{ label: 'Start a conversation', to: '/contact/?inquiry=custom' }}
       />
     </>
   )
