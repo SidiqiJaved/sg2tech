@@ -54,7 +54,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/financial-intelligence.png',
     title: 'SG2 Financial Intelligence | SG2 Technologies',
     description:
-      'SG2 Financial Intelligence is a software platform from SG2 for multi-location businesses, built for multi-location restaurant groups.',
+      'SG2 Financial Intelligence is a software platform from SG2, built for multi-location restaurant groups.',
     indexable: true,
   },
   {

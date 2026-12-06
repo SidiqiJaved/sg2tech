@@ -5,18 +5,22 @@
 This section replaces everything below it where they conflict. Plan: `docs/site-plan.md`.
 
 ### Blocks a production build
-- [ ] Product capability lists (production, demo-only, not built), then the product page and one value sentence on the homepage.
+
+- [ ] Product capabilities: confirm each listed item is live.
 - [ ] Product screenshots with demo data (homepage and product page).
 
 ### Needs content or confirmation
+
 - [ ] Case study: written client permission, then named or anonymized.
 - [ ] Founder name, title, bio, photo and experience wording. Team profiles with consent.
 - [ ] Homepage proof slot content.
-- [ ] Grubhub and Toast are not listed. Add only if confirmed.
-- [ ] Salesforce, Power BI, Tableau, Salesforce Marketing Cloud Intelligence: confirm "our team works in" and the Tableau to Power BI service.
-- [ ] Custom software "What to expect" ownership wording matches contracts. Illustrative examples approved.
+- [x] Grubhub is not listed.
+- [x] "Platforms our team works in" (Salesforce, Power BI, Tableau) approved.
+- [x] Illustrative examples approved. Code ownership statement removed from the site.
+- [ ] Favicon cut and side lockup (`docs/brand/`). The lockup is for proposals and slides only.
 
 ### Before release
+
 - [ ] Deploy preview: verify every redirect (status codes, trailing slashes, query strings, hash destinations).
 - [ ] Confirm Netlify's primary site URL is `https://sg2tech.com`, or production will be built as noindex.
 - [ ] One real form submission on production and receipt of the notification.
@@ -28,6 +32,7 @@ This section is current. The sections below it are the history of earlier review
 conflict with this one (for example capability status badges), this section applies.
 
 ### Needs your confirmation
+
 - [ ] **Platform experience claim.** The homepage shows Uber Eats, DoorDash, Grubhub and Clover under "Experience Across Leading Platforms". Confirm the nature of SG2's experience with each. Earlier notes below recorded Grubhub as unverified and Clover ingestion as SFTP/CSV with the direct API planned.
 - [ ] **Logo permission.** The files in `src/assets/platforms` are Wikimedia Commons copies. Review each company's brand guidelines, obtain permission where required and replace them with official brand-portal files.
 - [ ] **Capabilities now stated without "planned".** Per the new brief, AI insights, inventory, workforce, inspections, forecasting and similar are presented as things SG2 engineers. This replaces the earlier decision to mark AI items **Planned**. Confirm each is deliverable, and that nothing reads as a shipped product feature that is not.
@@ -36,12 +41,14 @@ conflict with this one (for example capability status badges), this section appl
 - [ ] **Industry pages.** Confirm the healthcare and government wording is acceptable. No contracts, clearances, certifications or compliance claims are made.
 
 ### Assets and content to supply
+
 - [ ] Approved team names, titles, biographies, expertise and photographs (`src/content/team.ts`).
 - [ ] Approved product screenshots (current product visuals are illustrative).
 - [ ] Complete brand package. The supplied folder's `START-HERE.html` points to subfolders that were not included (among them the simplified light SVG and `favicon.ico`).
 - [ ] Verified security practices, if you want specifics published.
 
 ### Technical
+
 - [ ] **Canonical origin.** The build default is `https://sg2tech.com`; the live site is `https://www.sg2tech.com`. Decide, set `VITE_SITE_URL`, and update the validators that expect the non-www form.
 - [ ] **Contact delivery is untested** against Netlify. `netlify.toml` enables the form for every Netlify build.
 - [ ] Redirects for legacy URLs.
@@ -54,6 +61,7 @@ conflict with this one (for example capability status badges), this section appl
 Content direction is approved. The site is **not yet cleared for production**. Remaining blockers:
 
 ### Blockers (must be resolved before pointing sg2tech.com at this site)
+
 - [ ] **Security details from Adil.** Copy states a security-focused approach only. Add verified safeguards (no certifications, encryption standards or compliance claims until confirmed).
 - [ ] **Final AI demonstration review.** Adil to check the example question, answer and anomaly insights in `AskYourDataMock` / `AnomalyInsightsMock` against real behavior, and confirm which AI features are included in implementations.
 - [ ] **Contact form delivery to hello@sg2tech.com.** The form is wired for Netlify Forms and shows an honest "not connected" message unless `VITE_FORMS_ENABLED=true`. Delivery has **not been tested**. After the Microsoft 365 mailbox is live: deploy, set `VITE_FORMS_ENABLED=true`, submit a test, confirm it appears in Netlify Forms, add an email notification to hello@sg2tech.com, and confirm receipt.
@@ -62,6 +70,7 @@ Content direction is approved. The site is **not yet cleared for production**. R
 - [ ] **Vector logo (SVG).** The raster logo is faithful but should be replaced by a vector master (and a reversed version for dark backgrounds).
 
 ### Production domain migration
+
 - [ ] Set `VITE_SITE_URL=https://www.sg2tech.com` for the production build. Leave `VITE_NOINDEX` **unset** in production and set it to `true` on staging.
 - [ ] Add redirects for legacy URLs (`/services/`, `/small-business`, `/contact/`) in `netlify.toml`.
 - [ ] Add the custom domain in Netlify, then update DNS **only after explicit approval**. Keep the old site reachable until verified.
@@ -69,11 +78,13 @@ Content direction is approved. The site is **not yet cleared for production**. R
 - [ ] Add an Open Graph image (1200x630) and wire it into `scripts/prerender.mjs`.
 
 ### Quality gates still to run
+
 - [ ] Lighthouse on the deployed preview (not run).
 - [ ] Screen-reader smoke test (not run).
 - [ ] Verify CSP in the browser console on the deployed site.
 
 ### Completed in the final review
+
 - Typecheck, lint and production build pass.
 - Browser regression at 1440, 820 and 390 widths: no console errors, broken images or horizontal overflow on all seven routes.
 - Active navigation, dropdown keyboard handling and mobile menu verified.
@@ -87,7 +98,7 @@ The build contains **no invented company facts**. Everything below needs your in
 
 ## 1. Facts to verify (blocking)
 
-- [ ] **Capability status for every product claim.** Pages describe Financial Intelligence and Franchise Management capabilities in plain terms, but I could not verify what is shipped. For each, decide: available now / in development / planned, then add `StatusBadge`s (or edit copy) in `FinancialIntelligencePage.tsx` and `FranchiseManagementPage.tsx`. Currently only "future insights" is marked *Planned*, and the franchise workflow and royalty views are marked *Illustrative*.
+- [ ] **Capability status for every product claim.** Pages describe Financial Intelligence and Franchise Management capabilities in plain terms, but I could not verify what is shipped. For each, decide: available now / in development / planned, then add `StatusBadge`s (or edit copy) in `FinancialIntelligencePage.tsx` and `FranchiseManagementPage.tsx`. Currently only "future insights" is marked _Planned_, and the franchise workflow and royalty views are marked _Illustrative_.
 - [ ] **Integrations.** The Financial Intelligence page lists Clover, Toast, Uber Eats and DoorDash "for context", with availability "confirmed per customer". Confirm which are actually supported, or remove the names.
 - [ ] **FAQ answers** that make positioning statements: "not a POS replacement", "not an accounting system", "works alongside existing systems", "figures come from platform reports".
 - [ ] **Franchise page:** royalty/invoicing support, and the "designed to sit alongside Financial Intelligence" claim.
@@ -145,11 +156,12 @@ The build contains **no invented company facts**. Everything below needs your in
 ## 8. AI positioning update (needs human verification)
 
 - [ ] Copy now states, without hedging, that reporting, reconciliation (reported sales vs. platform payouts) and discrepancy identification are part of the existing platform. Confirm those are shipped and how they work.
-- [ ] No page says AI performs current reconciliation. If any current workflow *is* AI-based, tell me and I will say so.
+- [ ] No page says AI performs current reconciliation. If any current workflow _is_ AI-based, tell me and I will say so.
 - [ ] AI capabilities (natural-language questions, generated summaries, anomaly detection, forecasting) are described as "being introduced" and carry a **Planned** badge. If some are further along, switch the badge to **In development**.
 - [ ] "Reconciliation" is used for sales vs. platform payouts only. No bank connectivity or bank-deposit reconciliation is claimed.
 
 ### Owner decisions recorded
+
 - Reconciliation and discrepancy identification are existing capabilities in customer reporting (compare reported figures, investigate differences, establish reconciled results). **The split between software-driven processing and manual investigation is pending confirmation by the engineering lead**, so no copy claims fully automated reconciliation.
 - No operational AI workflow is confirmed. Copy never implies AI performs today's reconciliation.
 - AI items stay **Planned** until engineering confirms which are in development.
@@ -157,11 +169,13 @@ The build contains **no invented company facts**. Everything below needs your in
 - Corporate positioning stays "Software Products & Engineering".
 
 ### Positioning decision: corporate site, not a release log
+
 - The site presents SG2's solution capabilities and what SG2 can build, not a changelog. Per-capability "Planned" / "Illustrative" badges were removed from Franchise Management. The "Illustrative data" label stays on fictional visuals only. The one remaining "Planned" badge marks the AI capabilities, as agreed.
 - Franchise Management copy now covers oversight, inspections and checklists, training, employee management workflows, invoicing, royalties and reporting, with a "Configure / Build" section so nothing promises every feature as standard software.
 - Security copy states a security-focused approach to architecture and data protection. **Add verified safeguards when the engineering lead supplies them.** No certifications, encryption standards or compliance claims appear anywhere.
 
 ### AI-Enabled Financial Intelligence (owner decision)
+
 - Product descriptor is now "AI-Enabled Financial Intelligence" on the homepage and Financial Intelligence page (title, meta, hero, product section, FAQ). Company identity stays "Software Products & Engineering".
 - Natural-language financial analysis and AI anomaly detection are shown as capabilities introduced through the next rollout phase and included in customer implementations by agreed requirements and scope. They are **not** claimed as enabled for every customer or generally available today.
 - The broad "Planned" badges on AI were removed. Copy never claims autonomous AI reconciliation or guaranteed anomaly-detection accuracy.
@@ -180,6 +194,7 @@ The build contains **no invented company facts**. Everything below needs your in
 - No forecasting, AI-generated summaries, bank connectivity, certifications or customer metrics were added. Claim scan of the build found none.
 
 ### Items needing owner decision before launch
+
 - [ ] Approve the illustrative Custom Software examples (they are generic, not client stories).
 - [ ] Confirm the four homepage problem statements describe your customers' real pain points.
 - [ ] Decide whether to keep the "Technologies" wordmark hidden on very narrow phones (<400px) or show it everywhere.
