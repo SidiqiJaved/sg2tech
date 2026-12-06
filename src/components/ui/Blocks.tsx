@@ -100,7 +100,7 @@ export function CtaBand({
         {visual}
         <Reveal className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>
+            {eyebrow && <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>}
             <h2 className="t-h1 max-w-3xl">{title}</h2>
           </div>
           <div>

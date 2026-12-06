@@ -13,6 +13,7 @@ const routes = [
   '/expertise/data',
   '/expertise/intelligence',
   '/solutions',
+  '/products/financial-intelligence',
   '/solutions/financial-intelligence',
   '/solutions/franchise-management',
   '/solutions/marketing-intelligence',
@@ -56,16 +57,11 @@ for (const [route, html] of pages) {
   }
 }
 for (const [route, anchor] of [
-  ['/', 'products'],
   ['/', 'home'],
-  ['/', 'thinking'],
-  ['/', 'technology'],
-  ['/', 'expertise'],
-  ['/', 'purpose'],
-  ['/', 'contact'],
-  ['/', 'platforms'],
+  ['/', 'solutions'],
+  ['/', 'products'],
   ['/', 'industries'],
-  ['/', 'why'],
+  ['/', 'contact'],
   ['/about', 'people'],
   ['/solutions/financial-intelligence', 'workflows'],
   ['/solutions/franchise-management', 'workflow'],

@@ -8,7 +8,7 @@ import { Signal } from './Signal'
  * connected system and leave as a few ordered outcomes (clarity).
  */
 const description =
-  'Scattered orders, payments, delivery platforms, invoices, spreadsheets and schedules converge into a connected system of integration, data, software and intelligence, which produces one view of the business, connected operations and informed decisions.'
+  'Scattered orders, payments, customer records, invoices, spreadsheets and schedules converge into a connected system of integration, data, software and intelligence, which produces one view of the business, connected operations and informed decisions.'
 
 const layerNames = ['Intelligence', 'Software', 'Data', 'Integration']
 const outcomes = ['One view of the business', 'Connected operations', 'Informed decisions']
@@ -105,7 +105,7 @@ function Wide() {
     [
       ['Orders', 36, 46],
       ['Payments', 148, 108],
-      ['Delivery platforms', 18, 174],
+      ['CRM', 18, 174],
       ['Invoices', 168, 236],
       ['Spreadsheets', 42, 300],
       ['Schedules', 262, 30],
@@ -215,7 +215,7 @@ function Tall() {
       ['Orders', 14, 20],
       ['Payments', 136, 20],
       ['Invoices', 262, 20],
-      ['Delivery platforms', 14, 68],
+      ['CRM', 14, 68],
       ['Schedules', 160, 68],
       ['Spreadsheets', 254, 68],
     ] as const

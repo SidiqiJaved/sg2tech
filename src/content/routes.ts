@@ -38,7 +38,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/home.png',
     title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
-      'SG2 engineers connected software, data and intelligent systems that help organizations across industries simplify operations and understand their business.',
+      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Financial Intelligence for multi-location businesses.',
     indexable: true,
   },
   {
@@ -82,6 +82,14 @@ export const routeMeta: RouteMeta[] = [
     title: 'Industries | SG2 Technologies',
     description:
       'How SG2 applies software, data and intelligence in healthcare, public services, multi-location businesses, marketing and media, and enterprise services.',
+    indexable: true,
+  },
+  {
+    path: '/products/financial-intelligence',
+    shareImage: '/social/financial-intelligence.png',
+    title: 'SG2 Financial Intelligence | SG2 Technologies',
+    description:
+      'SG2 Financial Intelligence is a software platform from SG2 for multi-location businesses, built for multi-location restaurant groups.',
     indexable: true,
   },
   {
