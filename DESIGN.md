@@ -97,11 +97,13 @@ which sets `data-state`: `waiting` (not yet seen) → `live` → `paused`, or `s
   becomes stacked cards there.
 - Smooth scrolling is limited to `html:focus-within`.
 
-## Platform names
+## Platforms
 
-`src/content/platforms.ts` holds two groups, typeset with no logos. Only confirmed integrations
-go under "Integrations delivered by SG2". Never describe a company as a partner, customer or
-certifying body.
+`src/content/platforms.ts` holds two groups. "Integrations delivered by SG2" (Uber Eats,
+DoorDash, Grubhub, Clover) is a scrolling logo band with a pause control; it is a still row without
+JavaScript or under reduced motion. "Platforms our team works in" is typeset, without logos. Only
+confirmed integrations go in the first group. Never describe a company as a partner, customer or
+certifying body, and keep the trademark note.
 
 ## Accessibility
 

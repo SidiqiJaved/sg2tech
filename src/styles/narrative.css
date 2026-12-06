@@ -22,14 +22,14 @@
 }
 
 /* ---------- Platforms: two still columns ---------- */
-.platform-groups {
-  display: grid;
-  gap: 2.5rem;
-}
 .platform-group {
   padding-top: 1.5rem;
 }
-.platform-group li {
+.platform-names {
+  display: grid;
+  margin-top: 0.75rem;
+}
+.platform-names li {
   padding-block: 0.875rem;
   border-bottom: 1px solid var(--color-edge);
   font-family: var(--font-display);
@@ -37,13 +37,76 @@
   font-weight: 600;
   letter-spacing: -0.025em;
 }
-.platform-group ul {
-  margin-top: 0.75rem;
+@media (min-width: 48rem) {
+  .platform-names {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---------- Logo band ---------- */
+/* The still row is the default, so every logo shows without JavaScript or under reduced motion. */
+.marquee {
+  --logo-scale: 0.7;
+  overflow: hidden;
+  padding-block: 1.5rem 0.5rem;
+}
+.marquee-track {
+  display: flex;
+  justify-content: center;
+}
+.marquee-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.marquee-group + .marquee-group,
+.marquee-item[data-extra='true'] {
+  display: none;
+}
+.marquee-item {
+  display: grid;
+  width: calc(15rem * var(--logo-scale));
+  height: 3rem;
+  place-items: center;
+}
+.marquee-item img {
+  width: auto;
+  max-width: none;
 }
 @media (min-width: 48rem) {
-  .platform-groups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
+  .marquee {
+    --logo-scale: 1;
+  }
+}
+/* Scrolling, once useDiagramMotion has taken over. */
+.marquee:is([data-state='waiting'], [data-state='live'], [data-state='paused']) {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+
+  .marquee-track {
+    width: max-content;
+    justify-content: flex-start;
+  }
+  .marquee-group {
+    flex: none;
+    flex-wrap: nowrap;
+    animation: marquee 64s linear infinite;
+    animation-play-state: paused;
+  }
+  .marquee-group + .marquee-group {
+    display: flex;
+  }
+  .marquee-item[data-extra='true'] {
+    display: grid;
+  }
+}
+.marquee[data-state='live'] .marquee-group {
+  animation-play-state: running;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
   }
 }
 

@@ -180,7 +180,7 @@
   display: none;
 }
 .theme-toggle button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 0.75rem;
   border-radius: calc(var(--radius-control) - 0.125rem);
   color: var(--color-on-dark-bright);
