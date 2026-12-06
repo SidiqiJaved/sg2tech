@@ -6,28 +6,17 @@ import { company, contact } from '@/content/site'
 import '@/styles/v91.css'
 
 const navLinks = [
-  { label: 'Home', section: 'home' },
-  { label: 'Technology', section: 'technology' },
-  { label: 'Expertise', section: 'expertise' },
-  { label: 'Solutions', section: 'products' },
-  { label: 'Company', section: 'purpose' },
-  { label: 'Contact', section: 'contact' },
+  { label: 'Technology', to: '/technology' },
+  { label: 'Expertise', to: '/expertise' },
+  { label: 'Solutions', to: '/solutions' },
+  { label: 'Company', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ] as const
 
-function useActiveSection(onHome: boolean) {
-  const { hash } = useLocation()
-  const requestedSection = hash.slice(1)
-  return onHome && navLinks.some(({ section }) => section === requestedSection)
-    ? requestedSection
-    : onHome
-      ? 'home'
-      : 'products'
-}
-
-export function MarketingHeader({ onHome }: { onHome: boolean }) {
+export function MarketingHeader() {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
-  const active = useActiveSection(onHome)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     if (!open) return
@@ -50,31 +39,28 @@ export function MarketingHeader({ onHome }: { onHome: boolean }) {
   }, [open])
 
   function renderLinks() {
-    return navLinks.map(({ label, section }) => (
-      <Link
-        key={section}
-        to={`/#${section}`}
-        aria-current={active === section ? (onHome ? 'location' : 'page') : undefined}
-        onClick={() => setOpen(false)}
-      >
-        {label}
-      </Link>
-    ))
+    return navLinks.map(({ label, to }) => {
+      const active = pathname.replace(/\/+$/, '') === to || pathname.startsWith(`${to}/`)
+      return (
+        <Link
+          key={to}
+          to={to}
+          className={to === '/contact' ? 'v91-nav-contact' : undefined}
+          aria-current={active ? 'page' : undefined}
+          onClick={() => setOpen(false)}
+        >
+          {label}
+        </Link>
+      )
+    })
   }
 
   return (
     <header className="v91-nav">
-      <Link
-        to="/#home"
-        className="v91-nav-brand"
-        aria-label="SG2 Technologies home"
-        onClick={() => setOpen(false)}
-      >
+      <Link to="/" className="v91-nav-brand" aria-label="SG2 Technologies home" onClick={() => setOpen(false)}>
         <img src={compactLogo} alt="" width={144} height={67} />
       </Link>
-      <nav className="v91-desktop-nav" aria-label="Primary">
-        {renderLinks()}
-      </nav>
+      <nav className="v91-desktop-nav" aria-label="Primary">{renderLinks()}</nav>
       <button
         ref={trigger}
         type="button"
@@ -93,34 +79,21 @@ export function MarketingHeader({ onHome }: { onHome: boolean }) {
   )
 }
 
-export function MarketingFooter({ onHome }: { onHome: boolean }) {
+export function MarketingFooter() {
   return (
     <footer className="v91-footer v91-dark">
       <div className="v91-wrap">
         <div className="v91-footer-row">
           <div>
-            <strong>
-              {company.name}
-              {onHome ? '' : ' / Franchise Management Solutions'}
-            </strong>
-            {onHome && <p>Software. Data. Intelligence.</p>}
+            <strong>{company.name}</strong>
+            <p>Software. Data. Intelligence.</p>
           </div>
           <nav aria-label="Footer">
-            {onHome ? (
-              navLinks.slice(1).map(({ label, section }) => (
-                <Link key={section} to={`/#${section}`}>
-                  {label}
-                </Link>
-              ))
-            ) : (
-              <Link to="/#home">Corporate homepage</Link>
-            )}
+            {navLinks.map(({ label, to }) => <Link key={to} to={to}>{label}</Link>)}
           </nav>
         </div>
         <div className="v91-footer-legal">
-          <p>
-            © {company.year} {company.legalName}. All rights reserved.
-          </p>
+          <p>© {company.year} {company.legalName}. All rights reserved.</p>
           <nav aria-label="Legal">
             <Link to="/privacy-policy/">Privacy Policy</Link>
             <Link to="/terms-and-conditions">Terms of Service</Link>

@@ -1,7 +1,5 @@
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/instrument-sans/index.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
 @import 'tailwindcss';
 
 /* ---------- Design tokens (see DESIGN.md) ---------- */
@@ -22,9 +20,9 @@
   --color-line-dark: #3d4147;
   --color-ink-deep: #1c1f22; /* footer: a deeper tint of ink, separates it from the CTA band */
 
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
-  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Inter Variable', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --breakpoint-3xl: 112rem;

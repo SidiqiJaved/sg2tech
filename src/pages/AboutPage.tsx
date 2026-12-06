@@ -9,20 +9,20 @@ export function AboutPage() {
     <>
       <PageIntro
         eyebrow="About SG2"
-        title="Software for the work you do every day."
-        lead="SG2 Technologies builds software products and custom engineering solutions. Our current focus is helping restaurant operators understand sales, fees and payouts across their locations."
+        title="Clarity for the work organizations do."
+        lead="SG2 Technologies brings Software, Data and Intelligence together to solve complex problems and help organizations work better."
       />
       <Section tone="soft">
         <div className="grid gap-10 lg:grid-cols-2">
           <SectionHeader
             eyebrow="Why SG2 exists"
-            title="Good software should make the job easier."
+            title="Technology should make the work easier."
           />
           <div className="t-body space-y-5">
             <p>
               Running a business often means piecing information together from different systems. We
-              build software to bring that information together and reduce the work that falls
-              between tools.
+              connect software and data to bring that information together and reduce the work
+              that falls between tools.
             </p>
             <p>
               We are developing Financial Intelligence for restaurant operations. That work includes
@@ -30,8 +30,8 @@ export function AboutPage() {
               invoicing and royalties.
             </p>
             <p>
-              Our engineering work reaches beyond restaurants. We also build custom applications,
-              integrations and automation around the needs of each business.
+              Across industries, we design connected applications, data solutions and intelligent
+              workflows around the needs of each organization.
             </p>
           </div>
         </div>

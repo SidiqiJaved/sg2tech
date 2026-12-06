@@ -6,6 +6,12 @@ import { join } from 'node:path'
 
 const routes = [
   '/',
+  '/technology',
+  '/expertise',
+  '/expertise/software',
+  '/expertise/data',
+  '/expertise/intelligence',
+  '/solutions',
   '/solutions/financial-intelligence',
   '/solutions/franchise-management',
   '/services/custom-software-development',
@@ -45,6 +51,12 @@ for (const [route, html] of pages) {
 }
 for (const [route, anchor] of [
   ['/', 'products'],
+  ['/', 'home'],
+  ['/', 'thinking'],
+  ['/', 'technology'],
+  ['/', 'expertise'],
+  ['/', 'purpose'],
+  ['/', 'contact'],
   ['/solutions/financial-intelligence', 'workflows'],
   ['/solutions/franchise-management', 'workflow'],
   ['/services/custom-software-development', 'integrations'],
@@ -96,4 +108,4 @@ for (const [route, html] of pages) {
     `${route}: footer policy links`,
   )
 }
-console.log('Site OK: 11 routes, links, anchors, contact schema and SMS disclosures')
+console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)

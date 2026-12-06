@@ -12,6 +12,8 @@ import { WorkPage } from '@/pages/WorkPage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
 import { TermsPage } from '@/pages/LegalPages'
 import { CloverEulaPage } from '@/pages/CloverLegalPages'
+import { ExpertisePage, SolutionsPage, TechnologyPage } from '@/pages/ArchitecturePages'
+import { ExpertiseDetailPage } from '@/pages/ExpertiseDetailPage'
 
 function PrivacyPolicyRedirect() {
   const { search, hash } = useLocation()
@@ -23,6 +25,12 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="technology" element={<TechnologyPage />} />
+        <Route path="expertise" element={<ExpertisePage />} />
+        <Route path="expertise/software" element={<ExpertiseDetailPage id="software" />} />
+        <Route path="expertise/data" element={<ExpertiseDetailPage id="data" />} />
+        <Route path="expertise/intelligence" element={<ExpertiseDetailPage id="intelligence" />} />
+        <Route path="solutions" element={<SolutionsPage />} />
         <Route path="solutions/financial-intelligence" element={<FinancialIntelligencePage />} />
         <Route path="solutions/franchise-management" element={<FranchiseManagementPage />} />
         <Route path="services/custom-software-development" element={<CustomSoftwarePage />} />

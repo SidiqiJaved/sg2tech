@@ -5,41 +5,9 @@ import { Ecosystem } from '@/components/v91/Ecosystem'
 import { HomeHeroVisual } from '@/components/v91/HomeHeroVisual'
 import { HomeThinkingVisual } from '@/components/v91/HomeThinkingVisual'
 import { useHomeMotion } from '@/components/v91/useHomeMotion'
+import { PillarCard } from '@/components/v91/PillarCard'
+import { pillars } from '@/content/expertise'
 import '@/styles/v91-home.css'
-
-const technologyDisciplines = [
-  { name: 'Integration', detail: 'Connects the systems you rely on.' },
-  { name: 'Data', detail: 'Turns what they hold into a clear picture.' },
-  { name: 'Software', detail: 'Puts that picture to work in daily operations.' },
-  { name: 'AI', detail: 'Helps analyze, automate and support decisions where it adds real value.' },
-]
-
-const expertise = [
-  {
-    name: 'Data & Analytics',
-    detail: 'Business intelligence, reporting modernization and connected data platforms.',
-  },
-  {
-    name: 'Healthcare Technology',
-    detail: 'Healthcare analytics, data integration and operational visibility.',
-  },
-  {
-    name: 'Marketing Technology',
-    detail: 'Salesforce, marketing intelligence and campaign performance.',
-  },
-  {
-    name: 'Enterprise Operations',
-    detail: 'Connected workflows, process improvement and operational intelligence.',
-  },
-  {
-    name: 'Product Engineering',
-    detail: 'Product discovery, digital systems and scalable software.',
-  },
-  {
-    name: 'AI & Automation',
-    detail: 'Intelligent workflows, predictive analytics and decision support.',
-  },
-]
 
 const solutionFocus = ['Finance', 'Inventory', 'Workforce', 'Operations', 'Predictive Intelligence']
 
@@ -61,10 +29,10 @@ export function HomePage() {
               better decisions.
             </p>
             <div className="v91-actions v91-hero-entry">
-              <Link to="#technology" className="v91-pill v91-primary">
+              <Link to="/technology" className="v91-pill v91-primary">
                 Explore our technology
               </Link>
-              <Link to="#expertise" className="v91-pill v91-secondary">
+              <Link to="/expertise" className="v91-pill v91-secondary">
                 Our expertise
               </Link>
             </div>
@@ -113,8 +81,8 @@ export function HomePage() {
             <p className="v91-eyebrow">02 / Our Technology</p>
             <h2 id="technology-title">Connected by design.</h2>
             <p className="v91-lead">
-              A system is only as useful as the connections inside it. We design software, data and
-              AI to work as one.
+              Our three disciplines, Software, Data and Intelligence, work together. Integration
+              connects the systems behind them, while AI supports intelligent decisions and action.
             </p>
           </div>
           <div className="v91-tech-flow">
@@ -122,13 +90,13 @@ export function HomePage() {
               <i />
             </div>
             <ol aria-label="Connected technology disciplines">
-              {technologyDisciplines.map(({ name, detail }, index) => (
+              {pillars.map(({ name, technology }, index) => (
                 <li key={name} data-tech-stage className="v91-tech-stage">
                   <span className="v91-tech-node" aria-hidden="true">
                     0{index + 1}
                   </span>
                   <h3>{name}</h3>
-                  <p>{detail}</p>
+                  <p>{technology}</p>
                 </li>
               ))}
             </ol>
@@ -149,24 +117,13 @@ export function HomePage() {
             </div>
             <div>
               <p className="v91-lead">
-                We bring together expertise in data, software and enterprise technology to address
-                complex challenges across industries.
-              </p>
-              <p className="v91-expertise-basis">
-                Our perspective is grounded in our founder’s experience in enterprise analytics,
-                healthcare and marketing technology.
+                Three connected disciplines. One approach to solving complex problems.
               </p>
             </div>
           </Reveal>
           <Reveal className="v91-expertise-grid">
-            {expertise.map(({ name, detail }, index) => (
-              <article key={name} className="v91-expertise-item">
-                <span aria-hidden="true">0{index + 1}</span>
-                <div>
-                  <h3>{name}</h3>
-                  <p>{detail}</p>
-                </div>
-              </article>
+            {pillars.map(({ id }, index) => (
+              <PillarCard key={id} id={id} index={index} />
             ))}
           </Reveal>
         </div>

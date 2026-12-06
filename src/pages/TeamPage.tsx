@@ -6,7 +6,7 @@ export function TeamPage() {
   return (
     <>
       <PageIntro
-        eyebrow="About SG2 � Meet the Team"
+        eyebrow="About SG2 / Meet the Team"
         title="The people behind SG2."
         lead="Get to know the people building our products and working with our customers."
       />

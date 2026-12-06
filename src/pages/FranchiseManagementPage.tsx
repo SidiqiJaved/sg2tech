@@ -110,7 +110,7 @@ export function FranchiseManagementPage() {
         <div className="v91-wrap">
           <Reveal>
             <p className="v91-eyebrow">02 / Our solutions</p>
-            <h2>Five connected areas of intelligence.</h2>
+            <h2>Five connected franchise solution areas.</h2>
             <p className="v91-lead">
               From financial visibility to day-to-day operations, we approach restaurant technology
               around the problems that matter to your business.

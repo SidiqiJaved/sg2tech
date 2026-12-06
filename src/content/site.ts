@@ -7,7 +7,7 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com')
 export const company = {
   name: 'SG2 Technologies',
   legalName: 'SG2 Technologies, LLC',
-  tagline: 'Software Products & Engineering',
+  tagline: 'Software. Data. Intelligence.',
   mission: 'To help businesses understand their numbers and spend less time on manual work.',
   year: new Date().getFullYear(),
 } as const

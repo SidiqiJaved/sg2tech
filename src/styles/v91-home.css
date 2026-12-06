@@ -229,7 +229,7 @@
 
 .v91-tech-flow ol {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
   padding: 0;
   margin: 0;
@@ -281,7 +281,7 @@
   position: absolute;
   top: 17px;
   left: 18px;
-  right: calc((100% - 96px) / 4 - 18px);
+  right: calc((100% - 64px) / 3 - 18px);
   height: 1px;
   background: #a6a19b;
 }

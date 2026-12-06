@@ -43,7 +43,7 @@
   background: var(--v91-warm);
 }
 
-.v91-main :is(h1, h2) {
+.v91-main:not(.v91-legacy-main) :is(h1, h2) {
   font-family: var(--v91-font-display);
   font-weight: 600;
   margin: 0;
@@ -51,12 +51,12 @@
   text-wrap: balance;
 }
 
-.v91-main h1 {
+.v91-main:not(.v91-legacy-main) h1 {
   font-size: var(--v91-display-xl);
   line-height: 1.02;
 }
 
-.v91-main h2 {
+.v91-main:not(.v91-legacy-main) h2 {
   font-size: var(--v91-display-lg);
   line-height: 1.05;
 }
@@ -215,6 +215,29 @@
   content: '';
 }
 
+.v91-nav nav a.v91-nav-contact,
+.v91-nav nav a.v91-nav-contact[aria-current] {
+  background: var(--v91-orange);
+  color: var(--v91-dark);
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.v91-nav nav a.v91-nav-contact:hover {
+  background: #ff8a4d;
+}
+
+.v91-nav nav a.v91-nav-contact[aria-current]::before {
+  background: var(--v91-dark);
+}
+
+.v91-legacy-main {
+  padding-top: 104px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
 .v91-menu,
 .v91-mobile-nav {
   display: none;
@@ -304,6 +327,11 @@
     background: #171717f5;
     border: 1px solid #ffffff1a;
     border-radius: 24px;
+  }
+
+  .v91-nav nav a.v91-nav-contact {
+    margin: 4px 0 0;
+    justify-content: center;
   }
 }
 

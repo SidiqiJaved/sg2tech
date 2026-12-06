@@ -40,6 +40,48 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
   {
+    path: '/technology',
+    title: 'Technology | SG2 Technologies',
+    description:
+      'Explore how Software, Data and Intelligence work together to address business challenges.',
+    indexable: true,
+  },
+  {
+    path: '/expertise',
+    title: 'Expertise | SG2 Technologies',
+    description:
+      'Explore SG2’s three connected disciplines: Software, Data and Intelligence.',
+    indexable: true,
+  },
+  {
+    path: '/expertise/software',
+    title: 'Software Expertise | SG2 Technologies',
+    description:
+      'Software engineering around organizational needs, from digital products to connected systems and modernization.',
+    indexable: true,
+  },
+  {
+    path: '/expertise/data',
+    title: 'Data Expertise | SG2 Technologies',
+    description:
+      'Bring fragmented information together for meaningful visibility through analytics, integration and data quality.',
+    indexable: true,
+  },
+  {
+    path: '/expertise/intelligence',
+    title: 'Intelligence Expertise | SG2 Technologies',
+    description:
+      'Explore intelligent automation, decision support, predictive intelligence and AI-enabled business solutions.',
+    indexable: true,
+  },
+  {
+    path: '/solutions',
+    title: 'Solutions | SG2 Technologies',
+    description:
+      'Explore SG2 Financial Intelligence, Franchise Management and custom software engineering.',
+    indexable: true,
+  },
+  {
     path: '/solutions/financial-intelligence',
     shareImage: '/social/financial-intelligence.png',
     title: 'Financial Intelligence for Restaurants | SG2',
@@ -66,9 +108,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/about',
     shareImage: '/social/about.png',
-    title: 'About SG2 | Software Products & Engineering',
+    title: 'About SG2 | Software, Data & Intelligence',
     description:
-      'SG2 builds restaurant financial reporting tools and custom software. Learn why we work with growing businesses and how we approach each project.',
+      'Learn how SG2 brings Software, Data and Intelligence together to help organizations solve complex problems.',
     indexable: true,
   },
   {
