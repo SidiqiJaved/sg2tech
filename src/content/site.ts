@@ -50,7 +50,7 @@ export const primaryNav: NavLink[] = [
   { label: 'About', to: '/about/' },
 ]
 
-export const contactLink: NavLink = { label: 'Start a conversation', to: '/contact/' }
+export const contactLink: NavLink = { label: 'Let’s talk', to: '/contact/' }
 
 export const footerGroups: { label: string; links: NavLink[] }[] = [
   { label: 'Solutions', links: solutionLinks },
