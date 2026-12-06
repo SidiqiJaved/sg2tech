@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { formsEnabled } from './deploy-env.mjs'
 
 const routes = [
   '/',
@@ -72,9 +73,11 @@ for (const [route, anchor] of [
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
 
 const contact = pages.get('/contact')
-assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
+if (formsEnabled()) assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
+else assert.doesNotMatch(contact, /data-netlify|name="form-name"/, 'Previews must not submit')
+assert.match(contact, /<form[^>]*name="contact"[^>]*method="POST"/)
 for (const name of [
-  'form-name',
+  ...(formsEnabled() ? ['form-name'] : []),
   'inquiry',
   'product',
   'name',

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import { PageIntro } from '@/components/ui/Blocks'
 import { cn } from '@/lib/cn'
+import { formsEnabled } from '@/lib/env'
 import { contact } from '@/content/site'
 import { mobilePrivacyNotice, smsConsentDisclosure, smsConsentVersion } from '@/content/legal'
 import { validate, recordSmsConsent, type Errors } from '@/lib/contactValidation'
@@ -13,11 +14,10 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'not-configured'
 
 /**
  * Delivery is Netlify Forms (the static form below is detected at deploy time).
- * It is only treated as live when VITE_FORMS_ENABLED === 'true', so a local or
- * unconfigured build can never report a false success. See README.
+ * It is live only in the production deploy. Other builds omit the Netlify attributes, so a
+ * preview submission cannot reach production notifications, with or without JavaScript.
  */
-// Read as a plain `import.meta.env.X` member so Vite substitutes it at build time.
-const FORMS_ENABLED = import.meta.env.VITE_FORMS_ENABLED === 'true'
+const netlifyForm = formsEnabled ? { 'data-netlify': 'true', 'netlify-honeypot': 'bot-field' } : {}
 
 const encode = (d: FormData) =>
   new URLSearchParams(Array.from(d.entries()).map(([k, v]) => [k, String(v)])).toString()
@@ -107,7 +107,7 @@ export function ContactPage() {
       setStatus('error')
       return
     }
-    if (!FORMS_ENABLED) {
+    if (!formsEnabled) {
       setStatus('not-configured')
       return
     }
@@ -218,13 +218,12 @@ export function ContactPage() {
               ref={formRef}
               name="contact"
               method="POST"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
+              {...netlifyForm}
               onSubmit={onSubmit}
               noValidate
               className="space-y-7"
             >
-              <input type="hidden" name="form-name" value="contact" />
+              {formsEnabled && <input type="hidden" name="form-name" value="contact" />}
               <input type="hidden" name="sms-consent-version" value={smsConsentVersion} />
               <input type="hidden" name="sms-consent-disclosure" value={smsConsentDisclosure} />
               <input type="hidden" name="sms-consent-at" value="" />

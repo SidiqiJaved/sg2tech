@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { metaFor } from '@/content/routes'
 import { SITE_URL } from '@/content/site'
+import { isProduction } from '@/lib/env'
 
 /** Keep client-side navigation consistent with the prerendered sharing metadata. */
 export function usePageMeta(pathname: string) {
@@ -35,7 +36,7 @@ export function usePageMeta(pathname: string) {
       image,
     }))
       setMeta('name', `twitter:${key}`, value)
-    const preview = import.meta.env.DEV || import.meta.env.VITE_NOINDEX === 'true'
+    const preview = !isProduction
     if (preview) setMeta('name', 'robots', 'noindex,nofollow')
     else if (!meta.indexable) setMeta('name', 'robots', 'noindex')
     else document.head.querySelector('meta[name="robots"]')?.remove()
