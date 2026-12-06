@@ -3,10 +3,18 @@ import { Button } from '@/components/ui/Button'
 import { Placeholder } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 
-/**
- * Holding page. The full product page waits for the confirmed capability lists (D2). The
- * placeholder below blocks a production build until then.
- */
+/* TODO(sg2): confirm that every capability below is live today, including invoicing and royalties. */
+const capabilities = [
+  'Financial intelligence',
+  'Consolidated sales visibility',
+  'Revenue and platform fee analytics',
+  'Delivery platform reporting',
+  'Payment and payout reconciliation',
+  'Multi-location performance comparison',
+  'Franchise invoicing and royalty management',
+]
+
+/** The rest of the product page waits for screenshots and further detail. */
 export function ProductPage() {
   return (
     <>
@@ -19,8 +27,15 @@ export function ProductPage() {
         }
       />
       <Section>
-        <h2 className="sr-only">Product details</h2>
-        <Placeholder label="Product details to be supplied" />
+        <h2 className="t-h2">Capabilities</h2>
+        <ul className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((capability) => (
+            <li key={capability} className="rule-tick pt-6">
+              <h3 className="t-h3">{capability}</h3>
+            </li>
+          ))}
+        </ul>
+        <Placeholder label="Product screenshots to be supplied" className="mt-16" />
       </Section>
     </>
   )
