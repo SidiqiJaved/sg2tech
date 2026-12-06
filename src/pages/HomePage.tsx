@@ -1,23 +1,19 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
-import { ApproachPath } from '@/components/diagrams/ApproachPath'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
 import { Converge } from '@/components/diagrams/Converge'
-import { Ecosystem } from '@/components/diagrams/Ecosystem'
 import { HeroPanorama } from '@/components/diagrams/HeroPanorama'
 import { MotionToggle } from '@/components/diagrams/MotionToggle'
-import { IndustryExplorer } from '@/components/sections/IndustryExplorer'
-import { PillarStages } from '@/components/sections/PillarStages'
-import { PlatformMarquee } from '@/components/sections/PlatformMarquee'
-import { WhySg2 } from '@/components/sections/WhySg2'
+import { PlatformGroups } from '@/components/sections/PlatformGroups'
+import { ProofSlot } from '@/components/sections/ProofSlot'
+import { SolutionList } from '@/components/sections/SolutionList'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { Reveal } from '@/components/ui/Reveal'
+import { Placeholder } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
-import { mission, people, vision } from '@/content/identity'
+import { sectors } from '@/content/sectors'
 import { company } from '@/content/site'
-import { featuredSolution, solutions } from '@/content/solutions'
 
 export function HomePage() {
   return (
@@ -33,14 +29,14 @@ export function HomePage() {
           </div>
           <div>
             <p className="t-lead !text-wrap">
-              We design connected software, data and intelligent systems that help organizations
-              simplify operations, understand their business and move forward with confidence.
+              We modernize outdated systems and reporting, connect the tools your teams depend on,
+              and build AI into the way work gets done.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/contact">Start a conversation</Button>
-              <Button to="/expertise" variant="secondary" arrow={false}>
-                Explore our expertise
-              </Button>
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Button to="/contact/">Start a conversation</Button>
+              <a href="#solutions" className="footer-link gap-2 font-semibold">
+                See our solutions <ArrowDown size={17} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
@@ -52,131 +48,100 @@ export function HomePage() {
         </div>
       </section>
 
-      <PlatformMarquee />
-
-      <Section id="thinking" tone="soft" labelledBy="thinking-title">
-        <Reveal className="split-head">
-          <div>
-            <p className="t-label mb-5 text-copper-deep">Our approach</p>
-            <h2 id="thinking-title" className="t-h1">
-              The problem comes first. Technology follows.
-            </h2>
-          </div>
-          <p className="t-lead">
-            We do not arrive with a predetermined product. Your challenges, operations and
-            objectives decide what gets built.
-          </p>
-        </Reveal>
-        <ApproachPath />
+      <Section id="solutions" labelledBy="solutions-title">
+        <SectionHeader
+          title={<span id="solutions-title">What we solve.</span>}
+          lead="We start with what is slow, unclear or unreliable. The technology follows."
+        />
+        <SolutionList />
       </Section>
 
-      <Section id="expertise" tone="ink" labelledBy="expertise-title">
+      <Section id="connected" tone="deep" labelledBy="connected-title">
         <SectionHeader
-          eyebrow="Our expertise"
-          title={<span id="expertise-title">Three disciplines. One way through complexity.</span>}
-          lead="Software, data and intelligence are not separate services. Each one makes the next possible."
+          title={<span id="connected-title">Connected by design.</span>}
+          lead={company.connected}
           className="mb-12"
         />
-        <PillarStages />
-      </Section>
-
-      <Section id="technology" tone="deep" labelledBy="technology-title">
-        <div className="split-head mb-14">
-          <div>
-            <p className="t-label mb-5 text-copper-lift">How it fits together</p>
-            <h2 id="technology-title" className="t-h1">
-              Connected by design.
-            </h2>
-          </div>
-          <p className="t-lead">{company.connected}</p>
-        </div>
         <ConnectedLayers />
       </Section>
 
-      <Section id="products" labelledBy="products-title">
+      <Section id="platforms" labelledBy="platforms-title">
         <SectionHeader
-          eyebrow="Solutions"
-          title={<span id="products-title">Expertise, applied to real problems.</span>}
-          lead="Software, data and intelligence combine differently for every challenge."
+          title={<span id="platforms-title">The systems we work with.</span>}
+          className="mb-10"
         />
-        <div className="feature">
-          <Reveal className="feature-copy">
-            <p className="t-label text-copper-deep">{featuredSolution.kind}</p>
-            <h3 className="t-h2 mt-3">{featuredSolution.name}</h3>
-            <p className="t-lead mt-5">{featuredSolution.body}</p>
-            <ul className="tag-list mt-6">
-              {featuredSolution.areas.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <Button to={featuredSolution.to}>{featuredSolution.action}</Button>
-            </div>
-          </Reveal>
-          <div className="feature-stage on-dark">
-            <Ecosystem />
-          </div>
-        </div>
-        <ul className="solution-index">
-          {solutions.map(({ kind, name, body, to }) => (
-            <Reveal as="li" key={name}>
-              <Link to={to}>
-                <span className="t-label text-copper-deep">{kind}</span>
-                <h3 className="t-h3">{name}</h3>
-                <span className="t-body">{body}</span>
-                <ArrowUpRight aria-hidden="true" />
+        <PlatformGroups />
+      </Section>
+
+      <Section id="products" tone="soft" labelledBy="products-title">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <div>
+            {/* TODO(sg2): after D2, add one value sentence using only confirmed live capabilities. */}
+            <SectionHeader
+              eyebrow="Our software product"
+              title={<span id="products-title">SG2 Financial Intelligence</span>}
+              lead="A software platform from SG2 for multi-location businesses, built for multi-location restaurant groups."
+            />
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Button to="/contact/?inquiry=demo&product=financial-intelligence">
+                Request a demo
+              </Button>
+              <Link to="/products/financial-intelligence/" className="arrow-link">
+                Explore the product <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
-            </Reveal>
-          ))}
-        </ul>
+            </div>
+          </div>
+          <Placeholder label="Screenshot to be supplied" className="aspect-[16/10]" />
+        </div>
       </Section>
 
-      <Section id="industries" tone="soft" labelledBy="industries-title">
+      <ProofSlot />
+
+      <Section id="industries" labelledBy="industries-title" divider>
         <SectionHeader
-          eyebrow="Industries"
           title={<span id="industries-title">Different industries. Familiar complexity.</span>}
-          lead="Every sector has its own language and obligations. Our approach adapts to both."
-        />
-        <IndustryExplorer />
-      </Section>
-
-      <Section id="why" labelledBy="why-title">
-        <SectionHeader
-          eyebrow="Why SG2"
-          title={<span id="why-title">A different starting point.</span>}
-          lead="What sets the work apart is how we think about it."
           className="mb-8"
         />
-        <WhySg2 />
+        <ul className="sector-index">
+          {sectors.map(({ id, name }) => (
+            <li key={id}>
+              <Link to={`/industries/#${id}`}>{name}</Link>
+            </li>
+          ))}
+        </ul>
+        <Link to="/industries/" className="arrow-link mt-5">
+          See how we approach each industry <ArrowUpRight size={18} aria-hidden="true" />
+        </Link>
       </Section>
 
-      <Section id="purpose" tone="soft" labelledBy="purpose-title">
-        <Reveal>
-          <p className="t-label mb-6 text-copper-deep">Our vision</p>
-          <h2 id="purpose-title" className="statement">
-            {vision.statement}
-          </h2>
-        </Reveal>
-        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <Reveal className="rule-tick pt-6">
-            <p className="t-label text-ink-soft">Our mission</p>
-            <p className="t-h3 mt-4">{mission.statement}</p>
-            <Link to="/about" className="arrow-link mt-5">
-              About SG2 <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </Reveal>
-          <Reveal className="rule-tick pt-6" delay={90}>
-            <p className="t-label text-ink-soft">Our people</p>
-            <p className="t-h3 mt-4">{people.headline}</p>
-            <p className="t-body mt-3">{people.description[0]}</p>
-            <Link to="/about#people" className="arrow-link mt-2">
-              How we work together <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </Reveal>
+      <Section id="work" tone="soft" labelledBy="work-title">
+        <div className="split-head">
+          <SectionHeader title={<span id="work-title">How we work.</span>} />
+          <div>
+            <p className="t-lead">
+              We understand the business, define the solution, engineer it in steps you can see and
+              test it against real needs, with documentation you can maintain from.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-8">
+              <Link to="/work/" className="arrow-link">
+                See our work <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+              <Link to="/about/" className="arrow-link">
+                About SG2 <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </Section>
 
-      <CtaBand id="contact" visual={<Converge />} />
+      <CtaBand
+        id="contact"
+        eyebrow=""
+        title="What challenge are you trying to solve?"
+        lead="Describe it in your own words. You do not need a finished brief."
+        primary={{ label: 'Start a conversation', to: '/contact/' }}
+        visual={<Converge />}
+      />
     </>
   )
 }

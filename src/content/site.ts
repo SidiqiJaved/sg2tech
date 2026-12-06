@@ -7,7 +7,7 @@ export const company = {
   tagline: 'Software. Data. Intelligence.',
   positioning: 'Engineering clarity from complexity.',
   connected:
-    'A system is only as useful as the connections inside it. We design software, data and AI to work as one.',
+    'A system is only as useful as the connections inside it. We design software, data and intelligence to work as one.',
   purpose:
     'We believe thoughtfully engineered technology should help organizations operate with greater clarity, efficiency and intelligence.',
   year: new Date().getFullYear(),
