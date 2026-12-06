@@ -21,15 +21,6 @@
   text-wrap: balance;
 }
 
-/* Long pages: once laid out, sections far from view are skipped. Without this, every frame of an
-   animation near the top costs as much as repainting the whole page. See DeferOffscreen. */
-.defer-offscreen > section {
-  contain-intrinsic-size: auto 56rem;
-}
-.defer-offscreen[data-defer] > section {
-  content-visibility: auto;
-}
-
 /* ---------- Platform marquee ---------- */
 .platforms {
   background: var(--color-paper);
@@ -207,12 +198,6 @@
 }
 .layer-example-text {
   color: #fff;
-  animation: fade-in 0.7s ease both;
-}
-@keyframes fade-in {
-  from {
-    opacity: 0.001;
-  }
 }
 
 /* ---------- Solutions ---------- */
@@ -314,9 +299,6 @@
   border-color: var(--color-ink);
   background: var(--color-ink);
   color: #fff;
-}
-.explorer-panel {
-  animation: fade-in 0.45s ease both;
 }
 .explorer-list {
   display: grid;
@@ -480,9 +462,6 @@
   paint-order: stroke;
   stroke: #fff;
   stroke-width: 5px;
-}
-.principle-scene {
-  animation: fade-in 0.8s ease 0.2s both;
 }
 
 /* ---------- Perspectives ---------- */
@@ -721,11 +700,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .principle-scene,
-  .explorer-panel,
-  .layer-example-text {
-    animation: none;
-  }
   .principle-node {
     transition: none;
   }

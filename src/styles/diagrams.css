@@ -78,10 +78,9 @@
 }
 [data-state='waiting'] .dg-move {
   transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg));
-  opacity: 0.55;
 }
 [data-state='waiting'] .dg-build {
-  opacity: 0;
+  opacity: 0.35;
 }
 [data-state='waiting'] .dg-grow {
   transform: scaleY(0.05);
@@ -167,6 +166,11 @@
 .hero-layer {
   animation: rise 0.9s var(--ease-out-expo) both;
   animation-delay: calc(0.25s + (3 - var(--i)) * 0.11s);
+}
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
 }
 
 /* Connected by design: layer stack paired with a readable list. */
