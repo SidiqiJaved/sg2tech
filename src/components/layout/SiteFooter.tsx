@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '@/assets/sg2-primary-dark.svg'
+import { Logo } from './Logo'
 import { MotionToggle } from '@/components/diagrams/MotionToggle'
 import { company, contact, footerGroups } from '@/content/site'
 
@@ -15,8 +15,8 @@ export function SiteFooter() {
     <footer className="site-footer on-dark">
       <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:py-20">
         <div className="col-span-2 lg:col-span-1">
-          <img
-            src={logo}
+          <Logo
+            kind="primary"
             alt="SG2 Technologies"
             width={280}
             height={130}

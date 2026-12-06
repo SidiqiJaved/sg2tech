@@ -196,6 +196,22 @@ main:focus {
   color: var(--color-accent-text);
 }
 
+/* ---------- Logo: the variant follows the background ---------- */
+img.logo-for-dark,
+.on-dark .light-surface img.logo-for-dark {
+  display: none;
+}
+img.logo-for-light,
+.on-dark .light-surface img.logo-for-light {
+  display: block;
+}
+.on-dark img.logo-for-dark {
+  display: block;
+}
+.on-dark img.logo-for-light {
+  display: none;
+}
+
 /* Policy styles. */
 .policy-content {
   color: var(--color-fg-soft);
