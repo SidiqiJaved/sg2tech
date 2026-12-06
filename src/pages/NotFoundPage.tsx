@@ -9,7 +9,10 @@ export function NotFoundPage() {
         <p className="t-lead mt-6 max-w-xl">It may have moved, or the link may be mistyped.</p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button to="/">Back to home</Button>
-          <Button to="/contact" variant="secondary">
+          <Button to="/solutions/" variant="secondary">
+            See our solutions
+          </Button>
+          <Button to="/contact/" variant="secondary">
             Contact SG2
           </Button>
         </div>

@@ -9,7 +9,7 @@ import { mobilePrivacyNotice, smsConsentDisclosure, smsConsentVersion } from '@/
 import { validate, recordSmsConsent, type Errors } from '@/lib/contactValidation'
 
 type Inquiry = 'demo' | 'custom'
-type Product = '' | 'financial-intelligence' | 'franchise-management' | 'both'
+type Product = '' | 'financial-intelligence'
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'not-configured'
 
 /**
@@ -75,13 +75,7 @@ export function ContactPage() {
     const q = params.get('inquiry')
     setInquiry(q === 'demo' || (!q && params.get('product')) ? 'demo' : 'custom')
     const selected = params.get('product')
-    setProduct(
-      selected === 'financial-intelligence' ||
-        selected === 'franchise-management' ||
-        selected === 'both'
-        ? selected
-        : '',
-    )
+    setProduct(selected === 'financial-intelligence' ? selected : '')
     setErrors({})
   }, [params])
 
@@ -278,9 +272,7 @@ export function ContactPage() {
                     className={inputCls}
                   >
                     <option value="">Help me choose</option>
-                    <option value="financial-intelligence">Financial Intelligence</option>
-                    <option value="franchise-management">Franchise Management</option>
-                    <option value="both">Both</option>
+                    <option value="financial-intelligence">SG2 Financial Intelligence</option>
                   </select>
                 </Field>
               </div>
@@ -480,7 +472,7 @@ export function ContactPage() {
                 ],
                 [
                   'We agree on a next step',
-                  'That may be a focused product walkthrough or a discussion of scope. We confirm available features and what would need building.',
+                  'That may be a focused product walkthrough or a discussion of scope.',
                 ],
               ].map(([title, detail], i) => (
                 <li key={title} className="rule-tick pt-4">
@@ -508,8 +500,7 @@ export function ContactPage() {
               <div className="rule-tick pt-5">
                 <dt className="t-h3">Product demonstration</dt>
                 <dd className="t-body mt-2 text-[0.95rem]">
-                  For multi-location restaurants and franchises interested in Financial Intelligence
-                  or Franchise Management.
+                  For multi-location restaurant groups interested in SG2 Financial Intelligence.
                 </dd>
               </div>
             </dl>
