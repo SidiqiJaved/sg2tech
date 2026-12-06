@@ -2,52 +2,6 @@ import type { ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button } from './Button'
-import { Reveal } from './Reveal'
-import { StatusBadge, type Status } from './StatusBadge'
-
-/** Alternating text + visual row used for product workflows. */
-export function FeatureRow({
-  index,
-  eyebrow,
-  title,
-  children,
-  visual,
-  status,
-  flip = false,
-}: {
-  index: string
-  eyebrow: string
-  title: string
-  children: ReactNode
-  visual?: ReactNode
-  status?: Status
-  flip?: boolean
-}) {
-  return (
-    <Reveal className="rule-tick grid gap-10 py-14 lg:grid-cols-12 lg:gap-16 lg:py-20">
-      <div className={cn('lg:col-span-5', flip && 'lg:order-2 lg:col-start-8')}>
-        <p className="t-label mb-4 flex items-center gap-3 text-copper-deep">
-          <span>{index}</span>
-          <span aria-hidden className="h-px w-8 bg-copper" />
-          <span>{eyebrow}</span>
-        </p>
-        <h3 className="t-h2">{title}</h3>
-        <div className="t-body mt-5 space-y-4">{children}</div>
-        {status && <StatusBadge status={status} className="mt-6" />}
-      </div>
-      {visual && (
-        <div
-          className={cn(
-            'min-w-0 lg:col-span-7 lg:self-center',
-            flip && 'lg:order-1 lg:col-start-1',
-          )}
-        >
-          {visual}
-        </div>
-      )}
-    </Reveal>
-  )
-}
 
 /** Native <details> accordion: accessible and works without JavaScript. */
 export function Faq({ items }: { items: Array<{ q: string; a: ReactNode }> }) {
@@ -98,7 +52,7 @@ export function CtaBand({
     >
       <div className="container-page">
         {visual}
-        <Reveal className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
           <div>
             {eyebrow && <p className="t-label mb-5 text-copper-lift">{eyebrow}</p>}
             <h2 className="t-h1 max-w-3xl">{title}</h2>
@@ -114,7 +68,7 @@ export function CtaBand({
               )}
             </div>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

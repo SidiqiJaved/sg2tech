@@ -13,18 +13,18 @@ npm install
 npm run dev -- --host 127.0.0.1 --port 5200 --strictPort   # http://127.0.0.1:5200/
 ```
 
-| Script                     | Purpose                                                        |
-| -------------------------- | -------------------------------------------------------------- |
-| `npm run dev`              | Dev server (client-rendered, hot reload)                       |
-| `npm run typecheck`        | Strict TypeScript check                                        |
-| `npm run lint`             | ESLint                                                         |
-| `npm run format`           | Prettier (whole repository)                                    |
-| `npm run build`            | Typecheck, client build, server build, prerender to `dist/`    |
-| `npm run preview`          | Preview `dist/` (see note)                                     |
-| `npm run validate:site`    | Routes, links, anchors, headings, contact schema (build first) |
-| `npm run validate:clover`  | EULA and privacy requirements                                  |
-| `npm run validate:sms`     | SMS consent and validation rules                               |
-| `npm run validate:fi-demo` | Financial Intelligence demo arithmetic                         |
+| Script                       | Purpose                                                        |
+| ---------------------------- | -------------------------------------------------------------- |
+| `npm run dev`                | Dev server (client-rendered, hot reload)                       |
+| `npm run typecheck`          | Strict TypeScript check                                        |
+| `npm run lint`               | ESLint                                                         |
+| `npm run format`             | Prettier (whole repository)                                    |
+| `npm run build`              | Typecheck, client build, server build, prerender to `dist/`    |
+| `npm run preview`            | Preview `dist/` (see note)                                     |
+| `npm run validate:site`      | Routes, links, anchors, headings, contact schema (build first) |
+| `npm run validate:clover`    | EULA and privacy requirements                                  |
+| `npm run validate:sms`       | SMS consent and validation rules                               |
+| `npm run validate:redirects` | Approved redirect map, sitemap and share images (build first)  |
 
 > **Note on `preview`:** `vite preview` serves the homepage HTML for every route, which causes hydration warnings on inner pages. Netlify serves the correct per-route HTML. To test the real output locally, use a static server that maps `/about` to `/about/index.html` (e.g. `npx serve dist`).
 
@@ -44,39 +44,42 @@ netlify.toml
 
 ### Common edits
 
-| Change                                 | File                                                |
-| -------------------------------------- | --------------------------------------------------- |
-| Team members and photos                | `src/content/team.ts` (photos in `public/team/`)    |
-| Vision, mission, principles, values    | `src/content/identity.ts`                           |
-| Expertise and capabilities             | `src/content/expertise.ts`                          |
-| Industries                             | `src/content/industries.ts`                         |
-| Solutions                              | `src/content/solutions.ts`                          |
-| Platform logo strip                    | `src/content/platforms.ts`, `src/assets/platforms/` |
-| Navigation, footer, company facts      | `src/content/site.ts`                               |
-| Page titles, descriptions, share image | `src/content/routes.ts`                             |
+| Change                                 | File                                          |
+| -------------------------------------- | --------------------------------------------- |
+| Solution areas                         | `src/content/offerings.ts`                    |
+| Industries                             | `src/content/sectors.ts`                      |
+| Platform names                         | `src/content/platforms.ts`                    |
+| Case study and illustrative use cases  | `src/content/work.ts`                         |
+| Founder                                | `src/content/founder.ts`                      |
+| Team members and photos                | `src/content/team.ts` (photos `public/team/`) |
+| Homepage proof slot                    | `src/content/proof.ts`                        |
+| Vision, mission, principles            | `src/content/identity.ts`                     |
+| Navigation, footer, company facts      | `src/content/site.ts`                         |
+| Page titles, descriptions, share image | `src/content/routes.ts`                       |
 
-- **Team:** the list is empty by design. Add approved people only; profiles then appear on `/about` and `/about/team`, and the team page becomes indexable. No layout work is needed.
-- **Add a page:** create it in `src/pages`, add a `<Route>` in `src/App.tsx` and an entry in `src/content/routes.ts`. It is prerendered and added to the sitemap automatically.
-- **Replace an illustrative visual with a real screenshot:** pass `screenshot={{ src, alt, width, height }}` to that `ProductFrame`.
-- **Copy rules:** see "Content rules" in `DESIGN.md`.
+- **Unapproved content:** founder, case study, team and proof slots show a dashed box on previews
+  and render nothing in production.
+- **Required content:** a `<Placeholder>` (product screenshot, product page details) **fails the
+  production build** until replaced.
+- **Add a page:** create it in `src/pages`, add a `<Route>` in `src/App.tsx` and an entry in
+  `src/content/routes.ts`.
+- **Remove or rename a URL:** add a rule to `netlify.toml` and `scripts/redirects.json`.
 
 ## Contact form
 
 The form posts to **Netlify Forms** (it is detected from the prerendered HTML). Spam protection is a honeypot field plus Netlify's built-in filtering. Client-side validation runs in the browser. Netlify Forms performs no custom server-side validation, so treat submissions as untrusted input in whatever reads them. Add a Netlify Function if you need schema validation or delivery to a CRM.
 
-**Safety behavior:** the form only reports success when `VITE_FORMS_ENABLED=true`. Without it (local, previews) a valid submission shows _"Message not sent. Online submission is switched off in this environment"_, so the site can never pretend a message was delivered.
+**Safety behavior:** outside production the form shows _"Message not sent. Online submission is switched off in this environment"_, so the site can never pretend a message was delivered.
 
 ### Turning delivery on (required once per site)
 
-The form never reports success unless `VITE_FORMS_ENABLED=true` was set **at build time**. `netlify.toml` sets it for **every** Netlify build, including previews.
+Form submission is on only in the production deploy of sg2tech.com (`scripts/deploy-env.mjs`). Previews omit the Netlify attributes and never submit.
 
 1. In Netlify → **Forms**, confirm a form named `contact` is detected (enable form detection if it is not).
 2. Netlify → **Forms → Form notifications → Add notification → Email**, destination `hello@sg2tech.com`. This is a dashboard setting; it cannot be configured from the repository.
 3. Submit one real test message on the deployed site. Confirm it appears under Forms → Submissions **and** that the email arrives. Only then treat contact delivery as working.
 
 A 200 response to the POST is not proof of delivery on its own: some static hosts answer 200 to any POST. The Submissions list and the received email are the proof.
-
-Run `npm run validate:fi-demo` after editing `src/content/fiDemoData.ts` to re-check the Financial Intelligence demo arithmetic.
 
 ## Environment variables
 
@@ -85,7 +88,8 @@ Set in Netlify → Site configuration → Environment variables. Copy `.env.exam
 | Variable             | Purpose                                                                                              |
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | `VITE_SITE_URL`      | Canonical origin for canonical tags, Open Graph and sitemap. Set to the production origin at launch. |
-| `VITE_FORMS_ENABLED` | Set to `true` after deploy once the `contact` form shows up under Netlify → Forms.                   |
+| `VITE_FORMS_ENABLED` | Optional kill switch: `false` keeps submission off in production.                                    |
+| `VITE_NOINDEX`       | Optional: `true` forces noindex.                                                                     |
 
 Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
@@ -98,18 +102,16 @@ Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
 Security headers (CSP, frame denial, referrer policy, HSTS) and asset caching are defined in `public/_headers`. There is no analytics, tracking script, cookie or third-party request. If analytics is added later, update the CSP and add a privacy notice.
 
-## Domain migration notes
+## Indexing
 
-- The current live site uses different URLs (`/services/`, `/small-business`). Decide on redirects before cutover so existing links and search rankings are not lost. Add them to `netlify.toml` as `[[redirects]]`.
-- Lower DNS TTL ahead of cutover. Keep the old deployment available for rollback.
-- After launch, submit `sitemap.xml` in Google Search Console and verify the canonical URLs resolve.
+Only the Netlify production deploy of `https://sg2tech.com` is indexable. Every other build gets
+`noindex,nofollow`. After a production release, check the robots tags, canonicals, sitemap and
+share image URLs on the live site.
 
 ## Inquiry links
 
-Anchors `#home`, `#products`, `#expertise`, `#technology`, `#industries`, `#why` and `#contact`
-exist on the homepage. Links may preselect an inquiry with `inquiry=demo|custom` and
-`product=financial-intelligence|franchise-management`. Preview without `VITE_FORMS_ENABLED=true`
-to exercise validation without transmitting anything.
+Homepage anchors: `#home`, `#solutions`, `#products`, `#industries`, `#contact`. Links may
+preselect an inquiry with `inquiry=demo|custom` and `product=financial-intelligence`.
 
 ### SMS consent and policy pages
 
@@ -127,4 +129,4 @@ handling separately before sending texts; the website form does not send SMS or 
 consent to Zoom automatically. Run `npm run validate:sms` for consent/validation regressions.
 
 After building, run `npm run validate:site` to check prerendered routes, internal links, anchors,
-page headings and contact field detection. Run `npm run validate:fi-demo` for financial arithmetic.
+page headings and contact field detection.

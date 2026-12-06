@@ -1,5 +1,27 @@
 # Launch checklist: real assets and business details needed
 
+## Restructure (December 2026): current
+
+This section replaces everything below it where they conflict. Plan: `docs/site-plan.md`.
+
+### Blocks a production build
+- [ ] Product capability lists (production, demo-only, not built), then the product page and one value sentence on the homepage.
+- [ ] Product screenshots with demo data (homepage and product page).
+
+### Needs content or confirmation
+- [ ] Case study: written client permission, then named or anonymized.
+- [ ] Founder name, title, bio, photo and experience wording. Team profiles with consent.
+- [ ] Homepage proof slot content.
+- [ ] Grubhub and Toast are not listed. Add only if confirmed.
+- [ ] Salesforce, Power BI, Tableau, Salesforce Marketing Cloud Intelligence: confirm "our team works in" and the Tableau to Power BI service.
+- [ ] Custom software "What to expect" ownership wording matches contracts. Illustrative examples approved.
+
+### Before release
+- [ ] Deploy preview: verify every redirect (status codes, trailing slashes, query strings, hash destinations).
+- [ ] Confirm Netlify's primary site URL is `https://sg2tech.com`, or production will be built as noindex.
+- [ ] One real form submission on production and receipt of the notification.
+- [ ] After release: robots tags, canonicals, sitemap, share image URLs.
+
 ## Redesign review (December 2026): resolve before production
 
 This section is current. The sections below it are the history of earlier reviews; where they

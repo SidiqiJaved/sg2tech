@@ -4,7 +4,7 @@ Prepared December 5, 2026. **Planning only. No website code has changed.** Nothi
 
 ## Decisions recorded (December 5, 2026)
 
-**Awaiting approval: final homepage copy (section 5) and redirect map (section 8).** No website code changes until both are approved.
+**Approved with edits and built, except the product page.** Edits after approval: product sentence now reads "built for multi-location restaurant groups"; five industries; hidden proof slot; new meta description; "Connected by design" as cards on mobile. Sections 5 and 6.4 below are the pre-edit record; the code is authoritative.
 
 | # | Decision | Status |
 | --- | --- | --- |
