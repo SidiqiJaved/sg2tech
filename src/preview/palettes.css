@@ -86,6 +86,11 @@
   }
 }
 
+/* Orange is too faint as a thin current-page line on the light header. */
+:root[data-palette='light'] .site-header .site-nav a:not(.site-nav-contact) {
+  background-image: linear-gradient(var(--color-accent-text) 0 0);
+}
+
 /* ---------- the switcher itself ---------- */
 .sg2-palette {
   position: fixed;
