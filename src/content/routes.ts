@@ -81,7 +81,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/industries.png',
     title: 'Industries | SG2 Technologies',
     description:
-      'Software, data and intelligence for healthcare, government, restaurants, retail, financial services, supply chain, media and enterprise organizations.',
+      'How SG2 applies software, data and intelligence in healthcare, public services, multi-location businesses, marketing and media, and enterprise services.',
     indexable: true,
   },
   {
