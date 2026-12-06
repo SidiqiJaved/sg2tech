@@ -38,7 +38,7 @@
 }
 .dg-gate-person {
   fill: none;
-  stroke: var(--color-on-accent);
+  stroke: var(--color-dark);
   stroke-width: 2;
 }
 .dg-bit {

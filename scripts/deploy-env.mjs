@@ -15,6 +15,14 @@ export function isProduction(env = process.env) {
   }
 }
 
+/**
+ * Design-review tools (the palette switcher). Never in a Netlify production-context build, even
+ * one whose URL is wrong; present in deploy previews, branch deploys and local builds.
+ */
+export function previewTools(env = process.env) {
+  return env.CONTEXT !== 'production'
+}
+
 /** Real form submission happens only in production. VITE_FORMS_ENABLED=false switches it off. */
 export function formsEnabled(env = process.env) {
   return isProduction(env) && env.VITE_FORMS_ENABLED !== 'false'
