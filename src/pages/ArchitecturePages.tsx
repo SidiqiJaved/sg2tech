@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
 import { HeroSystem } from '@/components/diagrams/HeroSystem'
 import { ThinkingDiagram } from '@/components/diagrams/ThinkingDiagram'
@@ -10,7 +8,6 @@ import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { company } from '@/content/site'
-import { featuredSolution, solutions } from '@/content/solutions'
 
 const principles = [
   [
@@ -97,46 +94,6 @@ export function ExpertisePage() {
       <Section tone="ink" className="!pt-0">
         <h2 className="sr-only">Software, Data and Intelligence</h2>
         <PillarStages detailed />
-      </Section>
-      <CtaBand />
-    </>
-  )
-}
-
-const allSolutions = [featuredSolution, ...solutions]
-
-export function SolutionsPage() {
-  return (
-    <>
-      <PageIntro
-        eyebrow="Solutions"
-        title="Expertise, applied to the problems businesses face."
-        lead="Each solution brings software, data and intelligence to a specific challenge. Yours may be one of these, or something we shape with you."
-      />
-      <Section>
-        <h2 className="sr-only">Our solutions</h2>
-        <ul>
-          {allSolutions.map((solution) => (
-            <Reveal
-              as="li"
-              key={solution.name}
-              className="rule-tick grid gap-5 py-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16"
-            >
-              <div>
-                <p className="t-label text-copper-deep">{solution.kind}</p>
-                <h3 className="t-h2 mt-3">{solution.name}</h3>
-              </div>
-              <div>
-                <p className="t-lead">{solution.body}</p>
-                <p className="mt-3">
-                  <Link to={solution.to} className="arrow-link">
-                    {solution.action} <ArrowUpRight size={18} aria-hidden="true" />
-                  </Link>
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
       </Section>
       <CtaBand />
     </>

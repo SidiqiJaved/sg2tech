@@ -16,6 +16,9 @@ const routes = [
   '/solutions/financial-intelligence',
   '/solutions/franchise-management',
   '/solutions/marketing-intelligence',
+  '/solutions/enterprise-modernization',
+  '/solutions/custom-software-integration',
+  '/solutions/ai-workflows',
   '/industries',
   '/services/custom-software-development',
   '/about',
@@ -67,7 +70,7 @@ for (const [route, anchor] of [
   ['/solutions/financial-intelligence', 'workflows'],
   ['/solutions/franchise-management', 'workflow'],
   ['/services/custom-software-development', 'integrations'],
-  ['/services/custom-software-development', 'process'],
+  ['/solutions/custom-software-integration', 'integrations'],
   ['/work', 'documentation'],
 ])
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
