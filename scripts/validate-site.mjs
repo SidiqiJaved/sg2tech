@@ -131,7 +131,7 @@ for (const [route, html] of pages) {
 // Colour values live in the token file only.
 for (const entry of await readdir('src', { recursive: true })) {
   const file = entry.replaceAll('\\', '/')
-  if (!/\.(tsx?|css)$/.test(file) || ['styles/tokens.css', 'preview/palettes.css'].includes(file))
+  if (!/\.(tsx?|css)$/.test(file) || ['styles/tokens.css', 'styles/theme-light.css'].includes(file))
     continue
   const source = await readFile(join('src', file), 'utf8')
   assert.doesNotMatch(
@@ -139,5 +139,9 @@ for (const entry of await readdir('src', { recursive: true })) {
     /#[0-9a-f]{3}([0-9a-f]{3})?\b|\b(rgba?|hsla?)\(/i,
     `${file}: use a colour token`,
   )
+}
+for (const [route, html] of pages) {
+  assert.ok(html.includes('src="/theme.js"'), `${route}: theme applied before paint`)
+  assert.ok(html.includes('aria-label="Colour theme"'), `${route}: theme choice`)
 }
 console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)

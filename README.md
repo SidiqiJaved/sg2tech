@@ -102,12 +102,11 @@ Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
 Security headers (CSP, frame denial, referrer policy, HSTS) and asset caching are defined in `public/_headers`. There is no analytics, tracking script, cookie or third-party request. If analytics is added later, update the CSP and add a privacy notice.
 
-## Palette review (temporary)
+## Colour themes
 
-Deploy previews, branch deploys and local builds show a switcher, also reachable with
-`?palette=current|navy|graphite|light`. It lives in `src/preview/`. Netlify production-context
-builds drop it at compile time, and `scripts/prerender.mjs` fails the build if any trace remains.
-Delete `src/preview/`, the import in `src/main.tsx` and the guard once a palette is chosen.
+Visitors choose **Navy** (default) or **Light** in the header or mobile menu. The choice is kept in
+`localStorage` (`sg2-theme`) and applied before paint by `public/theme.js`. Navy values are the
+tokens in `src/styles/tokens.css`; the light theme is `src/styles/theme-light.css`.
 
 ## Indexing
 

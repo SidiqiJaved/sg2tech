@@ -6,6 +6,7 @@ import './styles/index.css'
 import './styles/site.css'
 import './styles/diagrams.css'
 import './styles/narrative.css'
+import './styles/theme-light.css'
 
 const container = document.getElementById('root')!
 const app = (
@@ -15,10 +16,6 @@ const app = (
     </BrowserRouter>
   </StrictMode>
 )
-
-// Design-review palettes. The condition is a build-time constant, so production drops the import.
-if (import.meta.env.VITE_PREVIEW_TOOLS === 'true')
-  void import('./preview/palette').then((m) => m.startPaletteSwitcher())
 
 // Production pages are prerendered, so hydrate. In `vite dev` the root is empty.
 if (container.childElementCount > 0) hydrateRoot(container, app)
