@@ -2,8 +2,13 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { formsEnabled, isProduction } from './scripts/deploy-env.mjs'
 
 export default defineConfig({
+  define: {
+    'import.meta.env.VITE_PRODUCTION': JSON.stringify(String(isProduction())),
+    'import.meta.env.VITE_FORMS_ENABLED': JSON.stringify(String(formsEnabled())),
+  },
   plugins: [react(), tailwindcss()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },

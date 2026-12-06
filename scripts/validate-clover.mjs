@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
+import { isProduction } from './deploy-env.mjs'
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const content = await readFile('src/content/cloverLegal.ts', 'utf8')
-const preview = process.env.VITE_NOINDEX === 'true'
+const preview = !isProduction()
 for (const [path, canonical] of [
   ['/eula', 'https://sg2tech.com/eula'],
   ['/privacy-policy', 'https://sg2tech.com/privacy-policy/'],

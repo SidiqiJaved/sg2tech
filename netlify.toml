@@ -4,8 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  # Contact form posts to Netlify Forms; submissions are stored under Netlify > Forms.
-  VITE_FORMS_ENABLED = "true"
+  # Indexing and form submission turn on only for the production deploy of sg2tech.com.
+  # See scripts/deploy-env.mjs.
 
 # Retired Clover policy: redirect both forms before static files and the 404 rule.
 [[redirects]]
