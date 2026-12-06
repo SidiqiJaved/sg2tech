@@ -21,7 +21,7 @@ export function ProductPage() {
       <PageIntro
         eyebrow="Our software product"
         title="SG2 Financial Intelligence"
-        lead="A software platform from SG2 for multi-location businesses, built for multi-location restaurant groups."
+        lead="A software platform from SG2, built for multi-location restaurant groups."
         actions={
           <Button to="/contact/?inquiry=demo&product=financial-intelligence">Request a demo</Button>
         }

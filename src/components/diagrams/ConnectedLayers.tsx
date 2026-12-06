@@ -90,7 +90,7 @@ export function ConnectedLayers() {
                   <span className="t-h3 text-on-dark">{name}</span>
                   <span className="col-start-2 block text-on-dark-soft">{does}</span>
                   <span className="t-caption col-start-2 block">Without it: {without}</span>
-                  <span className="sr-only">For example: {example}</span>
+                  <span className="sr-only">Illustrative example: {example}</span>
                 </button>
               </li>
             ))}

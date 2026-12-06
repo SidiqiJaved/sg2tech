@@ -76,11 +76,10 @@ export function HomePage() {
       <Section id="products" tone="soft" labelledBy="products-title">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            {/* TODO(sg2): after D2, add one value sentence using only confirmed live capabilities. */}
             <SectionHeader
               eyebrow="Our software product"
               title={<span id="products-title">SG2 Financial Intelligence</span>}
-              lead="A software platform from SG2 for multi-location businesses, built for multi-location restaurant groups."
+              lead="A software platform from SG2, built for multi-location restaurant groups. It brings sales, platform fees and payouts across locations into one view."
             />
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Button to="/contact/?inquiry=demo&product=financial-intelligence">

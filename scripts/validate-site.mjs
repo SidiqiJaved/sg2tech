@@ -120,6 +120,11 @@ for (const [route, html] of pages) {
     ' ',
   )
   assert.doesNotMatch(copy, status, `${route}: development-status wording`)
+  assert.doesNotMatch(
+    copy,
+    /ownership|you own|own the (software|code|outcome)/i,
+    `${route}: ownership statement`,
+  )
   if (route.startsWith('/products/'))
     assert.doesNotMatch(copy, unlisted, `${route}: module that is not listed`)
 }

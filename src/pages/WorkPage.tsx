@@ -50,8 +50,7 @@ export function WorkPage() {
           <h3 className="t-h3">SG2 Financial Intelligence</h3>
           <div>
             <p className="t-body">
-              A software platform from SG2 for multi-location businesses, built for multi-location
-              restaurant groups.
+              A software platform from SG2, built for multi-location restaurant groups.
             </p>
             <Link to="/products/financial-intelligence/" className="arrow-link mt-2">
               Explore the product <ArrowUpRight size={18} aria-hidden="true" />
@@ -102,7 +101,7 @@ export function WorkPage() {
             <SectionHeader
               eyebrow="How we document our work"
               title="Documentation is part of the product."
-              lead="It keeps the work transparent while it is built, preserves continuity when people change, and lets you maintain and own the software long after delivery."
+              lead="It keeps the work transparent while it is built, preserves continuity when people change, and lets you maintain the software long after delivery."
             />
             <p className="t-caption mt-8 max-w-md">
               Documentation is tailored to the scope and complexity of each engagement. Not every

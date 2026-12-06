@@ -25,11 +25,6 @@ const integrations = [
 const expectations = [
   ['Clear scope', 'We write down what is in and out, and revisit it as we learn.'],
   ['Visible progress', 'You see working software throughout, not only at the end.'],
-  // TODO(sg2): confirm this matches standard contract terms.
-  [
-    'You own the outcome',
-    'Code and documentation are handed over in a form your team can maintain. Ownership terms are agreed in writing.',
-  ],
   ['Honest feedback', 'If we think a requirement will cost more than it returns, we will say so.'],
 ] as const
 
