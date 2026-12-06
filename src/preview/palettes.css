@@ -1,29 +1,30 @@
 /*
- * Candidate palettes for review. Loaded only by preview builds (see palette.ts). Each one only
- * re-assigns the tokens from src/styles/tokens.css. "current" is the site as it stands.
+ * Palettes for comparison. Loaded only by preview builds (see palette.ts). Each one re-assigns
+ * tokens from src/styles/tokens.css. "navy" is the site's palette, so it needs no rules here.
  */
 
-/* ---------- navy: deep navy bands, light content ---------- */
-:root[data-palette='navy'] {
-  --color-dark: #0f1e33;
-  --color-dark-deep: #0a1526;
-  --color-panel: #1a2b46;
-  --color-panel-accent: #2b2433;
-  --color-edge-dark: #2b3d5b;
-  --color-on-dark-bright: #e6ebf3;
-  --color-on-dark-soft: #c6d0e0;
-  --color-on-dark-muted: #a6b3c9;
-  --color-on-dark-faint: #93a2bb;
-  --color-art: #5f718f;
-  --color-art-mid: #8595b1;
-  --color-art-bright: #b6c3d9;
-  --color-art-faint: #465976;
-  --color-surface: #f3f5f8;
-  --color-surface-deep: #e9edf3;
-  --color-edge: #e1e6ee;
-  --color-fg: #0f1e33;
-  --color-fg-soft: #3b475b;
-  --color-fg-muted: #566278;
+/* ---------- current: the earlier near-black. "light" builds on the same base. ---------- */
+:root[data-palette='current'],
+:root[data-palette='light'] {
+  --color-dark: #171717;
+  --color-dark-deep: #101010;
+  --color-panel: #222224;
+  --color-panel-accent: #2a1a12;
+  --color-edge-dark: #333333;
+  --color-on-dark-bright: #e5e7eb;
+  --color-on-dark-soft: #c9cbd0;
+  --color-on-dark-muted: #a8abb3;
+  --color-on-dark-faint: #989ca4;
+  --color-art: #6a6d73;
+  --color-art-mid: #8b8f97;
+  --color-art-bright: #b9bcc2;
+  --color-art-faint: #55585e;
+  --color-surface: #f5f5f5;
+  --color-surface-deep: #ececee;
+  --color-edge: #e5e7eb;
+  --color-fg: #171717;
+  --color-fg-soft: #404348;
+  --color-fg-muted: #5f6573;
 }
 
 /* ---------- graphite: warm charcoal bands ---------- */

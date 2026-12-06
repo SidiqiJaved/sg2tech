@@ -36,6 +36,7 @@ Fonts come from `@fontsource-variable` packages, so CSP stays `font-src 'self'`.
 
 ## Color
 
+The palette is deep navy bands, light content sections and SG2 Orange (chosen December 2026).
 All colors are tokens in `src/styles/tokens.css`. Nothing else may contain a color value
 (`npm run validate:site` checks this). Logo and favicon files are artwork and carry their own.
 
