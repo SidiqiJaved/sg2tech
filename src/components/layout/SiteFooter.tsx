@@ -23,7 +23,7 @@ export function SiteFooter() {
             loading="lazy"
             className="-ml-5 h-auto w-[17.5rem]"
           />
-          <p className="mt-2 max-w-xs text-[#c9cbd0]">{company.positioning}</p>
+          <p className="mt-2 max-w-xs text-on-dark-soft">{company.positioning}</p>
           <ul className="mt-3">
             <li>
               <a className="footer-link" href={contact.emailHref}>
@@ -39,7 +39,7 @@ export function SiteFooter() {
         </div>
         {footerGroups.map((group) => (
           <nav key={group.label} aria-label={group.label}>
-            <p className="t-label mb-2 text-copper-lift">{group.label}</p>
+            <p className="t-label mb-2 text-accent-lift">{group.label}</p>
             <ul>
               {group.links.map((link) => (
                 <li key={link.to}>
@@ -52,9 +52,9 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-line-dark">
+      <div className="border-t border-edge-dark">
         <div className="container-page flex flex-col gap-x-8 py-4 text-sm lg:flex-row lg:items-center lg:justify-between">
-          <p className="py-2 text-[#a8abb3]">
+          <p className="py-2 text-on-dark-muted">
             © {company.year} {company.legalName}. All rights reserved.
           </p>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6">

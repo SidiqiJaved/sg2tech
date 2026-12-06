@@ -21,7 +21,7 @@ export function HomePage() {
       <section id="home" className="hero on-dark" aria-labelledby="home-title">
         <div className="container-page hero-intro">
           <div>
-            <p className="t-label text-copper-lift">{company.tagline}</p>
+            <p className="t-label text-accent-lift">{company.tagline}</p>
             <h1 id="home-title" className="hero-title">
               <span>Engineering clarity </span>
               <span>from complexity.</span>

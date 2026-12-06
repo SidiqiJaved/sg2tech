@@ -36,19 +36,24 @@ Fonts come from `@fontsource-variable` packages, so CSP stays `font-src 'self'`.
 
 ## Color
 
-| Token         | Hex       | Use                                        |
-| ------------- | --------- | ------------------------------------------ |
-| `copper`      | `#FF5900` | SG2 Orange: fills and large accents        |
-| `ink`         | `#171717` | Charcoal: text and dark sections           |
-| `paper`       | `#FFFFFF` | Primary background                         |
-| `ivory`       | `#F5F5F5` | Soft gray secondary surfaces               |
-| `line`        | `#E5E7EB` | Decorative borders only                    |
-| `ink-mute`    | `#5F6573` | Captions (brand gray, darkened to stay AA) |
-| `copper-deep` | `#B33E00` | Orange **text** on light surfaces          |
-| `copper-lift` | `#FF7A33` | Orange text on charcoal                    |
+All colors are tokens in `src/styles/tokens.css`. Nothing else may contain a color value
+(`npm run validate:site` checks this). Logo and favicon files are artwork and carry their own.
 
-Rules: no small orange (`#FF5900`) text on white; primary buttons use charcoal text on orange;
-no new brand colors; the logo is never redrawn or recolored.
+| Token                                      | Use                                         |
+| ------------------------------------------ | ------------------------------------------- |
+| `page`, `surface`, `surface-deep`          | Light backgrounds                           |
+| `dark`, `dark-deep`                        | Dark backgrounds (sections, footer)         |
+| `fg`, `fg-soft`, `fg-muted`                | Text on light: primary, secondary, captions |
+| `on-dark`, `on-dark-soft`, `on-dark-muted` | Text on dark                                |
+| `accent` (#FF5900)                         | SG2 Orange: fills and large shapes          |
+| `accent-text` (#B33E00)                    | Orange links and small text on light (AA)   |
+| `accent-lift`                              | Orange text on dark                         |
+| `on-accent`                                | Text on orange                              |
+| `edge`, `edge-dark`                        | Borders                                     |
+| `panel`, `art`, `art-mid`, `art-bright`    | Diagram modules and linework                |
+
+Rules: no small `accent` text on light; primary buttons use `on-accent` on `accent`; no new brand
+colors; the logo is never redrawn.
 
 ## Composition
 

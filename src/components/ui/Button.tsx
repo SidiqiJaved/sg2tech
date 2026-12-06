@@ -9,11 +9,11 @@ const base =
   'group inline-flex min-h-11 items-center justify-center gap-2.5 rounded-control px-6 py-3.5 text-[0.95rem] font-bold leading-snug transition-[background,color,box-shadow,transform] duration-300 active:translate-y-px'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-copper text-ink hover:bg-[#ff7a33]',
-  copper: 'bg-copper text-ink hover:bg-white',
+  primary: 'bg-accent text-on-accent hover:bg-accent-hover',
+  copper: 'bg-accent text-on-accent hover:bg-on-dark hover:text-dark',
   secondary:
-    'border border-ink/70 text-ink hover:bg-ink hover:text-white [.on-dark_&]:border-white/40 [.on-dark_&]:text-white [.on-dark_&]:hover:bg-white [.on-dark_&]:hover:text-ink',
-  'ghost-dark': 'border border-ivory/50 text-ivory hover:bg-ivory hover:text-ink',
+    'border border-fg/70 text-fg hover:bg-fg hover:text-page [.on-dark_&]:border-on-dark/40 [.on-dark_&]:text-on-dark [.on-dark_&]:hover:bg-on-dark [.on-dark_&]:hover:text-dark',
+  'ghost-dark': 'border border-on-dark/50 text-on-dark hover:bg-on-dark hover:text-dark',
 }
 
 interface Props {
@@ -53,7 +53,7 @@ export function TextLink({
       to={to}
       className={cn(
         // Padding with an equal negative margin enlarges the tap area (24px+, 44px on phones) without moving the layout.
-        'group -my-1.5 inline-flex items-center gap-2 py-1.5 font-medium text-copper-deep underline decoration-copper/40 underline-offset-[6px] hover:decoration-copper-deep max-sm:-my-3 max-sm:py-3',
+        'group -my-1.5 inline-flex items-center gap-2 py-1.5 font-medium text-accent-text underline decoration-accent/40 underline-offset-[6px] hover:decoration-accent-text max-sm:-my-3 max-sm:py-3',
         className,
       )}
     >

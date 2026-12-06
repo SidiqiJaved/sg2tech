@@ -66,7 +66,7 @@ function Stack({
               <path
                 d={`M${-hw} 0 V8 L0 ${hh + 8} L${hw} 8 V0`}
                 fill="none"
-                stroke={hot ? '#FF5900' : '#6a6d73'}
+                className={hot ? 'stroke-accent' : 'stroke-art'}
               />
               <path
                 d={[-0.5, 0, 0.5]
@@ -75,10 +75,10 @@ function Stack({
                       `M${(k - 0.5) * hw} ${(k + 0.5) * -hh} l${hw} ${hh} M${(k - 0.5) * hw} ${(k + 0.5) * hh} l${hw} ${-hh}`,
                   )
                   .join(' ')}
-                stroke={hot ? '#171717' : '#85888e'}
+                className={hot ? 'stroke-on-accent' : 'stroke-art-mid'}
                 strokeOpacity={hot ? 0.4 : 0.5}
               />
-              <path d={`M${hw} 0 h12`} stroke={hot ? '#FF5900' : '#6a6d73'} />
+              <path d={`M${hw} 0 h12`} className={hot ? 'stroke-accent' : 'stroke-art'} />
               <text
                 x={hw + 18}
                 y={size * 0.34}
@@ -136,24 +136,22 @@ function Wide() {
       {noise.map(([x, y], i) => (
         <g key={`${x}-${y}`}>
           <path
-            className="hero-signal"
+            className="hero-signal stroke-art-mid"
             style={draw(i)}
             pathLength={1}
             d={`M${x} ${y} C${x + 95} ${y},${left - 120} ${join(i)},${left} ${join(i)}`}
-            stroke="#9a9da3"
             strokeOpacity={0.22}
           />
-          <circle cx={x} cy={y} r={1.8} fill="#9a9da3" />
+          <circle cx={x} cy={y} r={1.8} className="fill-art-mid" />
         </g>
       ))}
       {named.map(({ path, hot }, i) => (
         <path
           key={path}
-          className="hero-signal"
+          className={cn('hero-signal', hot ? 'stroke-accent' : 'stroke-art-bright')}
           style={draw(i)}
           pathLength={1}
           d={path}
-          stroke={hot ? '#FF5900' : '#b9bcc2'}
           strokeOpacity={hot ? 0.85 : 0.55}
         />
       ))}
@@ -167,33 +165,40 @@ function Wide() {
             y={y - 5}
             width={10}
             height={10}
-            fill="#222224"
-            stroke={hot ? '#FF5900' : '#b9bcc2'}
+            className={cn('fill-panel', hot ? 'stroke-accent' : 'stroke-art-bright')}
           />
           <text x={x + 12} y={y - 9} fontSize={15} className="hero-label is-muted">
             {label}
           </text>
         </g>
       ))}
-      <path d={`M${cx} 14 V316`} stroke="#9a9da3" strokeOpacity={0.5} strokeDasharray="3 6" />
+      <path
+        d={`M${cx} 14 V316`}
+        className="stroke-art-mid"
+        strokeOpacity={0.5}
+        strokeDasharray="3 6"
+      />
       <Stack cx={cx} top={top} gap={gap} hw={108} hh={48} size={15} />
       {layerNames.map((name, i) => (
         <path
           key={name}
           d={`M830 ${join(i)} C866 ${join(i)},858 ${bus},892 ${bus}`}
-          stroke={i === HOT_LAYER ? '#FF5900' : '#6a6d73'}
+          className={i === HOT_LAYER ? 'stroke-accent' : 'stroke-art'}
         />
       ))}
       {out.map(({ label, y, path, hot }, i) => (
         <g key={label}>
-          <path d={path} stroke={hot ? '#FF5900' : '#85888e'} strokeWidth={hot ? 1.6 : 1.2} />
+          <path
+            d={path}
+            className={hot ? 'stroke-accent' : 'stroke-art-mid'}
+            strokeWidth={hot ? 1.6 : 1.2}
+          />
           <Signal path={path} r={3} duration={2.8} delay={i * 0.9} />
           <circle
             cx={944}
             cy={y}
             r={4.5}
-            fill={hot ? '#FF5900' : '#171717'}
-            stroke="#FF5900"
+            className={cn('stroke-accent', hot ? 'fill-accent' : 'fill-dark')}
             strokeWidth={1.5}
           />
           <text x={960} y={y + 6} fontSize={17} className="hero-label">
@@ -238,11 +243,10 @@ function Tall() {
       {named.map(({ path, hot }, i) => (
         <path
           key={path}
-          className="hero-signal"
+          className={cn('hero-signal', hot ? 'stroke-accent' : 'stroke-art-mid')}
           style={draw(i)}
           pathLength={1}
           d={path}
-          stroke={hot ? '#FF5900' : '#9a9da3'}
           strokeOpacity={hot ? 0.85 : 0.5}
         />
       ))}
@@ -256,8 +260,7 @@ function Tall() {
             y={y - 4}
             width={8}
             height={8}
-            fill="#222224"
-            stroke={hot ? '#FF5900' : '#b9bcc2'}
+            className={cn('fill-panel', hot ? 'stroke-accent' : 'stroke-art-bright')}
           />
           <text x={x + 10} y={y + 4} fontSize={13} className="hero-label is-muted">
             {label}
@@ -265,7 +268,7 @@ function Tall() {
         </g>
       ))}
       <Stack cx={cx} top={top} gap={gap} hw={92} hh={40} size={13} />
-      <path d={`M${cx} ${top + gap * 3 + 48} V362 H46 V460`} stroke="#FF5900" />
+      <path d={`M${cx} ${top + gap * 3 + 48} V362 H46 V460`} className="stroke-accent" />
       <Signal path={`M${cx} ${top + gap * 3 + 48} V362 H46 V460`} r={3} duration={3.2} />
       {out.map(({ label, y }) => (
         <g key={label}>

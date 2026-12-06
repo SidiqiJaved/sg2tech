@@ -2,7 +2,7 @@ import { isProduction } from '@/lib/env'
 import { cn } from '@/lib/cn'
 
 const box =
-  'grid min-h-40 place-items-center border border-dashed border-ink-mute p-6 text-center text-ink-soft'
+  'grid min-h-40 place-items-center border border-dashed border-fg-muted p-6 text-center text-fg-soft'
 
 /**
  * Content that must be supplied before release. It renders everywhere, and a production build
@@ -22,7 +22,7 @@ export function Placeholder({ label, className }: { label: string; className?: s
 export function DraftSlot({ label, className }: { label: string; className?: string }) {
   if (isProduction) return null
   return (
-    <div data-draft={label} className={cn(box, 'bg-paper', className)}>
+    <div data-draft={label} className={cn(box, 'bg-page', className)}>
       <p>
         <span className="t-label block">{label}</span>
         <span className="t-caption mt-2 block">

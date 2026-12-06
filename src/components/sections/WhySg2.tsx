@@ -30,7 +30,7 @@ export function WhySg2() {
       <ol ref={list}>
         {principles.map(({ id, name, belief, practice }, i) => (
           <li key={id} data-index={i} data-active={i === active} className="why-item">
-            <p className="t-label text-copper-deep" aria-hidden="true">
+            <p className="t-label text-accent-text" aria-hidden="true">
               0{i + 1}
             </p>
             <h3 className="why-name">{name}</h3>

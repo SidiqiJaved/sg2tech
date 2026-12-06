@@ -1,0 +1,62 @@
+/*
+ * Every colour on the site is defined here and nowhere else. Components and stylesheets refer
+ * to these tokens, so a section or a whole theme can be re-coloured in one place.
+ */
+@theme static {
+  /* Backgrounds */
+  --color-page: #ffffff; /* background light */
+  --color-surface: #f5f5f5; /* brand Soft Gray: secondary sections */
+  --color-surface-deep: #ececee;
+  --color-dark: #171717; /* background dark: brand Charcoal Black */
+  --color-dark-deep: #101010; /* footer */
+  --color-panel: #222224; /* diagram modules on dark */
+  --color-panel-accent: #2a1a12;
+
+  /* Text on light backgrounds */
+  --color-fg: #171717; /* text primary */
+  --color-fg-soft: #404348; /* text secondary */
+  --color-fg-muted: #5f6573; /* darkened brand gray, AA on Soft Gray */
+
+  /* Text on dark backgrounds */
+  --color-on-dark: #ffffff;
+  --color-on-dark-bright: #e5e7eb;
+  --color-on-dark-soft: #c9cbd0;
+  --color-on-dark-muted: #a8abb3;
+  --color-on-dark-faint: #989ca4; /* large display text only */
+
+  /* Brand accent */
+  --color-accent: #ff5900; /* SG2 Orange: fills and large shapes, never small text on light */
+  --color-accent-text: #b33e00; /* links and small text on light, AA 4.5:1 */
+  --color-accent-lift: #ff7a33; /* orange text on dark */
+  --color-accent-hover: #ff7a33; /* hover fill under dark text */
+  --color-accent-strong: #8a3000;
+  --color-accent-soft: #ffe3d3;
+  --color-on-accent: #171717; /* text and detail on orange fills */
+
+  /* Borders */
+  --color-edge: #e5e7eb; /* decoration only */
+  --color-edge-dark: #333333;
+
+  /* Diagram linework */
+  --color-art: #6a6d73;
+  --color-art-mid: #8b8f97;
+  --color-art-bright: #b9bcc2;
+  --color-art-faint: #55585e;
+
+  /* Form states */
+  --color-success: #2f5740;
+  --color-success-bg: #eef3ef;
+  --color-danger: #a8321b;
+  --color-danger-strong: #7d2412;
+  --color-danger-bg: #f6e3de;
+}
+
+/*
+ * The privacy, terms and EULA pages are legal text and are left untouched, so the three older
+ * class names they use stay available.
+ */
+@theme inline {
+  --color-copper: var(--color-accent);
+  --color-copper-deep: var(--color-accent-text);
+  --color-ivory: var(--color-surface);
+}

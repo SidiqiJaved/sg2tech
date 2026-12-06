@@ -23,7 +23,7 @@ const encode = (d: FormData) =>
   new URLSearchParams(Array.from(d.entries()).map(([k, v]) => [k, String(v)])).toString()
 
 const inputCls =
-  'mt-2 block w-full rounded-none border border-ink/40 bg-paper px-4 py-3.5 text-base text-ink placeholder:text-ink-mute/70 focus:border-ink aria-[invalid=true]:border-[#a8321b]'
+  'mt-2 block w-full rounded-none border border-fg/40 bg-page px-4 py-3.5 text-base text-fg placeholder:text-fg-muted/70 focus:border-fg aria-[invalid=true]:border-danger'
 
 function Field({
   id,
@@ -50,7 +50,7 @@ function Field({
       )}
       {children}
       {error && (
-        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-[#a8321b]">
+        <p id={`${id}-error`} className="mt-2 flex items-start gap-1.5 text-sm text-danger">
           <CircleAlert aria-hidden size={16} className="mt-0.5 shrink-0" /> {error}
         </p>
       )}
@@ -149,7 +149,7 @@ export function ContactPage() {
               {status === 'sent' && (
                 <div
                   role="status"
-                  className="mb-8 flex gap-3 border border-sage-deep/40 bg-sage p-5 text-sage-deep"
+                  className="mb-8 flex gap-3 border border-success/40 bg-success-bg p-5 text-success"
                 >
                   <CircleCheck aria-hidden className="mt-0.5 shrink-0" size={20} />
                   <p>
@@ -167,7 +167,7 @@ export function ContactPage() {
               {status === 'error' && (
                 <div
                   role="alert"
-                  className="mb-8 flex gap-3 border border-[#a8321b]/50 bg-[#f6e3de] p-5 text-[#7d2412]"
+                  className="mb-8 flex gap-3 border border-danger/50 bg-danger-bg p-5 text-danger-strong"
                 >
                   <CircleAlert aria-hidden className="mt-0.5 shrink-0" size={20} />
                   <p>
@@ -183,7 +183,7 @@ export function ContactPage() {
               {status === 'not-configured' && (
                 <div
                   role="alert"
-                  className="mb-8 flex gap-3 border border-copper/60 bg-copper-soft/60 p-5 text-ink"
+                  className="mb-8 flex gap-3 border border-accent/60 bg-accent-soft/60 p-5 text-fg"
                 >
                   <CircleAlert aria-hidden className="mt-0.5 shrink-0" size={20} />
                   <p>
@@ -199,7 +199,7 @@ export function ContactPage() {
               {errCount > 0 && (
                 <div
                   role="alert"
-                  className="mb-8 border border-[#a8321b]/50 bg-[#f6e3de] p-5 text-[#7d2412]"
+                  className="mb-8 border border-danger/50 bg-danger-bg p-5 text-danger-strong"
                 >
                   <p className="font-medium">
                     Please fix {errCount === 1 ? 'one field' : `${errCount} fields`} below.
@@ -239,8 +239,8 @@ export function ContactPage() {
                     <label
                       key={v}
                       className={cn(
-                        'flex cursor-pointer items-center gap-3 border px-4 py-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-copper',
-                        inquiry === v ? 'border-ink bg-paper' : 'border-ink/30 hover:border-ink/70',
+                        'flex cursor-pointer items-center gap-3 border px-4 py-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent',
+                        inquiry === v ? 'border-fg bg-page' : 'border-fg/30 hover:border-fg/70',
                       )}
                     >
                       <input
@@ -253,7 +253,7 @@ export function ContactPage() {
                           setErrors({})
                           setStatus('idle')
                         }}
-                        className="h-4 w-4 accent-[#a8400a]"
+                        className="h-4 w-4 accent-accent-text"
                       />
                       {l}
                     </label>
@@ -373,7 +373,7 @@ export function ContactPage() {
                 />
               </Field>
 
-              <fieldset className="border border-line bg-ivory p-5">
+              <fieldset className="border border-edge bg-surface p-5">
                 <legend className="px-2 text-sm font-medium">Optional SMS updates</legend>
                 <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
                   <input
@@ -381,7 +381,7 @@ export function ContactPage() {
                     name="sms-consent"
                     type="checkbox"
                     value="yes"
-                    className="mt-1 h-5 w-5 shrink-0 accent-[#a8400a]"
+                    className="mt-1 h-5 w-5 shrink-0 accent-accent-text"
                   />
                   <span>{smsConsentDisclosure}</span>
                 </label>
@@ -408,7 +408,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control bg-copper px-8 py-4 font-bold text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-wait disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-control bg-accent px-8 py-4 font-bold text-on-accent transition-colors hover:bg-dark hover:text-on-dark disabled:cursor-wait disabled:opacity-60"
                 >
                   {status === 'sending'
                     ? 'Sending…'
@@ -421,12 +421,12 @@ export function ContactPage() {
             <section
               id="sms-privacy"
               aria-labelledby="sms-privacy-title"
-              className="mt-8 border-t border-line pt-6"
+              className="mt-8 border-t border-edge pt-6"
             >
               <h2 id="sms-privacy-title" className="t-h3">
                 Mobile information and privacy
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-soft">{mobilePrivacyNotice}</p>
+              <p className="mt-3 text-base leading-relaxed text-fg-soft">{mobilePrivacyNotice}</p>
               <p className="mt-3 text-sm">
                 <Link
                   to="/privacy-policy#mobile-information"
@@ -438,28 +438,28 @@ export function ContactPage() {
             </section>
           </div>
           <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1">
-            <h2 className="t-label mb-6 text-copper-deep">Reach us directly</h2>
+            <h2 className="t-label mb-6 text-accent-text">Reach us directly</h2>
             <ul className="mb-12 space-y-3">
               <li>
-                <span className="t-label block text-ink-mute">Email</span>
+                <span className="t-label block text-fg-muted">Email</span>
                 <a
                   href={contact.emailHref}
-                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
+                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-accent/50 underline-offset-4 hover:decoration-accent-text"
                 >
                   {contact.email}
                 </a>
               </li>
               <li>
-                <span className="t-label block text-ink-mute">Phone</span>
+                <span className="t-label block text-fg-muted">Phone</span>
                 <a
                   href={contact.phoneHref}
-                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-copper/50 underline-offset-4 hover:decoration-copper-deep"
+                  className="break-words font-display text-lg font-semibold underline sm:text-xl decoration-accent/50 underline-offset-4 hover:decoration-accent-text"
                 >
                   {contact.phone}
                 </a>
               </li>
             </ul>
-            <h2 className="t-label mb-6 text-copper-deep">What happens next</h2>
+            <h2 className="t-label mb-6 text-accent-text">What happens next</h2>
             <ol className="mb-10 space-y-5">
               {[
                 [
@@ -483,12 +483,12 @@ export function ContactPage() {
                 </li>
               ))}
             </ol>
-            <h2 className="t-label mb-4 text-copper-deep">Helpful to include</h2>
+            <h2 className="t-label mb-4 text-accent-text">Helpful to include</h2>
             <p className="t-body mb-10 text-sm">
               Tell us which tools you use, how many locations or teams are involved and one task you
               would like to make easier. A short description is enough.
             </p>
-            <h2 className="t-label mb-6 text-copper-deep">Two ways to start</h2>
+            <h2 className="t-label mb-6 text-accent-text">Two ways to start</h2>
             <dl className="space-y-8">
               <div className="rule-tick pt-5">
                 <dt className="t-h3">A business challenge</dt>

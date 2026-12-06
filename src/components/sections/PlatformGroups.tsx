@@ -7,7 +7,7 @@ export function PlatformGroups() {
       <div className="platform-groups">
         {platformGroups.map(({ id, label, names }) => (
           <div key={id} className="platform-group rule-tick">
-            <h3 id={`platforms-${id}`} className="t-label text-copper-deep">
+            <h3 id={`platforms-${id}`} className="t-label text-accent-text">
               {label}
             </h3>
             <ul aria-labelledby={`platforms-${id}`}>

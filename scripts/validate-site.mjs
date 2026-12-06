@@ -1,7 +1,7 @@
 // Check the generated pages a static host actually serves, including links and form detection.
 // Run after npm run build.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { formsEnabled } from './deploy-env.mjs'
 
@@ -122,5 +122,16 @@ for (const [route, html] of pages) {
   assert.doesNotMatch(copy, status, `${route}: development-status wording`)
   if (route.startsWith('/products/'))
     assert.doesNotMatch(copy, unlisted, `${route}: module that is not listed`)
+}
+// Colour values live in the token file only.
+for (const entry of await readdir('src', { recursive: true })) {
+  const file = entry.replaceAll('\\', '/')
+  if (!/\.(tsx?|css)$/.test(file) || file === 'styles/tokens.css') continue
+  const source = await readFile(join('src', file), 'utf8')
+  assert.doesNotMatch(
+    source,
+    /#[0-9a-f]{3}([0-9a-f]{3})?\b|\b(rgba?|hsla?)\(/i,
+    `${file}: use a colour token`,
+  )
 }
 console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)

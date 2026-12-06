@@ -31,7 +31,7 @@ export function AboutPage() {
     <>
       <section className="about-open on-dark">
         <div className="container-page">
-          <p className="t-label text-copper-lift">About SG2</p>
+          <p className="t-label text-accent-lift">About SG2</p>
           <h1 className="about-title">
             Technology should serve the organization. <span>Not the other way around.</span>
           </h1>
@@ -70,7 +70,7 @@ export function AboutPage() {
               Financial Intelligence.
             </p>
             <div className="rule-tick pt-6">
-              <h3 className="t-label text-copper-deep">Our purpose</h3>
+              <h3 className="t-label text-accent-text">Our purpose</h3>
               <p className="t-h3 mt-4">{company.purpose}</p>
             </div>
           </div>
@@ -78,7 +78,7 @@ export function AboutPage() {
       </Section>
 
       <Section id="vision" tone="ink" labelledBy="vision-title">
-        <p className="t-label mb-6 text-copper-lift">Our vision</p>
+        <p className="t-label mb-6 text-accent-lift">Our vision</p>
         <h2 id="vision-title" className="statement">
           {vision.statement}
         </h2>
@@ -88,7 +88,7 @@ export function AboutPage() {
 
       <Section id="mission" tone="soft" labelledBy="mission-title">
         <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <p className="t-label pt-3 text-copper-deep">Our mission</p>
+          <p className="t-label pt-3 text-accent-text">Our mission</p>
           <div>
             <h2 id="mission-title" className="statement">
               {mission.statement}
@@ -120,9 +120,9 @@ export function AboutPage() {
               )}
               <div>
                 <h3 className="t-h3">{founder.name}</h3>
-                <p className="t-label mt-2 text-copper-deep">{founder.title}</p>
+                <p className="t-label mt-2 text-accent-text">{founder.title}</p>
                 <p className="t-body mt-4 max-w-2xl">{founder.bio}</p>
-                <h4 className="t-label mt-8 text-ink-soft">Professional experience</h4>
+                <h4 className="t-label mt-8 text-fg-soft">Professional experience</h4>
                 <ul className="t-body mt-2">
                   {founder.experience.map((item) => (
                     <li key={item}>{item}</li>
@@ -142,7 +142,7 @@ export function AboutPage() {
       <Section id="people" labelledBy="people-title">
         <div className="split-head">
           <div>
-            <p className="t-label mb-5 text-copper-deep">Our people</p>
+            <p className="t-label mb-5 text-accent-text">Our people</p>
             <h2 id="people-title" className="t-h1">
               {people.headline}
             </h2>
@@ -164,7 +164,7 @@ export function AboutPage() {
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {stages.map(([title], i) => (
             <li key={title} className="rule-tick pt-5">
-              <p className="t-label text-copper-deep">0{i + 1}</p>
+              <p className="t-label text-accent-text">0{i + 1}</p>
               <h3 className="t-h3 mt-2">{title}</h3>
             </li>
           ))}
