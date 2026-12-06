@@ -1,4 +1,3 @@
-import { approach } from '@/content/identity'
 import { useDiagramMotion } from './motion'
 import { Signal } from './Signal'
 
@@ -17,8 +16,8 @@ function strand(radius: number, height: number, phase: number) {
 const main = strand(54, 64, 3.1)
 const ghost = strand(40, 74, 0.6)
 
-/* Marker positions line up with the four text columns below. */
-const markers = approach.map((_, i) => 12 + i * 308)
+/* One marker for each of the four delivery stages listed below the path. */
+const markers = [12, 320, 628, 936]
 
 export function ApproachPath() {
   const ref = useDiagramMotion<HTMLDivElement>()
@@ -56,15 +55,6 @@ export function ApproachPath() {
           <Signal path={main} duration={11} delay={5.5} r={4} />
         </svg>
       </div>
-      <ol className="approach-steps mb-12">
-        {approach.map(({ title, detail }, i) => (
-          <li key={title}>
-            <p className="t-label text-copper-deep">0{i + 1}</p>
-            <h3 className="t-h3 mt-2">{title}</h3>
-            <p className="t-body mt-2">{detail}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   )
 }

@@ -13,26 +13,6 @@ export const mission = {
   belief: 'Technology should serve the organization, not the organization serve the technology.',
 } as const
 
-/** How we begin and carry out work, from the first conversation onward. */
-export const approach = [
-  {
-    title: 'Understand the problem',
-    detail: 'What is slow, unclear or unreliable, who it affects and what better would look like.',
-  },
-  {
-    title: 'Map the complexity',
-    detail: 'The systems, information and workarounds your organization depends on today.',
-  },
-  {
-    title: 'Design the right solution',
-    detail: 'Software, data and intelligence in the combination the problem calls for.',
-  },
-  {
-    title: 'Engineer and evolve',
-    detail: 'Built in steps you can see, connected to what you run and ready for what follows.',
-  },
-] as const
-
 /**
  * Why SG2. `belief` is the principle (homepage). `practice` is what a client
  * experiences because of it (About page), so the two pages never repeat each other.
