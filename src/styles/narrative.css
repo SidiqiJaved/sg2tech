@@ -144,21 +144,6 @@
   fill: var(--color-copper);
   stroke: var(--color-copper);
 }
-.approach-steps {
-  display: grid;
-  gap: 2rem;
-}
-@media (min-width: 40rem) {
-  .approach-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 64rem) {
-  .approach-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 /* ---------- Connected layers: one worked example ---------- */
 .layer-example {
   display: grid;
