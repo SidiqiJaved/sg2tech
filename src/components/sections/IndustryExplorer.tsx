@@ -69,7 +69,14 @@ export function IndustryExplorer() {
                 <li key={solution}>{solution}</li>
               ))}
             </ul>
-            <Link to={`/industries#${id}`} className="arrow-link mt-5">
+            <Link
+              to={
+                ['healthcare', 'government', 'enterprise'].includes(id)
+                  ? `/industries#${id}`
+                  : '/industries'
+              }
+              className="arrow-link mt-5"
+            >
               {name} in detail <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
