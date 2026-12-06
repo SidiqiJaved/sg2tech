@@ -49,5 +49,5 @@ export function startPaletteSwitcher() {
     bar.append(button)
   }
   document.body.append(bar)
-  apply(isPalette(requested) ? requested : isPalette(stored) ? stored : 'current')
+  apply(isPalette(requested) ? requested : isPalette(stored) ? stored : 'navy')
 }
