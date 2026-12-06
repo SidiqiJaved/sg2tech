@@ -87,17 +87,6 @@ export const principles = [
 
 export type PrincipleId = (typeof principles)[number]['id']
 
-/** Written as prose on the About page: each sentence shows what a value asks of us. */
-export const values = [
-  ['Curiosity', 'makes us ask why before we ask how.'],
-  ['Ownership', 'means the problem stays ours until it is solved.'],
-  ['Integrity', 'means saying plainly what technology can and cannot do.'],
-  ['Engineering excellence', 'shows in the details nobody thought to check.'],
-  ['Continuous learning', 'keeps yesterday’s answer from becoming today’s habit.'],
-  ['Meaningful impact', 'is judged by what changes for the people doing the work.'],
-  ['Accountability', 'means standing behind what we build.'],
-] as const
-
 export const people = {
   headline: 'Different perspectives. One purpose.',
   description: [
@@ -105,11 +94,3 @@ export const people = {
     'Our strength comes from combining different perspectives, challenging assumptions and working together to engineer better solutions.',
   ],
 } as const
-
-/** The questions each discipline brings to the same problem. */
-export const perspectives = [
-  { discipline: 'Engineering', question: 'Will it hold when the business depends on it?' },
-  { discipline: 'Product', question: 'Does it solve the problem that matters?' },
-  { discipline: 'Design', question: 'Will people understand it and want to use it?' },
-  { discipline: 'Business', question: 'What changes for the organization?' },
-] as const

@@ -4,27 +4,24 @@ Brand direction: **Balanced Precision** (SG2 Brand Identity v1.0).
 
 ## Positioning
 
-SG2 Technologies is a software, data and intelligence engineering company.
-**Engineering clarity from complexity.** The problem comes first; technology follows.
+SG2 Technologies is a technology solutions and software product company. **Software. Data.
+Intelligence.** Headline: "Engineering clarity from complexity."
 
-The information architecture keeps four ideas distinct:
+| Area       | Question it answers              | Where                               |
+| ---------- | -------------------------------- | ----------------------------------- |
+| Solutions  | What can SG2 do for you?         | `/solutions/`, four areas           |
+| Product    | What does SG2 make?              | `/products/financial-intelligence/` |
+| Industries | Whose problems does it apply to? | `/industries/`, five sectors        |
+| Work       | What has been done, and how?     | `/work/`                            |
 
-| Area                  | Question it answers             | Where                                 |
-| --------------------- | ------------------------------- | ------------------------------------- |
-| Expertise             | What can SG2 engineer?          | `/expertise`, three disciplines       |
-| Industries            | Whose problems does it apply to | `/industries`                         |
-| Solutions             | What are they combined into?    | `/solutions` and its detail pages     |
-| Technology experience | Which platforms does it touch?  | Homepage logo strip, expertise detail |
+Restaurants are the current product market, not the company identity.
 
-Restaurants and franchises are a featured solution, not the identity of the company.
+## Homepage
 
-## Homepage narrative
+Hero → what we solve → connected by design → the systems we work with → product → proof slot
+(hidden in production until approved) → industries → how we work → closing question.
 
-Hero (complexity resolving into a connected system) → platform experience → our approach →
-expertise (Software, Data, Intelligence) → connected by design → solutions → industries →
-why SG2 → vision, mission and people → "What challenge are you trying to solve?"
-
-Detail lives on dedicated pages. The homepage does not get one section per capability.
+The "problem first, technology follows" idea is said once.
 
 ## Typography
 
@@ -71,21 +68,19 @@ Every visual is hand-authored SVG in `src/components/diagrams`, sharing one voca
 (modules, planes, links, travelling signals). Diagram motion is driven by `useDiagramMotion`,
 which sets `data-state`: `waiting` (not yet seen) → `live` → `paused`, or `static`.
 
+- **Text is never hidden or animated in on scroll.** Diagrams may assemble; labels stay readable.
 - Content is complete without JavaScript, in prerendered HTML and under reduced motion.
 - Continuous motion starts only after the page has loaded and only while in view.
 - One site-wide pause control (WCAG 2.2.2), remembered in `localStorage` (`sg2-motion`).
-- **Narrow screens (below 64rem)** keep the entrances and the platform marquee, but not the
-  travelling signals or shimmer: those repaint every frame and cost phones too much.
-- `DeferOffscreen` lets the browser skip distant homepage sections, only after a first full
-  layout so `#fragment` links stay accurate.
-- Smooth scrolling is limited to `html:focus-within`. Applied during page load it made
-  `/#section` links overshoot.
+- Narrow screens (below 64rem) have no travelling signals or shimmer. "Connected by design"
+  becomes stacked cards there.
+- Smooth scrolling is limited to `html:focus-within`.
 
-## Platform logos
+## Platform names
 
-`src/content/platforms.ts` lists the logos; files are in `src/assets/platforms`. Keep original
-artwork and colors, size optically through `height`, and never describe the companies as
-partners, customers or certifying bodies. See the launch checklist for permission status.
+`src/content/platforms.ts` holds two groups, typeset with no logos. Only confirmed integrations
+go under "Integrations delivered by SG2". Never describe a company as a partner, customer or
+certifying body.
 
 ## Accessibility
 
@@ -97,6 +92,8 @@ diagrams, labelled form fields with an error summary, reduced-motion support thr
 
 - Plain, confident, business-first language. **No em dashes.**
 - Describe what SG2 engineers. Do not publish "planned", "coming soon" or roadmap language.
+- AI work is described as capability only, and every example is labelled illustrative.
+- No mock product interfaces. Use real screenshots or a plain placeholder.
 - Do not state or imply unverified clients, results, partnerships, certifications, compliance,
   government work or product availability.
 - Keep SG2 company experience separate from an individual's professional background.

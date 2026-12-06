@@ -213,14 +213,6 @@
   border-top-color: var(--color-copper);
 }
 
-/* Approach diagram */
-.think text {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 15px;
-  fill: #171717;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-signal,
   .hero-layer {

@@ -1,4 +1,3 @@
-import { Reveal } from '@/components/ui/Reveal'
 import { approach } from '@/content/identity'
 import { useDiagramMotion } from './motion'
 import { Signal } from './Signal'
@@ -57,13 +56,13 @@ export function ApproachPath() {
           <Signal path={main} duration={11} delay={5.5} r={4} />
         </svg>
       </div>
-      <ol className="approach-steps">
+      <ol className="approach-steps mb-12">
         {approach.map(({ title, detail }, i) => (
-          <Reveal as="li" key={title} delay={i * 90}>
+          <li key={title}>
             <p className="t-label text-copper-deep">0{i + 1}</p>
             <h3 className="t-h3 mt-2">{title}</h3>
             <p className="t-body mt-2">{detail}</p>
-          </Reveal>
+          </li>
         ))}
       </ol>
     </div>
