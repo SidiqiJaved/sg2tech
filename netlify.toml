@@ -20,6 +20,79 @@
   status = 301
   force = true
 
+# Restructure: removed and renamed pages. Netlify matches with or without a trailing slash.
+[[redirects]]
+  from = "/solutions/franchise-management"
+  to = "/products/financial-intelligence/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/solutions/financial-intelligence"
+  to = "/products/financial-intelligence/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/custom-software-development"
+  to = "/solutions/custom-software-integration/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/solutions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/small-business"
+  to = "/solutions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/technology"
+  to = "/work/#how-we-deliver"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expertise"
+  to = "/solutions/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expertise/software"
+  to = "/solutions/custom-software-integration/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expertise/data"
+  to = "/solutions/enterprise-modernization/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/expertise/intelligence"
+  to = "/solutions/ai-workflows/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about/team"
+  to = "/about/#people"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products"
+  to = "/products/financial-intelligence/"
+  status = 302
+  force = true
+
 # Pages are prerendered to real HTML files, so no SPA catch-all rewrite is needed.
 # Unknown paths get the prerendered 404 page.
 [[redirects]]

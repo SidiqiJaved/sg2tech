@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const serverDir = join(root, 'dist-server')
 
-const { render, routeMeta, notFoundMeta, SITE_URL } = await import(
+const { render, canonicalFor, routeMeta, notFoundMeta, SITE_URL } = await import(
   pathToFileURL(join(serverDir, 'entry-server.js')).href
 )
 
@@ -39,7 +39,7 @@ const orgJsonLd = {
 }
 
 function head(meta, { home = false } = {}) {
-  const url = SITE_URL + (meta.canonicalPath ?? (meta.path === '/' ? '/' : meta.path))
+  const url = SITE_URL + canonicalFor(meta)
   const robots = NOINDEX ? 'noindex,nofollow' : meta.indexable ? '' : 'noindex'
   const canonical = meta.indexable && !NOINDEX && meta.path !== '/404'
   const tags = [
@@ -98,10 +98,7 @@ await writeFile(join(dist, '404.html'), page(notFoundMeta, '/__not-found__'))
 const today = new Date().toISOString().slice(0, 10)
 const urls = routeMeta
   .filter((r) => r.indexable)
-  .map(
-    (r) =>
-      `  <url><loc>${SITE_URL}${r.canonicalPath ?? (r.path === '/' ? '/' : r.path)}</loc><lastmod>${today}</lastmod></url>`,
-  )
+  .map((r) => `  <url><loc>${SITE_URL}${canonicalFor(r)}</loc><lastmod>${today}</lastmod></url>`)
   .join('\n')
 await writeFile(
   join(dist, 'sitemap.xml'),

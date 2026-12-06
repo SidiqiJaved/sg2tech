@@ -1,5 +1,3 @@
-import { teamMembers } from './team'
-
 export interface RouteMeta {
   path: string
   title: string
@@ -14,6 +12,7 @@ export interface RouteMeta {
 export const routeMeta: RouteMeta[] = [
   {
     path: '/eula',
+    canonicalPath: '/eula',
     title: 'Clover Application EULA | SG2 Technologies',
     description: 'License terms for the SG2 Clover integration and financial-dashboard services.',
     indexable: true, // Legal text approved; pushing and deployment remain separately controlled.
@@ -28,6 +27,7 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/terms-and-conditions',
+    canonicalPath: '/terms-and-conditions',
     title: 'Terms of Service | SG2 Technologies',
     description:
       'Website and SMS messaging terms for SG2 Technologies, including opt-out and help information.',
@@ -39,41 +39,6 @@ export const routeMeta: RouteMeta[] = [
     title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
       'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Financial Intelligence for multi-location businesses.',
-    indexable: true,
-  },
-  {
-    path: '/technology',
-    title: 'Our Approach | SG2 Technologies',
-    description:
-      'The problem comes first and technology follows. See how SG2 connects integration, data, software and intelligence.',
-    indexable: true,
-  },
-  {
-    path: '/expertise',
-    title: 'Expertise: Software, Data and Intelligence | SG2',
-    description:
-      'Three connected disciplines: complexity into connected systems, information into understanding, and understanding into action.',
-    indexable: true,
-  },
-  {
-    path: '/expertise/software',
-    title: 'Software Engineering Expertise | SG2 Technologies',
-    description:
-      'Software that brings disconnected processes, applications and business operations together.',
-    indexable: true,
-  },
-  {
-    path: '/expertise/data',
-    title: 'Data and Visibility Expertise | SG2 Technologies',
-    description:
-      'Connect, organize and transform fragmented information into meaningful business visibility.',
-    indexable: true,
-  },
-  {
-    path: '/expertise/intelligence',
-    title: 'Intelligent Systems Expertise | SG2 Technologies',
-    description:
-      'Capabilities that help organizations move beyond reporting toward informed decisions and more effective operations.',
     indexable: true,
   },
   {
@@ -130,42 +95,12 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
   {
-    path: '/solutions/financial-intelligence',
-    shareImage: '/social/financial-intelligence.png',
-    title: 'Financial Intelligence for Restaurants | SG2',
-    description:
-      'Financial Intelligence for multi-location restaurants: revenue, platform fees and payouts in one view, with reporting, reconciliation workflows and location comparison.',
-    indexable: true,
-  },
-  {
-    path: '/solutions/franchise-management',
-    shareImage: '/social/franchise-management.png',
-    title: 'Franchise Management Solutions | SG2 Technologies',
-    description:
-      'Connected solutions for multi-location restaurant businesses: consolidated sales, payout reconciliation, royalties and operational visibility.',
-    indexable: true,
-  },
-  {
-    path: '/services/custom-software-development',
-    title: 'Custom Software & Integration | SG2 Technologies',
-    description: 'Moved to Custom Software and Integration.',
-    indexable: false,
-  },
-  {
     path: '/about',
     shareImage: '/social/about.png',
     title: 'About SG2 Technologies',
     description:
       'Who SG2 is: our vision, mission, principles, leadership, people and how we deliver.',
     indexable: true,
-  },
-  {
-    path: '/about/team',
-    shareImage: '/social/team.png',
-    title: 'Our People | SG2 Technologies',
-    description:
-      'Different perspectives. One purpose. How engineering, product, design and business work together at SG2 Technologies.',
-    indexable: teamMembers.length > 0,
   },
   {
     path: '/work',
@@ -184,6 +119,11 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
 ]
+
+/** Pages are served with a trailing slash. Legal pages keep their established canonical URLs. */
+export function canonicalFor(meta: RouteMeta) {
+  return meta.canonicalPath ?? (meta.path === '/' ? '/' : `${meta.path}/`)
+}
 
 export const notFoundMeta: RouteMeta = {
   path: '/404',
