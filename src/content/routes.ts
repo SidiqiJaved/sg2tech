@@ -156,7 +156,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/about.png',
     title: 'About SG2 Technologies',
     description:
-      'Who SG2 is, what we believe, and the vision, mission, principles and people behind our software, data and intelligence engineering.',
+      'Who SG2 is: our vision, mission, principles, leadership, people and how we deliver.',
     indexable: true,
   },
   {
@@ -170,9 +170,9 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/work',
     shareImage: '/social/work.png',
-    title: 'How We Deliver | SG2 Technologies',
+    title: 'Our Work | SG2 Technologies',
     description:
-      'How SG2 understands, defines, engineers and validates software around real operational needs, with documentation you can maintain from.',
+      'SG2 product demonstrations, illustrative use cases and how we deliver: discovery, definition, engineering, testing and documentation.',
     indexable: true,
   },
   {
