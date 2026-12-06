@@ -66,6 +66,7 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/solutions/enterprise-modernization',
+    shareImage: '/social/modernization.png',
     title: 'Enterprise Modernization | SG2 Technologies',
     description:
       'Modernize legacy applications, reporting, data platforms and manual workflows, including Tableau to Power BI migration.',
@@ -89,6 +90,7 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/solutions/ai-workflows',
+    shareImage: '/social/ai-workflows.png',
     title: 'AI & Agentic Workflows | SG2 Technologies',
     description:
       'AI agents, agentic workflows, knowledge retrieval and decision support designed around your processes, with people approving the key steps.',

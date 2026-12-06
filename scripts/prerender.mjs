@@ -35,7 +35,25 @@ const orgJsonLd = {
   telephone: '+1-202-468-1590',
   slogan: 'Engineering clarity from complexity.',
   description:
-    'SG2 Technologies designs connected software, data and intelligent systems that help organizations simplify operations and understand their business.',
+    'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Financial Intelligence for multi-location businesses.',
+}
+
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`
+const pageName = (meta) => meta.title.split(' | ')[0]
+
+/** Home > section > page, using only pages that exist. */
+function breadcrumbs(meta) {
+  const trail = routeMeta.filter((r) => r.path !== '/' && meta.path.startsWith(`${r.path}/`))
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ path: '/' }, ...trail, meta].map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: r.path === '/' ? 'Home' : pageName(r),
+      item: SITE_URL + canonicalFor(r),
+    })),
+  }
 }
 
 function head(meta, { home = false } = {}) {
@@ -60,7 +78,7 @@ function head(meta, { home = false } = {}) {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
-    home ? `<script type="application/ld+json">${JSON.stringify(orgJsonLd)}</script>` : '',
+    home ? jsonLd(orgJsonLd) : meta.indexable ? jsonLd(breadcrumbs(meta)) : '',
   ]
   return tags.filter(Boolean).join('\n    ')
 }
