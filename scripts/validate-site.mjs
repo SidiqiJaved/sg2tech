@@ -1,16 +1,21 @@
 // Check the generated pages a static host actually serves, including links and form detection.
 // Run after npm run build.
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { formsEnabled } from './deploy-env.mjs'
 
 const routes = [
   '/',
-  '/solutions/financial-intelligence',
-  '/solutions/franchise-management',
-  '/services/custom-software-development',
-  '/about',
+  '/solutions',
+  '/solutions/enterprise-modernization',
+  '/solutions/marketing-intelligence',
+  '/solutions/custom-software-integration',
+  '/solutions/ai-workflows',
+  '/products/financial-intelligence',
+  '/industries',
   '/work',
+  '/about',
   '/contact',
   '/privacy-policy',
   '/terms-and-conditions',
@@ -43,19 +48,26 @@ for (const [route, html] of pages) {
   }
 }
 for (const [route, anchor] of [
+  ['/', 'home'],
+  ['/', 'solutions'],
   ['/', 'products'],
-  ['/solutions/financial-intelligence', 'workflows'],
-  ['/solutions/franchise-management', 'workflow'],
-  ['/services/custom-software-development', 'integrations'],
-  ['/services/custom-software-development', 'process'],
+  ['/', 'industries'],
+  ['/', 'contact'],
+  ['/about', 'people'],
+  ['/work', 'how-we-deliver'],
+  ['/work', 'demonstrations'],
+  ['/work', 'use-cases'],
+  ['/solutions/custom-software-integration', 'integrations'],
   ['/work', 'documentation'],
 ])
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
 
 const contact = pages.get('/contact')
-assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
+if (formsEnabled()) assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
+else assert.doesNotMatch(contact, /data-netlify|name="form-name"/, 'Previews must not submit')
+assert.match(contact, /<form[^>]*name="contact"[^>]*method="POST"/)
 for (const name of [
-  'form-name',
+  ...(formsEnabled() ? ['form-name'] : []),
   'inquiry',
   'product',
   'name',
@@ -95,4 +107,37 @@ for (const [route, html] of pages) {
     `${route}: footer policy links`,
   )
 }
-console.log('Site OK: 10 routes, links, anchors, contact schema and SMS disclosures')
+// No development-status wording on marketing pages, and no unlisted modules on the product page.
+const status =
+  /\b(in development|active development|coming soon|planned|future|not built|roadmap|explore with you|directions|beta|pilot)\b/i
+const unlisted =
+  /workforce|inventory|inspections?|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
+for (const [route, html] of pages) {
+  if (['/privacy-policy', '/terms-and-conditions', '/eula'].includes(route)) continue
+  // Keep markup (alt text, labels, meta) and JSON-LD; drop other scripts and inline styles.
+  const copy = html.replace(
+    /<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,
+    ' ',
+  )
+  assert.doesNotMatch(copy, status, `${route}: development-status wording`)
+  assert.doesNotMatch(
+    copy,
+    /ownership|you own|own the (software|code|outcome)/i,
+    `${route}: ownership statement`,
+  )
+  if (route.startsWith('/products/'))
+    assert.doesNotMatch(copy, unlisted, `${route}: module that is not listed`)
+}
+// Colour values live in the token file only.
+for (const entry of await readdir('src', { recursive: true })) {
+  const file = entry.replaceAll('\\', '/')
+  if (!/\.(tsx?|css)$/.test(file) || ['styles/tokens.css', 'preview/palettes.css'].includes(file))
+    continue
+  const source = await readFile(join('src', file), 'utf8')
+  assert.doesNotMatch(
+    source,
+    /#[0-9a-f]{3}([0-9a-f]{3})?\b|\b(rgba?|hsla?)\(/i,
+    `${file}: use a colour token`,
+  )
+}
+console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)

@@ -1,120 +1,124 @@
-# SG2 Technologies: Design System & Creative Rationale
+# SG2 Technologies: design system and rationale
+
+Brand direction: **Balanced Precision** (SG2 Brand Identity v1.0).
 
 ## Positioning
 
-**SG2 Technologies | Software Products & Engineering.**
-*We build software that makes businesses run better.*
+SG2 Technologies is a technology solutions and software product company. **Software. Data.
+Intelligence.** Headline: "Engineering clarity from complexity."
 
-Two software products (Financial Intelligence, Franchise Management) and one engineering practice (Custom Software). The site must read as a *product company with room to grow*, not a restaurant-only vendor and not an IT consultancy. That drives three structural choices:
+| Area       | Question it answers              | Where                               |
+| ---------- | -------------------------------- | ----------------------------------- |
+| Solutions  | What can SG2 do for you?         | `/solutions/`, four areas           |
+| Product    | What does SG2 make?              | `/products/financial-intelligence/` |
+| Industries | Whose problems does it apply to? | `/industries/`, five sectors        |
+| Work       | What has been done, and how?     | `/work/`                            |
 
-1. **Products vs. Custom Engineering** are separate top-level navigation choices, so products and services never blur.
-2. **Industry is never in the navigation.** Restaurants appear in product copy, not in the identity. A new product or industry means a new entry in `src/content/site.ts` plus a page, with no redesign.
-3. **Maturity is explicit.** `StatusBadge` (`available`, `development`, `planned`, `illustrative`) is the single mechanism for separating what exists from what is intended.
+Restaurants are the current product market, not the company identity.
 
-## Creative direction: Editorial Enterprise
+## Homepage
 
-The interface borrows from print more than from SaaS templates.
+Hero → what we solve → connected by design → the systems we work with → product → proof slot
+(hidden in production until approved) → industries → how we work → closing question.
 
-- **Claim-style headlines** set in a high-contrast serif at large sizes, so each section makes an argument instead of naming a topic. (The structure of sidiqi.ai informed this: chaptered narrative, statement headlines, small eyebrow labels, status-tagged work. Its visual identity was not copied.)
-- **Numbered mono eyebrows** (`01 ── THE PROBLEM WE SOLVE`) give the page a chaptered rhythm.
-- **Hairline rules with a copper tick** replace boxed cards. The home page's problem list, solutions index, process steps and FAQ are typographic rows, not tiles.
-- **Asymmetric 12-column layouts**: a narrow statement column against a wide evidence column, often with the heading sticky.
-- **Dark ink sections** are used sparingly, only for the flagship product demo, the royalty view and CTAs, so they carry weight.
-
-What was deliberately left out: gradients, glows, glass, stock photography, floating dashboards, logo walls, testimonials, statistics.
+The "problem first, technology follows" idea is said once.
 
 ## Typography
 
-| Role | Face | Notes |
-|---|---|---|
-| Display / headings | **Fraunces** (variable, self-hosted) | `opsz` 96–144 for large sizes, `SOFT` 30 for a slightly warm, human edge. Weight 380–450. |
-| Body / UI | **Instrument Sans** (variable, self-hosted) | Neutral, legible at small sizes, less overused than Inter. |
-| Labels / data | **IBM Plex Mono** 400/500 | Uppercase, tracked. Used for eyebrows, captions, table headers. |
+| Role             | Face                            |
+| ---------------- | ------------------------------- |
+| Headings         | Sora (variable, self-hosted)    |
+| Body, UI, labels | Manrope (variable, self-hosted) |
 
-Fonts come from `@fontsource` packages: no third-party font requests, no tracking, and CSP can stay `font-src 'self'`.
-
-Roles are CSS classes in `src/styles/index.css`: `.t-display`, `.t-h1`, `.t-h2`, `.t-h3`, `.t-lead`, `.t-body`, `.t-label`, `.t-caption`. Sizes use `clamp()` so there are no breakpoint jumps.
+Type roles are classes in `src/styles/index.css`: `.t-display`, `.t-h1`, `.t-h2`, `.t-h3`,
+`.t-lead`, `.t-body`, `.t-label`, `.t-caption`. Sizes use `clamp()`.
+Fonts come from `@fontsource-variable` packages, so CSP stays `font-src 'self'`.
 
 ## Color
 
-Starting palette from the brief, refined for accessibility. All tokens live in `@theme` in `src/styles/index.css`.
+All colors are tokens in `src/styles/tokens.css`. Nothing else may contain a color value
+(`npm run validate:site` checks this). Logo and favicon files are artwork and carry their own.
 
-| Token | Hex | Use |
-|---|---|---|
-| `ivory` | `#F5F2EA` | Page background |
-| `ivory-deep` | `#ECE7DA` | Alternate section background |
-| `paper` | `#FFFFFF` | Product frames, form fields |
-| `ink` | `#25282C` | Primary text, charcoal sections |
-| `ink-soft` | `#474C52` | Body text |
-| `ink-mute` | `#5F656B` | Captions, labels |
-| `copper` | `#F26A1B` | SG2 orange: rules, chart line, large accents only |
-| `copper-deep` | `#A8400A` | Orange **text** and links on light backgrounds (5.5:1 on ivory); lifted to `#FF9A55` on charcoal |
-| `copper-ink` | `#7A3208` | Text on `copper-soft` badges |
-| `copper-soft` | `#FBD9BF` | Badge backgrounds |
-| `sage` / `sage-deep` | `#D3DDCE` / `#3E5A48` | Section tone, positive/"matches" states |
+| Token                                      | Use                                         |
+| ------------------------------------------ | ------------------------------------------- |
+| `page`, `surface`, `surface-deep`          | Light backgrounds                           |
+| `dark`, `dark-deep`                        | Dark backgrounds (sections, footer)         |
+| `fg`, `fg-soft`, `fg-muted`                | Text on light: primary, secondary, captions |
+| `on-dark`, `on-dark-soft`, `on-dark-muted` | Text on dark                                |
+| `accent` (#FF5900)                         | SG2 Orange: fills and large shapes          |
+| `accent-text` (#B33E00)                    | Orange links and small text on light (AA)   |
+| `accent-lift`                              | Orange text on dark                         |
+| `on-accent`                                | Text on orange                              |
+| `edge`, `edge-dark`                        | Borders                                     |
+| `panel`, `art`, `art-mid`, `art-bright`    | Diagram modules and linework                |
 
-**Contrast (measured, WCAG relative luminance):** ink on ivory 13.6:1 · ink-soft on ivory 7.5:1 · ink-mute on ivory 5.0:1 · copper-deep on ivory 5.5:1 · copper-ink on copper-soft 5.5:1 · sage-deep on sage 5.4:1 · light text on ink ≥ 6.7:1. The brand copper `#B66B42` is only 3.6:1 on ivory, so it is never used for small text.
+Rules: no small `accent` text on light; primary buttons use `on-accent` on `accent`; no new brand
+colors; the logo is never redrawn.
 
-## Spacing & layout
+## Logo
 
-- Container: `max-width: 84rem`, gutter `clamp(1.25rem, 4vw, 3rem)`.
-- Section rhythm: `--section-y: clamp(2.75rem, 7vw, 7rem)`.
-- Grid: 12 columns from `lg`; text columns 4–6, evidence columns 6–8.
-- Radius: nearly square. Buttons are pills; frames use a small 8px radius. No pervasive rounded-card look.
+| File (`src/assets/`)                    | Use                                     |
+| --------------------------------------- | --------------------------------------- |
+| `sg2-primary-dark` / `-light`           | Full lockup on dark / light backgrounds |
+| `sg2-simplified-dark` / `-light`        | Header (no "Technologies" line)         |
+| `sg2-symbol-dark` / `-light`            | Symbol alone                            |
+| `sg2-mono-orange` / `-white` / `-black` | One-color printing and special surfaces |
 
-## Components
+`<Logo>` shows the dark or light version to match its background. Clear space of one quarter of the
+symbol height is built into every file. In one color, the two halves of the symbol meet at the
+center, so prefer the two-color versions at small sizes. Proposals awaiting approval (favicon cut,
+side lockup) are in `docs/brand/` and are not used anywhere.
 
-`src/components/`
-- **layout/**: `Header` (disclosure dropdowns, full-screen mobile nav, Escape-to-close), `Footer`, `Layout` (skip link, scroll and hash handling), `Logo` (official SG2 artwork from `public/logo.png`).
-- **ui/**: `Button`/`TextLink`, `Section` (tone variants), `SectionHeader`, `Reveal`, `StatusBadge`, and `Blocks` (`FeatureRow`, `Faq` on native `<details>`, `CtaBand`, `PageIntro`).
-- **product/**: `ProductFrame` plus the mock interfaces (`fiMocks`, `fmMocks`) and `FeatureTabs`.
+## Composition
 
-### Product visuals
+- Hairline rules with a short orange tick instead of boxed cards.
+- Asymmetric splits and typographic rows instead of repeating card grids.
+- No stock photography, generated portraits, gradients as decoration, testimonials or statistics.
+- Container `78rem`; section rhythm `--section-y`; control radius `0.375rem`.
 
-Product visuals are the center of the site and are built to be **replaceable**. `ProductFrame` takes either illustrative `children` or a real `screenshot` prop. Passing a screenshot swaps the content with no layout change, and the "Illustrative data" label disappears automatically. Every mock uses invented numbers, generic names (`Location 01`, `Delivery platform A`) and always carries the visible label.
+Styles are split by purpose: `index.css` (tokens, type, base), `site.css` (layout, header,
+page components), `diagrams.css` (diagram language and motion), `narrative.css` (homepage and
+About compositions). These rules are unlayered, so they win over Tailwind utilities. Check that
+before adding `hidden` or similar to an element that also has one of these classes.
 
-## Motion
+## Diagrams and motion
 
-- Easing `cubic-bezier(0.16, 1, 0.3, 1)`, entrance 800 ms, 18 px rise, optional per-element delay (≤ 120 ms).
-- Hover: arrows nudge 4 px; solution rows shift 4 px; link and button colors transition in 300 ms.
-- **Content is visible by default.** `Reveal` only arms the entrance for elements that start below the fold, after hydration. No JS, SSR, and `prefers-reduced-motion` all show everything immediately.
-- No parallax, no scroll-jacking, no looping animation.
+Every visual is hand-authored SVG in `src/components/diagrams`, sharing one vocabulary
+(modules, planes, links, travelling signals). Diagram motion is driven by `useDiagramMotion`,
+which sets `data-state`: `waiting` (not yet seen) → `live` → `paused`, or `static`.
 
-## Rendering architecture
+- **Text is never hidden or animated in on scroll.** Diagrams may assemble; labels stay readable.
+- Content is complete without JavaScript, in prerendered HTML and under reduced motion.
+- Continuous motion starts only after the page has loaded and only while in view.
+- One site-wide pause control (WCAG 2.2.2), remembered in `localStorage` (`sg2-motion`).
+- Narrow screens (below 64rem) have no travelling signals or shimmer. "Connected by design"
+  becomes stacked cards there.
+- Smooth scrolling is limited to `html:focus-within`.
 
-Vite + React + TypeScript + Tailwind 4 with **build-time prerendering**. A ~60-line script (`scripts/prerender.mjs`) renders every route to static HTML with `react-dom/server`, injects per-page title, description, canonical and Open Graph tags, and writes `sitemap.xml` and `404.html`. The client then hydrates.
+## Platform names
 
-*Trade-off considered:* Next.js or Astro would also give static output, but they add a framework, a heavier toolchain and more to learn for a seven-page marketing site. The custom prerender gives the same SEO result (fully indexable HTML, no JS needed to read content) with no extra dependency, and it works unchanged on Netlify. If the site grows to dozens of dynamic pages, revisit.
+`src/content/platforms.ts` holds two groups, typeset with no logos. Only confirmed integrations
+go under "Integrations delivered by SG2". Never describe a company as a partner, customer or
+certifying body.
 
-## Accessibility decisions
+## Accessibility
 
-Semantic landmarks and one `h1` per page, with no skipped levels. Skip link. Visible 3 px copper focus ring. Disclosure nav with `aria-expanded`, Escape to close. Tabs follow the ARIA pattern (roving tabindex, arrow/Home/End). Form: explicit labels, `aria-invalid`/`aria-describedby`, error summary with `role="alert"`, focus moved to the first invalid field. Charts have text alternatives (or sit beside real tables). Native `<details>` for the FAQ.
+One `h1` per page, no skipped levels, skip link, visible focus ring, focus-trapped mobile menu,
+ARIA tabs with arrow, Home and End keys on the industry explorer, text alternatives for
+diagrams, labelled form fields with an error summary, reduced-motion support throughout.
 
-## Color balance (approved)
+## Content rules
 
-Approximate guideline, not a rigid measurement: **55% white** (primary backgrounds and product presentations), **25% charcoal** (product stages, AI section, final CTA, footer), **15% warm ivory** (selected editorial sections) and **5% SG2 orange** (buttons, active navigation, accents, chart highlights).
+- Plain, confident, business-first language. **No em dashes.**
+- Describe what SG2 engineers. Do not publish "planned", "coming soon" or roadmap language.
+- AI work is described as capability only, and every example is labelled illustrative.
+- No mock product interfaces. Use real screenshots or a plain placeholder.
+- Do not state or imply unverified clients, results, partnerships, certifications, compliance,
+  government work or product availability.
+- Keep SG2 company experience separate from an individual's professional background.
+- Illustrative figures are always labelled illustrative.
 
-- Body and default `Section` tone are white. `deep` and `sage` tones now both render as warm ivory; use ivory for at most two sections per page.
-- Primary buttons are bright orange (`copper`) with charcoal text (4.6:1). White text on bright orange fails contrast, so do not use it.
-- Orange *text* on light backgrounds uses `copper-deep`; it is lifted to `#FF9A55` inside `.on-dark` sections.
-- Light product frames placed on charcoal keep light-surface text colors via `.light-surface`.
+## Rendering
 
-
-## Mobile simplification
-
-The approved simplification keeps the existing brand and editorial typography. The homepage
-uses compact product summaries, one financial overview, custom engineering, mission and a final
-CTA. Interior pages consolidate repeated benefits and use native disclosures with content beside
-its trigger. Mobile navigation contains five destinations plus the demo action, with focus
-containment, Escape-to-close and an inert background. The contact form precedes direct contact
-details in DOM order and carries product context from demo links. Available/planned integration
-distinctions, AI rollout scope, illustrative data and net-payout definitions stay visible.
-
-
-## Typography and copy refinement
-
-The latest approved direction replaces Fraunces headings with Instrument Sans throughout.
-Headings use medium/semibold weights with no italic hero treatment. Labels also use Instrument
-Sans. Homepage copy is limited to a short hero, two product summaries, one engineering sentence
-and a demo action; mission remains in the footer and About page. Product demonstrations are
-optional disclosures, and supporting pages use brief statements rather than repeated narratives.
+Vite, React, TypeScript and Tailwind 4 with build-time prerendering (`scripts/prerender.mjs`),
+which writes per-route HTML, metadata, structured data, `sitemap.xml` and `404.html`.

@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
 import { access, readFile } from 'node:fs/promises'
+import { isProduction } from './deploy-env.mjs'
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8')
 const content = await readFile('src/content/cloverLegal.ts', 'utf8')
+const preview = !isProduction()
 for (const [path, canonical] of [
   ['/eula', 'https://sg2tech.com/eula'],
   ['/privacy-policy', 'https://sg2tech.com/privacy-policy/'],
@@ -10,10 +12,16 @@ for (const [path, canonical] of [
   const html = await readFile(`dist${path}/index.html`, 'utf8')
   const text = html.replace(/<!--.*?-->/g, '')
   assert.doesNotMatch(html, /Legal review draft|not approved for publication/)
-  assert.doesNotMatch(html, /<meta name="robots" content="noindex"/)
   assert.ok(sitemap.includes(`<loc>${canonical}</loc>`))
-  assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`))
-  assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`))
+  if (preview) {
+    assert.match(html, /<meta name="robots" content="noindex,nofollow"/)
+    assert.doesNotMatch(html, /<link rel="canonical"/)
+    assert.doesNotMatch(html, /<meta property="og:url"/)
+  } else {
+    assert.doesNotMatch(html, /<meta name="robots" content="noindex/)
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`))
+    assert.ok(html.includes(`<meta property="og:url" content="${canonical}"`))
+  }
   assert.match(text, /Effective date: October 27, 2026/)
   assert.doesNotMatch(text, /REVIEW REQUIRED|REVIEW:|pending founder|Pending publication/)
 }

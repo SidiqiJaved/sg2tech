@@ -1,124 +1,122 @@
-@import '@fontsource-variable/instrument-sans/index.css';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource-variable/sora/index.css';
+@import '@fontsource-variable/manrope/index.css';
 @import 'tailwindcss';
+@import './tokens.css';
 
-/* ---------- Design tokens (see DESIGN.md) ---------- */
+/* ---------- Brand tokens: SG2 Brand Identity v1.0 (see DESIGN.md) ---------- */
 @theme {
-  --color-ivory: #f7f6f3;
-  --color-ivory-deep: #eeece6;
-  --color-paper: #ffffff;
-  --color-ink: #25282c;
-  --color-ink-soft: #474c52;
-  --color-ink-mute: #5f656b;
-  --color-copper: #f26a1b;
-  --color-copper-deep: #a8400a; /* AA text on ivory (5.9:1) */
-  --color-copper-ink: #7a3208; /* text on copper-soft badges */
-  --color-copper-soft: #fbd9bf;
-  --color-sage: #e8e6e0;
-  --color-sage-deep: #3e5a48; /* AA text on sage / ivory */
-  --color-line: #e0ddd4;
-  --color-line-dark: #3d4147;
-  --color-ink-deep: #1c1f22; /* footer: a deeper tint of ink, separates it from the CTA band */
-
-  --font-display: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Sora Variable', system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', system-ui, sans-serif;
+  --font-mono: 'Manrope Variable', system-ui, sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --breakpoint-3xl: 112rem;
+  --radius-control: 0.375rem;
 }
 
 :root {
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-y: clamp(2.75rem, 7vw, 7rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4.25rem, 7.5vw, 6.5rem);
+  --header-h: 4.5rem;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
   -webkit-text-size-adjust: 100%;
 }
+
+/* Smooth only once the reader is interacting. Applied during page load it fights the jump to a
+   #fragment and can overshoot the section by a screen or more. */
+html:focus-within {
+  scroll-behavior: smooth;
+}
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--color-page);
+  color: var(--color-fg);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.6;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 48rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+}
 ::selection {
-  background: var(--color-copper-soft);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-/* ---------- Type roles ---------- */
-.t-display {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
-  text-wrap: balance;
-}
-.t-h1 {
-  font-family: var(--font-display);
-  font-weight: 650;
-  font-size: clamp(2.2rem, 5vw, 4.25rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.t-h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.65rem, 3.2vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
+/* ---------- Type roles (brand guide p.5) ---------- */
+.t-display,
+.t-h1,
+.t-h2,
 .t-h3 {
   font-family: var(--font-display);
+  text-wrap: balance;
+}
+.t-display {
   font-weight: 600;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  line-height: 1.2;
+  font-size: clamp(2.25rem, 1.1rem + 4.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+.t-h1 {
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.45rem + 2.8vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.t-h2 {
+  font-weight: 600;
+  font-size: clamp(1.75rem, 1.35rem + 1.65vw, 2.625rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+.t-h3 {
+  font-weight: 600;
+  font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  line-height: 1.35;
   letter-spacing: -0.015em;
 }
 .t-lead {
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-  line-height: 1.5;
-  color: var(--color-ink-soft);
+  font-size: clamp(1.0625rem, 0.98rem + 0.36vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--color-fg-soft);
   text-wrap: pretty;
 }
 .t-body {
-  color: var(--color-ink-soft);
+  color: var(--color-fg-soft);
   text-wrap: pretty;
 }
 .t-label {
   font-family: var(--font-sans);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.07em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .t-caption {
   font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-ink-mute);
+  line-height: 1.55;
+  color: var(--color-fg-muted);
 }
 .on-dark .t-lead,
 .on-dark .t-body {
-  color: #cdd0d4;
+  color: var(--color-on-dark-soft);
 }
 .on-dark .t-caption {
-  color: #a9adb3;
+  color: var(--color-on-dark-muted);
+}
+.on-dark .text-accent-text,
+.on-dark .text-accent-text {
+  color: var(--color-accent-lift);
 }
 
 /* ---------- Layout ---------- */
 .container-page {
   width: 100%;
-  max-width: 84rem;
+  max-width: 78rem;
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -128,50 +126,34 @@ body {
 
 /* ---------- Focus ---------- */
 :focus-visible {
-  outline: 3px solid var(--color-copper);
+  outline: 2px solid var(--color-fg);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 .on-dark :focus-visible {
-  outline-color: #ff9a55;
+  outline-color: var(--color-accent-lift);
+}
+main:focus {
+  outline: none;
 }
 
 .skip-link {
   position: absolute;
   left: 1rem;
-  top: -4rem;
+  top: -5rem;
   z-index: 100;
-  background: var(--color-ink);
-  color: var(--color-ivory);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
   padding: 0.75rem 1rem;
-  border-radius: 0.25rem;
-  transition: top 0.2s;
+  border-radius: var(--radius-control);
 }
 .skip-link:focus {
-  top: 1rem;
+  top: 0.75rem;
 }
 
 /* ---------- Motion ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s var(--ease-out-expo),
-    transform 0.8s var(--ease-out-expo);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible='true'] {
-  opacity: 1;
-  transform: none;
-}
-/* Without JS, content must stay visible. */
-.no-js .reveal {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:focus-within {
     scroll-behavior: auto;
   }
   *,
@@ -181,119 +163,42 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
 }
 
-/* Editorial rule with a copper tick */
+/* Section rule with a short orange lead */
 .rule-tick {
   position: relative;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-edge);
 }
 .rule-tick::before {
   content: '';
   position: absolute;
   top: -1px;
   left: 0;
-  width: 3rem;
-  border-top: 2px solid var(--color-copper);
+  width: 2.5rem;
+  border-top: 2px solid var(--color-accent);
 }
 .on-dark .rule-tick {
-  border-color: var(--color-line-dark);
+  border-color: var(--color-edge-dark);
 }
 
-/* Subtle paper grain, no image dependency */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: multiply;
+/* ---------- Logo: the variant follows the background ---------- */
+img.logo-for-dark {
+  display: none;
+}
+img.logo-for-light {
+  display: block;
+}
+.on-dark img.logo-for-dark {
+  display: block;
+}
+.on-dark img.logo-for-light {
+  display: none;
 }
 
-/* Copper text tokens are tuned for light backgrounds; lift them on charcoal. */
-.on-dark .text-copper-deep {
-  color: #ff9a55;
-}
-
-/* Light product frames placed inside charcoal sections keep light-surface text colors. */
-.on-dark .light-surface .t-caption {
-  color: var(--color-ink-mute);
-}
-.on-dark .light-surface .t-body {
-  color: var(--color-ink-soft);
-}
-.on-dark .light-surface .text-copper-deep {
-  color: var(--color-copper-deep);
-}
-
-/* Concise lists and adjacent disclosure content keep the mobile scan path short. */
-.benefit-list {
-  border-top: 1px solid var(--color-line);
-}
-.benefit-list li {
-  padding-block: 0.75rem;
-  border-bottom: 1px solid var(--color-line);
-}
-.workflow-disclosures details {
-  border-top: 1px solid var(--color-line);
-}
-.workflow-disclosures details:last-child {
-  border-bottom: 1px solid var(--color-line);
-}
-.workflow-disclosures summary {
-  cursor: pointer;
-  padding: 1rem 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-}
-.workflow-disclosures details[open] > summary {
-  color: var(--color-copper-deep);
-}
-.on-dark .workflow-disclosures details[open] > summary {
-  color: #ff9a55;
-}
-.workflow-content {
-  display: grid;
-  gap: 1.5rem;
-  padding: 0.5rem 0.5rem 1.5rem;
-}
-.workflow-content > * {
-  min-width: 0;
-}
-@media (min-width: 64rem) {
-  .workflow-content {
-    grid-template-columns: 1fr 1.2fr;
-    align-items: start;
-    gap: 3rem;
-  }
-}
-@media (max-width: 39.999rem) {
-  .t-display {
-    font-size: clamp(2.5rem, 10vw, 3.25rem);
-    line-height: 1.08;
-  }
-  .t-h1 {
-    font-size: clamp(2.1rem, 8.4vw, 2.8rem);
-    line-height: 1.08;
-  }
-  .t-lead {
-    font-size: 1.0625rem;
-    line-height: 1.55;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
+/* Policy styles. */
 .policy-content {
-  color: var(--color-ink-soft);
+  color: var(--color-fg-soft);
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
@@ -304,7 +209,7 @@ body {
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.35;
-  color: var(--color-ink);
+  color: var(--color-fg);
   margin-bottom: 0.75rem;
 }
 .policy-content p + p,
@@ -321,5 +226,5 @@ body {
 .policy-content a {
   text-decoration: underline;
   text-underline-offset: 3px;
-  color: var(--color-copper-deep);
+  color: var(--color-accent-text);
 }

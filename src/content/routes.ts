@@ -6,11 +6,13 @@ export interface RouteMeta {
   canonicalPath?: string
   /** Included in sitemap.xml */
   indexable: boolean
+  shareImage?: string
 }
 
 export const routeMeta: RouteMeta[] = [
   {
     path: '/eula',
+    canonicalPath: '/eula',
     title: 'Clover Application EULA | SG2 Technologies',
     description: 'License terms for the SG2 Clover integration and financial-dashboard services.',
     indexable: true, // Legal text approved; pushing and deployment remain separately controlled.
@@ -25,6 +27,7 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/terms-and-conditions',
+    canonicalPath: '/terms-and-conditions',
     title: 'Terms of Service | SG2 Technologies',
     description:
       'Website and SMS messaging terms for SG2 Technologies, including opt-out and help information.',
@@ -32,54 +35,97 @@ export const routeMeta: RouteMeta[] = [
   },
   {
     path: '/',
-    title: 'SG2 Technologies | Software Products & Engineering',
+    shareImage: '/social/home.png',
+    title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
-      'SG2 builds AI-Enabled Financial Intelligence and Franchise Management software for multi-location restaurants and franchises, plus custom business applications that connect data and simplify operations.',
+      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Financial Intelligence for multi-location businesses.',
     indexable: true,
   },
   {
-    path: '/solutions/financial-intelligence',
-    title: 'AI-Enabled Financial Intelligence for Restaurants | SG2',
+    path: '/industries',
+    shareImage: '/social/industries.png',
+    title: 'Industries | SG2 Technologies',
     description:
-      'AI-Enabled Financial Intelligence for multi-location restaurants: revenue, platform fees and payouts in one view, with reconciliation and discrepancy review. AI analysis availability is confirmed by implementation scope.',
+      'How SG2 applies software, data and intelligence in healthcare, public services, multi-location businesses, marketing and media, and enterprise services.',
     indexable: true,
   },
   {
-    path: '/solutions/franchise-management',
-    title: 'Franchise Management Software | SG2 Technologies',
+    path: '/products/financial-intelligence',
+    shareImage: '/social/financial-intelligence.png',
+    title: 'SG2 Financial Intelligence | SG2 Technologies',
     description:
-      'One system for franchise inspections, standards, training, invoicing and royalty reporting. Operational oversight for franchisors and multi-unit operators.',
+      'SG2 Financial Intelligence is a software platform from SG2, built for multi-location restaurant groups.',
     indexable: true,
   },
   {
-    path: '/services/custom-software-development',
-    title: 'Custom Software Development | SG2 Technologies',
+    path: '/solutions',
+    title: 'Solutions | SG2 Technologies',
     description:
-      'Custom web applications, integrations, workflow automation and business intelligence built around how your organization actually works.',
+      'Enterprise modernization, marketing intelligence, custom software and integration, and AI and agentic workflows from SG2 Technologies.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/enterprise-modernization',
+    shareImage: '/social/modernization.png',
+    title: 'Enterprise Modernization | SG2 Technologies',
+    description:
+      'Modernize legacy applications, reporting, data platforms and manual workflows, including Tableau to Power BI migration.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/marketing-intelligence',
+    shareImage: '/social/marketing-intelligence.png',
+    title: 'Marketing Intelligence | SG2 Technologies',
+    description:
+      'Unified campaign and channel measurement with Salesforce Marketing Cloud Intelligence, Power BI and marketing analytics.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/custom-software-integration',
+    shareImage: '/social/engineering.png',
+    title: 'Custom Software & Integration | SG2 Technologies',
+    description:
+      'Custom software engineering, enterprise product development, connected business systems and system integrations.',
+    indexable: true,
+  },
+  {
+    path: '/solutions/ai-workflows',
+    shareImage: '/social/ai-workflows.png',
+    title: 'AI & Agentic Workflows | SG2 Technologies',
+    description:
+      'AI agents, agentic workflows, knowledge retrieval and decision support designed around your processes, with people approving the key steps.',
     indexable: true,
   },
   {
     path: '/about',
-    title: 'About SG2 | Software Products & Engineering',
+    shareImage: '/social/about.png',
+    title: 'About SG2 Technologies',
     description:
-      'SG2 Technologies develops software products and custom business applications around real operational challenges. Our mission: to help businesses operate with greater clarity, confidence, and ease.',
+      'Who SG2 is: our vision, mission, principles, leadership, people and how we deliver.',
     indexable: true,
   },
   {
     path: '/work',
-    title: 'How We Work | SG2 Technologies',
+    shareImage: '/social/work.png',
+    title: 'Our Work | SG2 Technologies',
     description:
-      'How SG2 Technologies designs, engineers, tests, documents and delivers software, from understanding the business to long-term maintainability.',
+      'SG2 product demonstrations, illustrative use cases and how we deliver: discovery, definition, engineering, testing and documentation.',
     indexable: true,
   },
   {
     path: '/contact',
-    title: 'Book a Demo or Discuss a Project | SG2 Technologies',
+    shareImage: '/social/contact.png',
+    title: 'Start a Conversation | SG2 Technologies',
     description:
-      'Request a product demonstration of SG2 Financial Intelligence or Franchise Management, or start a conversation about custom software.',
+      'Tell SG2 about the business challenge you are trying to solve, or request a product demonstration.',
     indexable: true,
   },
 ]
+
+/** Pages are served with a trailing slash. Legal pages keep their established canonical URLs. */
+export function canonicalFor(meta: RouteMeta) {
+  return meta.canonicalPath ?? (meta.path === '/' ? '/' : `${meta.path}/`)
+}
 
 export const notFoundMeta: RouteMeta = {
   path: '/404',

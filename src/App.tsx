@@ -2,10 +2,11 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
-import { CustomSoftwarePage } from '@/pages/CustomSoftwarePage'
-import { FinancialIntelligencePage } from '@/pages/FinancialIntelligencePage'
-import { FranchiseManagementPage } from '@/pages/FranchiseManagementPage'
 import { HomePage } from '@/pages/HomePage'
+import { IndustriesPage } from '@/pages/IndustriesPage'
+import { ProductPage } from '@/pages/ProductPage'
+import { SolutionPage } from '@/pages/SolutionPage'
+import { SolutionsPage } from '@/pages/SolutionsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { WorkPage } from '@/pages/WorkPage'
 import { PrivacyPolicyPage } from '@/pages/PrivacyPolicyPage'
@@ -22,9 +23,22 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="solutions/financial-intelligence" element={<FinancialIntelligencePage />} />
-        <Route path="solutions/franchise-management" element={<FranchiseManagementPage />} />
-        <Route path="services/custom-software-development" element={<CustomSoftwarePage />} />
+        <Route path="industries" element={<IndustriesPage />} />
+        <Route path="products/financial-intelligence" element={<ProductPage />} />
+        <Route path="solutions" element={<SolutionsPage />} />
+        <Route
+          path="solutions/enterprise-modernization"
+          element={<SolutionPage key="modernization" id="modernization" />}
+        />
+        <Route
+          path="solutions/marketing-intelligence"
+          element={<SolutionPage key="marketing" id="marketing" />}
+        />
+        <Route
+          path="solutions/custom-software-integration"
+          element={<SolutionPage key="custom" id="custom" />}
+        />
+        <Route path="solutions/ai-workflows" element={<SolutionPage key="ai" id="ai" />} />
         <Route path="about" element={<AboutPage />} />
         <Route path="work" element={<WorkPage />} />
         <Route path="contact" element={<ContactPage />} />

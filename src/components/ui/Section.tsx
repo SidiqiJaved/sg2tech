@@ -2,11 +2,12 @@ import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
 /** `soft` is the restrained supporting surface; `ink` is reserved for product stages and key statements. */
-type Tone = 'paper' | 'soft' | 'ink'
+type Tone = 'paper' | 'soft' | 'ink' | 'deep'
 const tones: Record<Tone, string> = {
-  paper: 'bg-paper',
-  soft: 'bg-ivory',
-  ink: 'bg-ink text-ivory on-dark',
+  paper: 'bg-page',
+  soft: 'bg-surface',
+  ink: 'bg-dark text-on-dark on-dark',
+  deep: 'bg-dark-deep text-on-dark on-dark',
 }
 
 export function Section({
@@ -32,7 +33,7 @@ export function Section({
       className={cn(
         'section-y relative',
         tones[tone],
-        divider && 'border-t border-line',
+        divider && 'border-t border-edge',
         className,
       )}
     >

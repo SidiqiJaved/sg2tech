@@ -1,11 +1,17 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
+import { offerings } from './offerings'
+
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(/\/$/, '')
 
 export const company = {
   name: 'SG2 Technologies',
   legalName: 'SG2 Technologies, LLC',
-  tagline: 'Software Products & Engineering',
-  mission: 'To help businesses operate with greater clarity, confidence, and ease.',
+  tagline: 'Software. Data. Intelligence.',
+  positioning: 'Engineering clarity from complexity.',
+  connected:
+    'A system is only as useful as the connections inside it. We design software, data and intelligence to work as one.',
+  purpose:
+    'We believe thoughtfully engineered technology should help organizations operate with greater clarity, efficiency and intelligence.',
   year: new Date().getFullYear(),
 } as const
 
@@ -19,42 +25,44 @@ export const contact = {
 export interface NavLink {
   label: string
   to: string
-  description?: string
-}
-export interface NavGroup {
-  label: string
-  links: NavLink[]
+  /** Other route prefixes that belong to this section, for the active state. */
+  also?: string[]
+  /** Shown as a menu on wide screens and as an indented list on narrow ones. */
+  children?: NavLink[]
 }
 
-export const aiAvailability =
-  'AI analysis and anomaly detection are rolling out by agreed scope, not enabled for every customer. Availability is confirmed before you commit.'
+const solutionLinks: NavLink[] = offerings.map(({ name, path }) => ({ label: name, to: path }))
+const product: NavLink = {
+  label: 'SG2 Financial Intelligence',
+  to: '/products/financial-intelligence/',
+}
 
-export const navGroups: NavGroup[] = [
+export const primaryNav: NavLink[] = [
   {
-    label: 'Products',
+    label: 'Solutions',
+    to: '/solutions/',
+    also: ['/industries'],
+    children: [...solutionLinks, { label: 'Industries', to: '/industries/' }],
+  },
+  // One product, so the label goes straight to it. Add a menu when there is a second.
+  { label: 'Products', to: product.to, also: ['/products'] },
+  { label: 'Work', to: '/work/' },
+  { label: 'About', to: '/about/' },
+]
+
+export const contactLink: NavLink = { label: 'Let’s talk', to: '/contact/' }
+
+export const footerGroups: { label: string; links: NavLink[] }[] = [
+  { label: 'Solutions', links: solutionLinks },
+  { label: 'Product', links: [product] },
+  {
+    label: 'Company',
     links: [
-      {
-        label: 'Financial Intelligence',
-        to: '/solutions/financial-intelligence',
-        description: 'Revenue, fees, payouts and reconciliation.',
-      },
-      {
-        label: 'Franchise Management',
-        to: '/solutions/franchise-management',
-        description: 'Standards, oversight, royalties and invoices.',
-      },
+      { label: 'Industries', to: '/industries/' },
+      { label: 'Work', to: '/work/' },
+      { label: 'About', to: '/about/' },
+      { label: 'Our people', to: '/about/#people' },
+      { label: 'Contact', to: '/contact/' },
     ],
   },
-]
-
-export const topLevelLinks: NavLink[] = [
-  { label: 'Custom Engineering', to: '/services/custom-software-development' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-]
-export const mobileLinks = [...navGroups.flatMap((group) => group.links), ...topLevelLinks]
-export const demoCta = { label: 'Book a demo', to: '/contact?inquiry=demo' }
-export const footerGroups: NavGroup[] = [
-  ...navGroups,
-  { label: 'SG2', links: [...topLevelLinks, { label: 'How we work', to: '/work' }] },
 ]

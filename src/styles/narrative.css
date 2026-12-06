@@ -1,0 +1,452 @@
+/* Editorial compositions for the homepage and About story. */
+
+.split-head {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 64rem) {
+  .split-head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 5rem;
+  }
+}
+.statement {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.1rem + 3.6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* ---------- Platforms: two still columns ---------- */
+.platform-groups {
+  display: grid;
+  gap: 2.5rem;
+}
+.platform-group {
+  padding-top: 1.5rem;
+}
+.platform-group li {
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--color-edge);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.platform-group ul {
+  margin-top: 0.75rem;
+}
+@media (min-width: 48rem) {
+  .platform-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem;
+  }
+}
+
+/* ---------- Industries on the homepage ---------- */
+.sector-index {
+  display: grid;
+  column-gap: 4rem;
+  border-top: 1px solid var(--color-edge);
+}
+.sector-index a {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-edge);
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.sector-index a:hover {
+  color: var(--color-accent-text);
+}
+@media (min-width: 48rem) {
+  .sector-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Connected layers: cards on narrow screens, diagram on wide ---------- */
+.layer-cards {
+  display: grid;
+  gap: 1rem;
+}
+.layer-cards li {
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--color-edge-dark);
+  border-top: 2px solid var(--color-accent);
+  background: var(--color-dark);
+}
+.layer-card-example {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-edge-dark);
+  color: var(--color-on-dark);
+}
+.layer-wide {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .layer-cards {
+    display: none;
+  }
+  .layer-wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 4rem;
+  }
+}
+
+/* ---------- Approach: knot to clear path ---------- */
+.approach-path {
+  margin-block: clamp(2rem, 4vw, 3.5rem) 1.25rem;
+}
+.approach-path svg {
+  height: clamp(6rem, 13.3vw, 10rem);
+}
+@media (max-width: 39.99rem) {
+  .approach-path .approach-line {
+    stroke-width: 3.6;
+  }
+}
+.approach-ghost {
+  fill: none;
+  stroke: var(--color-art-bright);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.approach-line {
+  fill: none;
+  stroke: url(#unwind);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.8s var(--ease-out-expo);
+}
+[data-state='waiting'] .approach-line {
+  stroke-dashoffset: 1;
+}
+.approach-marker {
+  fill: var(--color-surface);
+  stroke: var(--color-fg);
+  stroke-width: 2;
+}
+.approach-marker[data-last='true'] {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+/* ---------- Connected layers: one worked example ---------- */
+.layer-example {
+  display: grid;
+  min-height: 7rem;
+  max-width: 26rem;
+  align-content: start;
+  gap: 0.5rem;
+  margin: 1.75rem auto 0;
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-accent);
+}
+.layer-example-text {
+  color: var(--color-on-dark);
+}
+
+/* ---------- Solutions ---------- */
+.solution-index {
+  margin-top: 2.5rem;
+  border-bottom: 1px solid var(--color-edge);
+}
+.solution-index li {
+  border-top: 1px solid var(--color-edge);
+}
+.solution-index a {
+  position: relative;
+  display: grid;
+  gap: 0.375rem;
+  padding: 1.625rem 2.5rem 1.625rem 0;
+}
+.solution-index a > svg {
+  position: absolute;
+  top: 1.75rem;
+  right: 0;
+  color: var(--color-accent-text);
+  transition: translate 0.3s var(--ease-out-expo);
+}
+.solution-index a:hover > svg {
+  translate: 4px -4px;
+}
+.solution-index a:hover h3 {
+  color: var(--color-accent-text);
+}
+@media (min-width: 64rem) {
+  .solution-index a {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 2rem;
+    padding-right: 4rem;
+  }
+  .solution-index a > svg {
+    top: calc(50% - 0.75rem);
+  }
+}
+
+/* ---------- Industries page ---------- */
+.industry-row {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 3rem;
+}
+@media (min-width: 64rem) {
+  .industry-row {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 4rem;
+  }
+}
+
+/* ---------- Why SG2 ---------- */
+.why-stage {
+  display: none;
+}
+.why-item {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--color-edge);
+}
+.why-name {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.why-inline {
+  max-width: 18rem;
+  margin: 1.5rem auto 0;
+}
+@media (min-width: 64rem) {
+  .why {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5rem;
+  }
+  .why-stage {
+    position: sticky;
+    top: calc(var(--header-h) + max(0.5rem, 50svh - 18rem));
+    display: block;
+    align-self: start;
+  }
+  .why-item {
+    display: flex;
+    min-height: 15.5rem;
+    flex-direction: column;
+    justify-content: center;
+    transition: border-color 0.4s;
+  }
+  .why-item[data-active='true'] {
+    border-top-color: var(--color-accent);
+  }
+  .why-name {
+    color: var(--color-fg-muted);
+    transition: color 0.4s;
+  }
+  .why-item[data-active='true'] .why-name {
+    color: var(--color-fg);
+  }
+  .why-inline {
+    display: none;
+  }
+}
+.principle-node {
+  transition: transform 1s var(--ease-out-expo);
+}
+.principle-node rect {
+  transition:
+    fill 0.5s,
+    stroke 0.5s;
+}
+.principle-node .is-node {
+  fill: var(--color-page);
+  stroke: var(--color-fg);
+  stroke-width: 1.5;
+}
+.principle-node .is-hot {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+.principle-node .is-ghost {
+  fill: var(--color-page);
+  stroke: var(--color-art-mid);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.principle-node .principle-core {
+  fill: var(--color-fg);
+}
+.principle-link {
+  fill: none;
+  stroke: var(--color-art-bright);
+  stroke-width: 1.4;
+}
+.principle-link.is-hot {
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+}
+.principle-ring {
+  fill: none;
+  stroke: var(--color-art-bright);
+}
+.principle-diagram text {
+  fill: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--color-page);
+  stroke-width: 5px;
+}
+
+/* ---------- People directory ---------- */
+.people-group {
+  margin-top: 4.5rem;
+}
+.people-group-title {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-fg);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.people-list {
+  display: grid;
+  gap: 3rem 2.5rem;
+  margin-top: 2.5rem;
+}
+.person {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+.person-photo {
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.person-initials {
+  display: grid;
+  place-items: center;
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  font-family: var(--font-display);
+  font-size: 3rem;
+}
+@media (min-width: 40rem) {
+  .people-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .people-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .people-list.is-lead {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .people-list.is-lead .person {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+/* ---------- Converging close ---------- */
+.converge {
+  position: relative;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+.converge svg {
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 11vw, 9rem);
+}
+.converge-line {
+  fill: none;
+  stroke: var(--color-art-faint);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.converge-line.is-hot {
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+.converge i {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  translate: -50% 0;
+  background: var(--color-accent);
+}
+
+/* ---------- About ---------- */
+.about-open {
+  padding-block: clamp(4rem, 9vw, 8rem) clamp(2.5rem, 5vw, 4rem);
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+}
+.about-title {
+  max-width: 18ch;
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1rem + 5vw, 5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.about-title span {
+  display: block;
+  color: var(--color-on-dark-faint);
+}
+.about-open-foot {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-edge-dark);
+}
+.about-index {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.75rem;
+}
+@media (min-width: 64rem) {
+  .about-open-foot {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 5rem;
+  }
+}
+.horizon {
+  margin-block: clamp(2.5rem, 5vw, 4rem);
+}
+.horizon-wall {
+  fill: none;
+  stroke: var(--color-art-mid);
+  stroke-width: 6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .principle-node {
+    transition: none;
+  }
+  .approach-line {
+    transition: none;
+  }
+}

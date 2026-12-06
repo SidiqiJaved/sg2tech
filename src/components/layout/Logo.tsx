@@ -1,26 +1,38 @@
-import { Link } from 'react-router-dom'
-import { cn } from '@/lib/cn'
+import primaryDark from '@/assets/sg2-primary-dark.svg'
+import primaryLight from '@/assets/sg2-primary-light.svg'
+import simplifiedDark from '@/assets/sg2-simplified-dark.svg'
+import simplifiedLight from '@/assets/sg2-simplified-light.svg'
 
-/** Official SG2 logo with a quiet "Technologies" wordmark. The artwork has dark letters, so the inverted variant sits on an ivory chip. */
-export function Logo({ inverted = false }: { inverted?: boolean }) {
+const art = {
+  primary: { dark: primaryDark, light: primaryLight },
+  simplified: { dark: simplifiedDark, light: simplifiedLight },
+}
+
+/**
+ * The SG2 logo. Both versions are in the page and CSS shows the one that matches the background
+ * (see "Logo" in index.css), so the right variant appears without JavaScript. The clear space of
+ * one quarter symbol height is part of each file: do not crop it.
+ */
+export function Logo({
+  kind,
+  alt = '',
+  width,
+  height,
+  loading,
+  className = '',
+}: {
+  kind: keyof typeof art
+  alt?: string
+  width: number
+  height: number
+  loading?: 'lazy'
+  className?: string
+}) {
+  const shared = { alt, width, height, loading }
   return (
-    <Link to="/" aria-label="SG2 Technologies, home" className="inline-flex items-center">
-      <img
-        src="/logo.png"
-        alt="SG2"
-        width={600}
-        height={218}
-        className={cn('w-auto', inverted ? 'h-12 rounded bg-ivory px-3 py-1.5' : 'h-9 sm:h-11')}
-      />
-      <span
-        aria-hidden
-        className={cn(
-          't-label ml-2.5 text-[0.625rem] font-medium leading-none tracking-[0.2em] sm:ml-3 sm:text-[0.75rem]',
-          inverted ? 'text-ivory/85' : 'text-ink-soft',
-        )}
-      >
-        Technologies
-      </span>
-    </Link>
+    <>
+      <img {...shared} src={art[kind].dark} className={`logo-for-dark ${className}`} />
+      <img {...shared} src={art[kind].light} className={`logo-for-light ${className}`} />
+    </>
   )
 }

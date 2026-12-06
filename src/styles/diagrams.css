@@ -1,0 +1,240 @@
+/*
+ * One visual language for every diagram: grey structure, orange signal, square modules, ring nodes.
+ * data-state is set by useDiagramMotion. With no JS, SSR or reduced motion the finished
+ * (assembled) picture is what renders.
+ */
+.dg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dg-line {
+  fill: none;
+  stroke: var(--color-art);
+  stroke-width: 1.2;
+}
+.dg-faint {
+  stroke-opacity: 0.5;
+}
+.dg-link {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+.dg-module {
+  fill: var(--color-panel);
+  stroke: var(--color-art-mid);
+  stroke-width: 1.2;
+}
+.dg-core {
+  fill: var(--color-panel-accent);
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+.dg-gate {
+  fill: var(--color-on-dark);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+.dg-gate-person {
+  fill: none;
+  stroke: var(--color-dark);
+  stroke-width: 2;
+}
+.dg-bit {
+  fill: var(--color-art-mid);
+}
+.dg-hot {
+  fill: var(--color-accent);
+}
+.dg-ring {
+  fill: var(--color-dark);
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+.dg-dot {
+  fill: var(--color-art-bright);
+}
+.dg-plane {
+  fill: var(--color-panel);
+  stroke: var(--color-art);
+}
+.dg-plane-hot {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+.dg-signal {
+  fill: var(--color-accent-lift);
+  opacity: 0;
+}
+
+/* Assembly: pieces start scattered and settle into the architecture. */
+.dg-move {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 1.3s var(--ease-out-expo),
+    opacity 1.3s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.dg-build {
+  transition: opacity 0.9s ease 0.8s;
+}
+.dg-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 1s var(--ease-out-expo);
+  transition-delay: calc(0.5s + var(--i, 0) * 60ms);
+}
+[data-state='waiting'] .dg-move {
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--r, 0deg));
+}
+[data-state='waiting'] .dg-build {
+  opacity: 0.35;
+}
+[data-state='waiting'] .dg-grow {
+  transform: scaleY(0.05);
+}
+
+.dg-pulse {
+  animation: dg-pulse 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -0.45s);
+  animation-play-state: paused;
+}
+.dg-dash {
+  stroke-dasharray: 3 7;
+  animation: dg-dash 2.4s linear infinite;
+  animation-play-state: paused;
+}
+[data-state='live'] .dg-signal {
+  opacity: 1;
+}
+[data-state='paused'] .dg-signal {
+  opacity: 1;
+}
+[data-state='live'] :is(.dg-pulse, .dg-dash) {
+  animation-play-state: running;
+}
+@keyframes dg-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes dg-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Plain-language reading of each diagram: what goes in, what comes out. */
+.dg-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 1rem;
+  font-size: clamp(0.75rem, 0.6rem + 0.6vw, 0.8125rem);
+  text-wrap: balance;
+  font-weight: 600;
+  color: var(--color-on-dark-soft);
+}
+.dg-caption i {
+  flex: 1;
+  min-width: 0.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-art-faint), var(--color-accent));
+}
+.dg-caption span:last-child {
+  color: var(--color-on-dark);
+  text-align: right;
+}
+
+/* Hero: input curves resolve, then layers settle. */
+.hero-visual {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  translate: 0 var(--shift, 0);
+}
+.hero-signal {
+  stroke-width: 1.35;
+  stroke-dasharray: 1;
+  animation: hero-draw 1.65s var(--ease-out-expo) both;
+  animation-delay: calc(0.14s + var(--i) * 0.055s);
+}
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero-layer {
+  animation: rise 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(0.25s + (3 - var(--i)) * 0.11s);
+}
+@keyframes rise {
+  from {
+    translate: 0 16px;
+  }
+}
+
+/* Connected by design: layer stack paired with a readable list. */
+.stack-plate {
+  transition: translate 0.6s var(--ease-out-expo);
+}
+.stack-plate path {
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+.stack-plate.is-active {
+  translate: -14px 0;
+}
+.stack-plate.is-active .dg-plane {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+.layer-list button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--color-edge-dark);
+  text-align: left;
+  cursor: pointer;
+}
+.layer-list li[data-active='true'] button {
+  border-top-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-signal,
+  .hero-layer {
+    animation: none;
+  }
+  .dg-signal {
+    display: none;
+  }
+  .dg-pulse,
+  .dg-dash {
+    animation: none;
+  }
+}
+
+/* Travelling signals and shimmer repaint on every frame, which is too much to ask of a phone.
+   Narrow screens keep the entrances and the platform marquee, then the diagrams rest. */
+@media (max-width: 63.99rem) {
+  .dg-signal {
+    display: none;
+  }
+  .dg-pulse,
+  .dg-dash {
+    animation: none;
+  }
+}

@@ -1,39 +1,67 @@
-import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import { Footer } from './Footer'
-import { Header } from './Header'
+import { SiteFooter } from './SiteFooter'
+import { SiteHeader } from './SiteHeader'
 
-/** Scroll to top (or to a hash target) on navigation, and move focus to main. */
+/** Restore history positions, while following explicit fragments and new page links. */
 function useRouteEffects() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const navigationType = useNavigationType()
+  const positions = useRef(new Map<string, number>())
+  const currentKey = useRef(key)
+  const initialized = useRef(false)
+
   useEffect(() => {
-    document.getElementById('main')?.focus({ preventScroll: true })
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) {
-        el.scrollIntoView({ behavior: 'instant' })
-        return
-      }
+    const previousRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+    const savePosition = () => positions.current.set(currentKey.current, window.scrollY)
+    window.addEventListener('scroll', savePosition, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', savePosition)
+      window.history.scrollRestoration = previousRestoration
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-  }, [pathname, hash])
+  }, [])
+
+  useEffect(() => {
+    const initial = !initialized.current
+    const changed = currentKey.current !== key
+    initialized.current = true
+    currentKey.current = key
+    if (!initial && !changed) return
+
+    const saved = positions.current.get(key)
+    if (!initial && navigationType === 'POP' && saved !== undefined) {
+      window.scrollTo({ top: saved, left: 0, behavior: 'instant' })
+      return
+    }
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (target) {
+      if (!target.hasAttribute('tabindex')) target.tabIndex = -1
+      if (!initial) target.focus({ preventScroll: true })
+      target.scrollIntoView({ behavior: 'instant' })
+    } else if (!initial) {
+      document.getElementById('main')?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+  }, [pathname, hash, key, navigationType])
 }
 
 export function Layout() {
   const { pathname } = useLocation()
   usePageMeta(pathname)
   useRouteEffects()
+
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <SiteHeader />
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   )
 }

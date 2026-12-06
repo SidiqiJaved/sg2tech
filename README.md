@@ -2,7 +2,7 @@
 
 Corporate website for SG2 Technologies, LLC. React + TypeScript + Vite + Tailwind CSS 4, statically prerendered for SEO, deployable to Netlify.
 
-> **Status: staging build.** It does not replace the live site at sg2tech.com. Nothing here has been deployed. See [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) before going live and [DESIGN.md](./DESIGN.md) for the design system.
+> **Status: local review build.** Nothing here has been deployed. See [LAUNCH-CHECKLIST.md](./LAUNCH-CHECKLIST.md) before going live and [DESIGN.md](./DESIGN.md) for the design system.
 
 ## Local development
 
@@ -10,58 +10,76 @@ Requires Node 20+.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (client-rendered, hot reload)
+npm run dev -- --host 127.0.0.1 --port 5200 --strictPort   # http://127.0.0.1:5200/
 ```
 
-| Script              | Purpose                                                     |
-| ------------------- | ----------------------------------------------------------- |
-| `npm run dev`       | Dev server                                                  |
-| `npm run typecheck` | Strict TypeScript check                                     |
-| `npm run lint`      | ESLint                                                      |
-| `npm run format`    | Prettier                                                    |
-| `npm run build`     | Typecheck, client build, server build, prerender to `dist/` |
-| `npm run preview`   | Preview `dist/` (see note)                                  |
+| Script                       | Purpose                                                        |
+| ---------------------------- | -------------------------------------------------------------- |
+| `npm run dev`                | Dev server (client-rendered, hot reload)                       |
+| `npm run typecheck`          | Strict TypeScript check                                        |
+| `npm run lint`               | ESLint                                                         |
+| `npm run format`             | Prettier (whole repository)                                    |
+| `npm run build`              | Typecheck, client build, server build, prerender to `dist/`    |
+| `npm run preview`            | Preview `dist/` (see note)                                     |
+| `npm run validate:site`      | Routes, links, anchors, headings, contact schema (build first) |
+| `npm run validate:clover`    | EULA and privacy requirements                                  |
+| `npm run validate:sms`       | SMS consent and validation rules                               |
+| `npm run validate:redirects` | Approved redirect map, sitemap and share images (build first)  |
 
-> **Note on `preview`:** `vite preview` serves the homepage HTML for every route, which causes harmless hydration warnings on inner pages. Netlify serves the correct per-route HTML. To test the real output locally, use any static server that maps `/about` to `/about/index.html` (e.g. `npx serve dist`).
+> **Note on `preview`:** `vite preview` serves the homepage HTML for every route, which causes hydration warnings on inner pages. Netlify serves the correct per-route HTML. To test the real output locally, use a static server that maps `/about` to `/about/index.html` (e.g. `npx serve dist`).
 
 ## Project structure
 
 ```
 src/
-  content/       site.ts (nav, company facts) · routes.ts (SEO per route)
-  components/    layout/ · ui/ · product/ (ProductFrame + illustrative mock UIs)
+  content/       All editable copy and data (see below)
+  components/    layout/ · ui/ · sections/ · diagrams/ · product/
   pages/         one file per route
-  styles/        index.css (design tokens + type roles)
-scripts/prerender.mjs   static generation, sitemap, 404
-public/                 favicon, robots.txt, _headers (security headers + caching)
+  styles/        index.css (tokens, type) · site.css · diagrams.css · narrative.css
+  assets/        SG2 logos and platform logos
+scripts/         prerender.mjs and the validate-*.mjs checks
+public/          icons, social share images, robots.txt, _headers
 netlify.toml
 ```
 
 ### Common edits
 
-- **Add a page:** create it in `src/pages`, add a `<Route>` in `src/App.tsx`, an entry in `src/content/routes.ts` (title, description) and, if needed, a nav link in `src/content/site.ts`. It is prerendered and added to the sitemap automatically.
-- **Add a product or industry:** same as a page, plus a nav entry. No design changes are needed.
-- **Replace an illustrative visual with a real screenshot:** put the approved image in `src/assets/` or `public/` and pass `screenshot={{ src, alt, width, height }}` to that `ProductFrame`. The illustrative label disappears.
-- **Mark a capability's status:** use `<StatusBadge status="available | development | planned" />`. Only use `available` for shipped functionality.
+| Change                                 | File                                          |
+| -------------------------------------- | --------------------------------------------- |
+| Solution areas                         | `src/content/offerings.ts`                    |
+| Industries                             | `src/content/sectors.ts`                      |
+| Platform names                         | `src/content/platforms.ts`                    |
+| Case study and illustrative use cases  | `src/content/work.ts`                         |
+| Founder                                | `src/content/founder.ts`                      |
+| Team members and photos                | `src/content/team.ts` (photos `public/team/`) |
+| Homepage proof slot                    | `src/content/proof.ts`                        |
+| Vision, mission, principles            | `src/content/identity.ts`                     |
+| Navigation, footer, company facts      | `src/content/site.ts`                         |
+| Page titles, descriptions, share image | `src/content/routes.ts`                       |
+
+- **Unapproved content:** founder, case study, team and proof slots show a dashed box on previews
+  and render nothing in production.
+- **Required content:** a `<Placeholder>` (product screenshot, product page details) **fails the
+  production build** until replaced.
+- **Add a page:** create it in `src/pages`, add a `<Route>` in `src/App.tsx` and an entry in
+  `src/content/routes.ts`.
+- **Remove or rename a URL:** add a rule to `netlify.toml` and `scripts/redirects.json`.
 
 ## Contact form
 
 The form posts to **Netlify Forms** (it is detected from the prerendered HTML). Spam protection is a honeypot field plus Netlify's built-in filtering. Client-side validation runs in the browser. Netlify Forms performs no custom server-side validation, so treat submissions as untrusted input in whatever reads them. Add a Netlify Function if you need schema validation or delivery to a CRM.
 
-**Safety behavior:** the form only reports success when `VITE_FORMS_ENABLED=true`. Without it (local, previews) a valid submission shows _"Message not sent. Form delivery is not connected"_, so the site can never pretend a message was delivered.
+**Safety behavior:** outside production the form shows _"Message not sent. Online submission is switched off in this environment"_, so the site can never pretend a message was delivered.
 
 ### Turning delivery on (required once per site)
 
-The form never reports success unless `VITE_FORMS_ENABLED=true` was set **at build time**. (Earlier builds read it with `import.meta.env?.…`, which Vite does not substitute, so the flag could never take effect. It is now read as a plain `import.meta.env.VITE_FORMS_ENABLED`.)
+Form submission is on only in the production deploy of sg2tech.com (`scripts/deploy-env.mjs`). Previews omit the Netlify attributes and never submit.
 
-1. Deploy once with the flag unset. In Netlify → **Forms**, confirm a form named `contact` is detected (enable form detection if it is not).
+1. In Netlify → **Forms**, confirm a form named `contact` is detected (enable form detection if it is not).
 2. Netlify → **Forms → Form notifications → Add notification → Email**, destination `hello@sg2tech.com`. This is a dashboard setting; it cannot be configured from the repository.
-3. Set `VITE_FORMS_ENABLED=true` in Netlify → **Environment variables** and redeploy.
-4. Submit one real test message on the deployed site. Confirm it appears under Forms → Submissions **and** that the email arrives at hello@sg2tech.com. Only then treat contact delivery as working.
+3. Submit one real test message on the deployed site. Confirm it appears under Forms → Submissions **and** that the email arrives. Only then treat contact delivery as working.
 
 A 200 response to the POST is not proof of delivery on its own: some static hosts answer 200 to any POST. The Submissions list and the received email are the proof.
-
-Run `npm run validate:fi-demo` after editing `src/content/fiDemoData.ts` to re-check the Financial Intelligence demo arithmetic.
 
 ## Environment variables
 
@@ -70,7 +88,8 @@ Set in Netlify → Site configuration → Environment variables. Copy `.env.exam
 | Variable             | Purpose                                                                                              |
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | `VITE_SITE_URL`      | Canonical origin for canonical tags, Open Graph and sitemap. Set to the production origin at launch. |
-| `VITE_FORMS_ENABLED` | Set to `true` after deploy once the `contact` form shows up under Netlify → Forms.                   |
+| `VITE_FORMS_ENABLED` | Optional kill switch: `false` keeps submission off in production.                                    |
+| `VITE_NOINDEX`       | Optional: `true` forces noindex.                                                                     |
 
 Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
@@ -83,23 +102,23 @@ Both are public build-time values. Do not put secrets in `VITE_*` variables.
 
 Security headers (CSP, frame denial, referrer policy, HSTS) and asset caching are defined in `public/_headers`. There is no analytics, tracking script, cookie or third-party request. If analytics is added later, update the CSP and add a privacy notice.
 
-## Domain migration notes
+## Palette review (temporary)
 
-- The current live site uses different URLs (`/services/`, `/small-business`). Decide on redirects before cutover so existing links and search rankings are not lost. Add them to `netlify.toml` as `[[redirects]]`.
-- Lower DNS TTL ahead of cutover. Keep the old deployment available for rollback.
-- After launch, submit `sitemap.xml` in Google Search Console and verify the canonical URLs resolve.
+Deploy previews, branch deploys and local builds show a switcher, also reachable with
+`?palette=current|navy|graphite|light`. It lives in `src/preview/`. Netlify production-context
+builds drop it at compile time, and `scripts/prerender.mjs` fails the build if any trace remains.
+Delete `src/preview/`, the import in `src/main.tsx` and the guard once a palette is chosen.
 
+## Indexing
 
-## Simplified mobile experience
+Only the Netlify production deploy of `https://sg2tech.com` is indexable. Every other build gets
+`noindex,nofollow`. After a production release, check the robots tags, canonicals, sitemap and
+share image URLs on the live site.
 
-The homepage routes visitors to the two products and custom engineering. Existing routes and the
-`#products`, `#workflows`, `#workflow`, `#integrations`, `#process` and `#documentation` anchors are
-preserved. `/work` is labeled **How we work**.
+## Inquiry links
 
-Product demo links may include `product=financial-intelligence` or `product=franchise-management`.
-The contact form includes that choice in the Netlify form schema. Demo messages are optional;
-custom project descriptions require at least 20 characters. Preview locally without
-`VITE_FORMS_ENABLED=true` to exercise validation without transmitting a submission.
+Homepage anchors: `#home`, `#solutions`, `#products`, `#industries`, `#contact`. Links may
+preselect an inquiry with `inquiry=demo|custom` and `product=financial-intelligence`.
 
 ### SMS consent and policy pages
 
@@ -117,4 +136,4 @@ handling separately before sending texts; the website form does not send SMS or 
 consent to Zoom automatically. Run `npm run validate:sms` for consent/validation regressions.
 
 After building, run `npm run validate:site` to check prerendered routes, internal links, anchors,
-page headings and contact field detection. Run `npm run validate:fi-demo` for financial arithmetic.
+page headings and contact field detection.

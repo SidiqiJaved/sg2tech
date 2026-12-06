@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
-    "validate:fi-demo": "node scripts/validate-fi-demo.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "build:client": "vite build --outDir dist",
@@ -15,13 +14,13 @@
     "build": "npm run typecheck && npm run build:client && npm run build:server && npm run prerender",
     "preview": "vite preview",
     "validate:site": "node scripts/validate-site.mjs",
+    "validate:redirects": "node scripts/validate-redirects.mjs",
     "validate:sms": "node scripts/validate-sms.mjs",
     "validate:clover": "node scripts/validate-clover.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/instrument-sans": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@fontsource-variable/sora": "^5.3.0",
     "lucide-react": "^1.57.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
