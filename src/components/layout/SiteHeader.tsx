@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
-import logo from '@/assets/sg2-simplified-dark.svg'
 import { contact, contactLink, primaryNav, type NavLink } from '@/content/site'
+import { Logo } from './Logo'
 
 function useCurrent() {
   const { pathname } = useLocation()
@@ -119,7 +119,7 @@ export function SiteHeader() {
     <header ref={header} className="site-header on-dark">
       <div className="container-page site-header-bar">
         <Link to="/" className="site-brand" aria-label="SG2 Technologies home">
-          <img src={logo} alt="" width={144} height={67} />
+          <Logo kind="simplified" width={144} height={67} />
         </Link>
         <nav className="site-nav" aria-label="Primary">
           {primaryNav.map((link) =>

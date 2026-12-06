@@ -55,6 +55,20 @@ All colors are tokens in `src/styles/tokens.css`. Nothing else may contain a col
 Rules: no small `accent` text on light; primary buttons use `on-accent` on `accent`; no new brand
 colors; the logo is never redrawn.
 
+## Logo
+
+| File (`src/assets/`)                    | Use                                     |
+| --------------------------------------- | --------------------------------------- |
+| `sg2-primary-dark` / `-light`           | Full lockup on dark / light backgrounds |
+| `sg2-simplified-dark` / `-light`        | Header (no "Technologies" line)         |
+| `sg2-symbol-dark` / `-light`            | Symbol alone                            |
+| `sg2-mono-orange` / `-white` / `-black` | One-color printing and special surfaces |
+
+`<Logo>` shows the dark or light version to match its background. Clear space of one quarter of the
+symbol height is built into every file. In one color, the two halves of the symbol meet at the
+center, so prefer the two-color versions at small sizes. Proposals awaiting approval (favicon cut,
+side lockup) are in `docs/brand/` and are not used anywhere.
+
 ## Composition
 
 - Hairline rules with a short orange tick instead of boxed cards.
