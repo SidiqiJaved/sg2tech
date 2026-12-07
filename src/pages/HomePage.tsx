@@ -4,7 +4,6 @@ import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
 import { Converge } from '@/components/diagrams/Converge'
 import { HeroPanorama } from '@/components/diagrams/HeroPanorama'
 import { PlatformGroups } from '@/components/sections/PlatformGroups'
-import { ProofSlot } from '@/components/sections/ProofSlot'
 import { SolutionList } from '@/components/sections/SolutionList'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
@@ -95,8 +94,6 @@ export function HomePage() {
           <ProductShot name="overview" sizes="(min-width: 64rem) 560px, 100vw" />
         </div>
       </Section>
-
-      <ProofSlot />
 
       <Section id="industries" labelledBy="industries-title" divider>
         <SectionHeader
