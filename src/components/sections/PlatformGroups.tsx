@@ -19,10 +19,6 @@ export function PlatformGroups() {
           ))}
         </ul>
       </div>
-      <p className="t-caption mt-8">
-        Names and logos are trademarks of their owners. Showing them does not imply partnership or
-        endorsement.
-      </p>
     </>
   )
 }

@@ -46,7 +46,7 @@ export function WorkPage() {
       )}
 
       <Section id="demonstrations" tone="soft">
-        <SectionHeader eyebrow="Our product" title="SG2 product demonstrations." />
+        <SectionHeader eyebrow="Our product" title="Our software." />
         <div className="rule-tick mt-10 grid gap-4 pt-6 lg:grid-cols-2 lg:gap-16">
           <h3 className="t-h3">{product.name}</h3>
           <div>
@@ -63,9 +63,9 @@ export function WorkPage() {
 
       <Section id="use-cases">
         <SectionHeader
-          eyebrow="Not client work"
-          title="Illustrative use cases."
-          lead="Examples of the problems our integration, application, automation and analytics work addresses."
+          eyebrow="Examples"
+          title="Problems we solve."
+          lead="Situations where integration, application, automation and analytics work makes a difference. These are illustrative scenarios, not client case studies."
         />
         <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
           {useCases.map(([kind, title, detail]) => (

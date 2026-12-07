@@ -20,6 +20,9 @@
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
+.statement.statement-split {
+  font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem);
+}
 
 /* ---------- Platforms: two still columns ---------- */
 .platform-group {
@@ -237,6 +240,9 @@
 }
 
 /* ---------- Why SG2 ---------- */
+.why-left {
+  min-width: 0;
+}
 .why-stage {
   display: none;
 }
@@ -495,6 +501,14 @@
 }
 
 /* ---------- Data flow ---------- */
+.flow {
+  --flow-h: 25rem;
+}
+@media (min-width: 80rem) {
+  .flow {
+    --flow-h: 30rem;
+  }
+}
 .flow-fieldset {
   display: grid;
   min-width: 0;
@@ -547,14 +561,17 @@
   gap: 0.125rem;
   align-content: center;
   min-height: 3.5rem;
-  padding: 0.625rem 1rem;
+  padding: 0.75rem clamp(1rem, 0.5rem + 1vw, 1.5rem);
   border: 1px solid var(--color-edge);
   border-left: 4px solid var(--color-edge);
   background: var(--color-surface);
 }
+.flow-item strong {
+  font-size: clamp(1rem, 0.9rem + 0.25vw, 1.1875rem);
+}
 .flow-item span {
   color: var(--color-fg-muted);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 .flow-node {
   display: flex;
@@ -564,7 +581,7 @@
   border: 2px solid var(--color-edge);
   background: var(--color-page);
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: clamp(1.0625rem, 0.85rem + 0.5vw, 1.375rem);
   font-weight: 600;
   cursor: pointer;
 }
@@ -698,7 +715,9 @@
 }
 @media (min-width: 48rem) {
   .flow-fieldset {
-    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+    grid-template-columns:
+      minmax(0, 1fr) clamp(4.5rem, 3rem + 3vw, 7rem) minmax(0, 1fr) clamp(4.5rem, 3rem + 3vw, 7rem)
+      minmax(0, 1fr);
     column-gap: 0;
     row-gap: 0.5rem;
   }
@@ -723,7 +742,7 @@
   }
   .flow-col {
     grid-row: 4;
-    height: 25rem;
+    height: var(--flow-h);
     grid-auto-rows: 1fr;
   }
   .flow-sources {
@@ -739,7 +758,7 @@
     display: block;
     grid-row: 4;
     width: 100%;
-    height: 25rem;
+    height: var(--flow-h);
   }
   .flow-edges:nth-of-type(1) {
     grid-column: 2;
@@ -828,12 +847,10 @@
 .explorer-submit:hover {
   background: var(--color-accent-hover);
 }
-@media (min-width: 48rem) {
-  .explorer-item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-  }
-  .explorer-choose {
-    margin-top: 0;
+@media (min-width: 64rem) {
+  .explorer-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 5rem;
   }
 }

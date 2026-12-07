@@ -19,6 +19,8 @@
   --container: 75rem;
   /* Reading width for running text: about 65 to 75 characters a line. */
   --measure: 70ch;
+  /* Heading width: matches the text measure beneath it. */
+  --heading-measure: 48rem;
   --section-y: clamp(4.25rem, 7.5vw, 6.5rem);
   --header-h: 4.5rem;
 }

@@ -13,7 +13,7 @@ interface Props {
 /** Editorial section opener: numbered eyebrow, large heading, optional lead. */
 export function SectionHeader({ eyebrow, index, title, lead, as: Tag = 'h2', className }: Props) {
   return (
-    <div className={cn('max-w-5xl', className)}>
+    <div className={cn('max-w-[var(--heading-measure)]', className)}>
       {eyebrow && (
         <p className="t-label mb-5 flex items-center gap-3 text-accent-text">
           {index && <span aria-hidden>{index}</span>}

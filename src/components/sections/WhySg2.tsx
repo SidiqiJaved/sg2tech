@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PrincipleDiagram } from '@/components/diagrams/PrincipleDiagram'
 import { principles } from '@/content/identity'
 
@@ -6,7 +6,7 @@ import { principles } from '@/content/identity'
  * Five principles read as one story: on wide screens a single diagram rearranges itself
  * beside whichever principle is being read. Narrow screens give each its own picture.
  */
-export function WhySg2() {
+export function WhySg2({ header }: { header?: ReactNode }) {
   const [active, setActive] = useState(0)
   const list = useRef<HTMLOListElement>(null)
 
@@ -24,8 +24,11 @@ export function WhySg2() {
 
   return (
     <div className="why">
-      <div className="why-stage">
-        <PrincipleDiagram active={active} />
+      <div className="why-left">
+        {header}
+        <div className="why-stage">
+          <PrincipleDiagram active={active} />
+        </div>
       </div>
       <ol ref={list}>
         {principles.map(({ id, name, belief, practice }, i) => (

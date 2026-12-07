@@ -13,6 +13,9 @@ import { mission, people, vision } from '@/content/identity'
 import { company } from '@/content/site'
 import { teamMembers } from '@/content/team'
 
+/** The two-column pattern of "Who we are": heading left, text right. */
+const split = 'grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20'
+
 export function AboutPage() {
   return (
     <>
@@ -32,7 +35,7 @@ export function AboutPage() {
       </section>
 
       <Section id="who">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className={split}>
           <SectionHeader eyebrow="Who we are" title="Engineers who begin with the business." />
           <div className="space-y-6">
             <p className="t-lead">
@@ -54,69 +57,76 @@ export function AboutPage() {
       </Section>
 
       <Section id="vision" tone="ink" labelledBy="vision-title">
-        <p className="t-label mb-6 text-accent-lift">Our vision</p>
-        <h2 id="vision-title" className="statement">
-          {vision.statement}
-        </h2>
+        <div className={split}>
+          <div>
+            <p className="t-label mb-6 text-accent-lift">Our vision</p>
+            <h2 id="vision-title" className="statement statement-split">
+              {vision.statement}
+            </h2>
+          </div>
+          <p className="t-lead">{vision.narrative}</p>
+        </div>
         <Horizon />
-        <p className="t-lead max-w-3xl">{vision.narrative}</p>
       </Section>
 
       <Section id="mission" tone="soft" labelledBy="mission-title">
-        <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <p className="t-label pt-3 text-accent-text">Our mission</p>
+        <div className={split}>
           <div>
-            <h2 id="mission-title" className="statement">
+            <p className="t-label mb-6 text-accent-text">Our mission</p>
+            <h2 id="mission-title" className="statement statement-split">
               {mission.statement}
             </h2>
-            <p className="t-lead mt-8 max-w-3xl">{mission.narrative}</p>
           </div>
+          <p className="t-lead">{mission.narrative}</p>
         </div>
       </Section>
 
       <Section id="why">
-        <SectionHeader eyebrow="Why SG2" title="A different starting point." className="mb-8" />
-        <WhySg2 />
+        <WhySg2 header={<SectionHeader eyebrow="Why SG2" title="A different starting point." />} />
       </Section>
 
       {showFounder && (
         <Section id="founder" tone="soft">
-          <SectionHeader eyebrow="Founder and leadership" title="Who leads SG2." />
-          {founder ? (
-            <div className="mt-10 grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
-              {founder.photo && (
-                <img
-                  className="person-photo"
-                  src={founder.photo}
-                  alt={`Portrait of ${founder.name}`}
-                  width={640}
-                  height={800}
-                  loading="lazy"
-                />
+          <div className={split}>
+            <SectionHeader eyebrow="Founder and leadership" title="Who leads SG2." />
+            <div>
+              {founder ? (
+                <div className="grid gap-10 sm:grid-cols-[12rem_1fr] sm:gap-10">
+                  {founder.photo && (
+                    <img
+                      className="person-photo"
+                      src={founder.photo}
+                      alt={`Portrait of ${founder.name}`}
+                      width={640}
+                      height={800}
+                      loading="lazy"
+                    />
+                  )}
+                  <div>
+                    <h3 className="t-h3">{founder.name}</h3>
+                    <p className="t-label mt-2 text-accent-text">{founder.title}</p>
+                    <p className="t-body mt-4">{founder.bio}</p>
+                    <h4 className="t-label mt-8 text-fg-soft">Professional experience</h4>
+                    <ul className="t-body mt-2">
+                      {founder.experience.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                    <p className="t-caption mt-3">
+                      Individual professional experience, not SG2 client engagements.
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <DraftSlot label="Founder: name, title, bio, experience and photo" />
               )}
-              <div>
-                <h3 className="t-h3">{founder.name}</h3>
-                <p className="t-label mt-2 text-accent-text">{founder.title}</p>
-                <p className="t-body mt-4 max-w-2xl">{founder.bio}</p>
-                <h4 className="t-label mt-8 text-fg-soft">Professional experience</h4>
-                <ul className="t-body mt-2">
-                  {founder.experience.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p className="t-caption mt-3">
-                  Individual professional experience, not SG2 client engagements.
-                </p>
-              </div>
             </div>
-          ) : (
-            <DraftSlot className="mt-10" label="Founder: name, title, bio, experience and photo" />
-          )}
+          </div>
         </Section>
       )}
 
       <Section id="people" labelledBy="people-title">
-        <div className="split-head">
+        <div className={split}>
           <div>
             <p className="t-label mb-5 text-accent-text">Our people</p>
             <h2 id="people-title" className="t-h1">
@@ -136,18 +146,22 @@ export function AboutPage() {
       </Section>
 
       <Section id="delivery" tone="soft">
-        <SectionHeader eyebrow="How we deliver" title="Four stages, in the open." />
-        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {stages.map(([title], i) => (
-            <li key={title} className="rule-tick pt-5">
-              <p className="t-label text-accent-text">0{i + 1}</p>
-              <h3 className="t-h3 mt-2">{title}</h3>
-            </li>
-          ))}
-        </ol>
-        <Link to="/work/#how-we-deliver" className="arrow-link mt-6">
-          How we deliver, in full <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
+        <div className={split}>
+          <SectionHeader eyebrow="How we deliver" title="Four stages, in the open." />
+          <div>
+            <ol className="grid gap-8 sm:grid-cols-2">
+              {stages.map(([title], i) => (
+                <li key={title} className="rule-tick pt-5">
+                  <p className="t-label text-accent-text">0{i + 1}</p>
+                  <h3 className="t-h3 mt-2">{title}</h3>
+                </li>
+              ))}
+            </ol>
+            <Link to="/work/#how-we-deliver" className="arrow-link mt-6">
+              How we deliver, in full <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </Section>
 
       <CtaBand />
