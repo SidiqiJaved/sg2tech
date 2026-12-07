@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { useLocation } from 'react-router-dom'
-import { ArrowRight, ChevronDown } from 'lucide-react'
-import { ProductDemo } from '@/components/ui/ProductDemo'
-import { demoLink, modules } from '@/content/product'
+import { ArrowRight } from 'lucide-react'
+import { ProductSlot } from '@/components/ui/ProductSlot'
+import { modules } from '@/content/product'
 
 const names = new Map<string, string>(modules.map((m) => [m.slug, m.name]))
 
@@ -13,15 +12,12 @@ function summary(chosen: string[]) {
 }
 
 /**
- * The four modules as native disclosures, one open at a time, inside a plain GET form. Every
- * module's text and screenshot is in the HTML, and without JavaScript the form still carries the
- * chosen modules to the demo request. Opening a module and including it are separate controls.
+ * The four modules: one outcome line each, a checkbox, and a slot for a real screenshot. A plain
+ * GET form, so the chosen modules reach the demo request even without JavaScript.
  */
 export function ModuleExplorer() {
   const form = useRef<HTMLFormElement>(null)
   const [chosen, setChosen] = useState<string[]>([])
-  const { hash } = useLocation()
-
   const read = (target: HTMLFormElement) =>
     new FormData(target).getAll('modules').map((value) => String(value))
 
@@ -29,12 +25,6 @@ export function ModuleExplorer() {
   useEffect(() => {
     if (form.current) setChosen(read(form.current))
   }, [])
-
-  // A link such as #purchases opens that module.
-  useEffect(() => {
-    const target = hash ? form.current?.querySelector<HTMLDetailsElement>(`details${hash}`) : null
-    if (target) target.open = true
-  }, [hash])
 
   return (
     <form
@@ -46,36 +36,19 @@ export function ModuleExplorer() {
     >
       <input type="hidden" name="inquiry" value="demo" />
       <ul className="explorer-list">
-        {modules.map((m, i) => (
-          <li key={m.slug} className="explorer-item">
-            <details id={m.slug} name="platform-modules" open={i === 0}>
-              <summary>
-                <span className="explorer-name t-h3">{m.name}</span>
-                <span className="explorer-outcome">{m.outcome}</span>
-                <ChevronDown aria-hidden size={20} className="explorer-chevron" />
-              </summary>
-              <div className="explorer-body">
-                <div>
-                  <ul className="explorer-caps">
-                    {m.capabilities.map((capability) => (
-                      <li key={capability}>{capability}</li>
-                    ))}
-                  </ul>
-                  <p className="t-caption mt-4">{m.note}</p>
-                  <a href={demoLink([m.slug])} className="arrow-link mt-5">
-                    Request a demo of {m.name}
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </a>
-                </div>
-                <ProductDemo name={m.demo} />
-              </div>
-            </details>
-            <label className="explorer-choose">
-              <input type="checkbox" name="modules" value={m.slug} />
-              <span>
-                Include<span className="sr-only"> {m.name}</span> in my demo
-              </span>
-            </label>
+        {modules.map((m) => (
+          <li key={m.slug} id={m.slug} className="explorer-item">
+            <div className="explorer-text">
+              <h3 className="t-h3">{m.name}</h3>
+              <p className="explorer-outcome">{m.outcome}</p>
+              <label className="explorer-choose">
+                <input type="checkbox" name="modules" value={m.slug} />
+                <span>
+                  Include<span className="sr-only"> {m.name}</span> in my demo
+                </span>
+              </label>
+            </div>
+            <ProductSlot name={m.shot} />
           </li>
         ))}
       </ul>

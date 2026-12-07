@@ -74,6 +74,29 @@ for (const [route, anchor] of [
 ])
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
 
+// The product page tells the data-flow story in its HTML (no JavaScript needed), and draws no
+// recreated interface or invented figures.
+const productHtml = pages.get('/products/franchise-management')
+for (const text of [
+  'Delivery platform statements',
+  'Imported',
+  'Entered by your team',
+  'One business overview',
+  'Franchise invoices and royalties',
+  'name="flow-module"',
+  'Imported delivery platform statements, royalty rates and manual entries.',
+  'Purchases and receipts entered by your team.',
+  'Checklist results, notes and photos entered by your team.',
+  'Team members and the hours entered for each shift.',
+  'All four modules share one organization',
+])
+  assert.ok(productHtml.includes(text), `Product page: missing "${text}"`)
+assert.doesNotMatch(
+  productHtml,
+  /nothing is saved|Screenshot slot|<table|pos system|\bPOS\b/i,
+  'Product page: no recreated UI, slots or unverified sources in production HTML',
+)
+
 const contact = pages.get('/contact')
 if (formsEnabled()) assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
 else assert.doesNotMatch(contact, /data-netlify|name="form-name"/, 'Previews must not submit')

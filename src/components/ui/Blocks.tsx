@@ -59,15 +59,23 @@ export function PageIntro({
   lead,
   actions,
   aside,
+  compact = false,
 }: {
   eyebrow: string
   title: ReactNode
   lead: ReactNode
   actions?: ReactNode
   aside?: ReactNode
+  /** Tighter spacing for pages that lead straight into their content. */
+  compact?: boolean
 }) {
   return (
-    <section className="on-dark bg-dark py-14 text-on-dark sm:py-20 lg:py-24">
+    <section
+      className={cn(
+        'on-dark bg-dark text-on-dark',
+        compact ? 'py-10 sm:py-12 lg:py-14' : 'py-14 sm:py-20 lg:py-24',
+      )}
+    >
       <div
         className={cn(
           'container-page grid gap-10',
@@ -77,8 +85,10 @@ export function PageIntro({
         <div className="min-w-0">
           <p className="t-label mb-5 text-accent-lift">{eyebrow}</p>
           <h1 className="t-h1 max-w-3xl">{title}</h1>
-          <p className="t-lead mt-6 max-w-2xl">{lead}</p>
-          {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+          <p className={cn('t-lead max-w-2xl', compact ? 'mt-4' : 'mt-6')}>{lead}</p>
+          {actions && (
+            <div className={cn('flex flex-wrap gap-3', compact ? 'mt-6' : 'mt-8')}>{actions}</div>
+          )}
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
       </div>
