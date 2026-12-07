@@ -30,12 +30,9 @@ await writeFile(headersPath, headers.replace("script-src 'self'", `script-src 's
 // Only the production deploy of sg2tech.com is indexable (see deploy-env.mjs).
 const PRODUCTION = isProduction()
 const NOINDEX = !PRODUCTION
-// Local testing of a production build only. Never set this in Netlify.
-const ALLOW_PLACEHOLDERS = process.env.SG2_ALLOW_PLACEHOLDERS === 'true'
 console.log(
   `environment: ${PRODUCTION ? 'production (indexable)' : 'preview (noindex)'}, form submission ${formsEnabled() ? 'on' : 'off'}`,
 )
-const placeholders = []
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
 const orgJsonLd = {
@@ -100,8 +97,6 @@ function page(meta, urlPath, opts) {
   // React hoists resource hints (e.g. <link rel="preload" as="image">) to the start of the
   // rendered string. Inside #root they break hydration, so move them into <head>.
   const app = render(urlPath)
-  for (const [, label] of app.matchAll(/data-placeholder="([^"]*)"/g))
-    placeholders.push(`${urlPath}: ${label}`)
   const hoisted = app.match(/^(?:<link[^>]*>)+/)?.[0] ?? ''
   return template
     .replace(
@@ -144,9 +139,4 @@ await writeFile(
 
 await rm(serverDir, { recursive: true, force: true })
 
-if (PRODUCTION && placeholders.length && !ALLOW_PLACEHOLDERS) {
-  console.error(`Production build blocked, content still missing:\n  ${placeholders.join('\n  ')}`)
-  process.exit(1)
-}
-if (placeholders.length) console.log(`placeholders (block production): ${placeholders.join('; ')}`)
 console.log('sitemap.xml and 404.html written')

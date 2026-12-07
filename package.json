@@ -16,8 +16,7 @@
     "validate:site": "node scripts/validate-site.mjs",
     "validate:redirects": "node scripts/validate-redirects.mjs",
     "validate:sms": "node scripts/validate-sms.mjs",
-    "validate:clover": "node scripts/validate-clover.mjs",
-    "images": "node scripts/build-product-images.mjs"
+    "validate:clover": "node scripts/validate-clover.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
@@ -38,7 +37,6 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.13.0",
     "prettier": "^3.9.10",
-    "sharp": "0.35.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.71.2",

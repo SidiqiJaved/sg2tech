@@ -59,8 +59,6 @@ netlify.toml
 
 - **Unapproved content:** founder, case study, team and proof slots show a dashed box on previews
   and render nothing in production.
-- **Required content:** a `<Placeholder>` (product screenshot, product page details) **fails the
-  production build** until replaced.
 - **Add a page:** create it in `src/pages`, add a `<Route>` in `src/App.tsx` and an entry in
   `src/content/routes.ts`.
 - **Remove or rename a URL:** add a rule to `netlify.toml` and `scripts/redirects.json`.

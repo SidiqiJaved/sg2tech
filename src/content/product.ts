@@ -14,29 +14,12 @@ export const product = {
   audience: 'For franchise organizations, restaurant groups and multi-location businesses.',
 } as const
 
-/** Keys of the screenshot originals in product-originals/. Only real screenshots are used. */
-export type ShotKey =
-  'overview' | 'financial-analytics' | 'purchases' | 'inspections' | 'team-and-hours'
-
-/** Alt text for each real screenshot, used when its original has been supplied. */
-export const shotAlt: Record<ShotKey, string> = {
-  overview:
-    'Business overview for a sample restaurant group with 22 locations. Four panels show recorded sales and orders, recorded purchases, completed inspections, and recorded and approved hours. A list below shows items that need attention.',
-  'financial-analytics':
-    'Financial overview with filters for location, vendor and date range, and figures for recorded sales, recorded orders and sales per recorded order, each compared with the same dates last year.',
-  purchases:
-    'Purchases overview with recorded purchases, the number of purchases and purchases without a receipt, then counts awaiting approval, ready to pay, payments recorded and rejected, and totals by category, supplier and location.',
-  inspections: 'Inspections screen.',
-  'team-and-hours': 'Team and hours screen.',
-}
-
 export type ModuleSlug = 'financial-analytics' | 'purchases' | 'inspections' | 'team-and-hours'
 
 export interface ProductModule {
   slug: ModuleSlug
   name: string
   outcome: string
-  shot: ShotKey
 }
 
 /** Financial Analytics leads: it is the deepest module and answers the franchisor's first question. */
@@ -45,25 +28,21 @@ export const modules: ProductModule[] = [
     slug: 'financial-analytics',
     name: 'Financial Analytics',
     outcome: 'See sales, orders and royalties across every location.',
-    shot: 'financial-analytics',
   },
   {
     slug: 'purchases',
     name: 'Purchases',
     outcome: 'Know what each location buys, and who approved it.',
-    shot: 'purchases',
   },
   {
     slug: 'inspections',
     name: 'Inspections',
     outcome: 'Run checklists at every location and follow up on what needs attention.',
-    shot: 'inspections',
   },
   {
     slug: 'team-and-hours',
     name: 'Team & Hours',
     outcome: 'Keep a record of who works where, and the hours they log.',
-    shot: 'team-and-hours',
   },
 ]
 

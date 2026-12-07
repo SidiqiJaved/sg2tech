@@ -117,7 +117,7 @@ diagrams, labelled form fields with an error summary, reduced-motion support thr
 - Plain, confident, business-first language. **No em dashes.**
 - Describe what SG2 engineers. Do not publish "planned", "coming soon" or roadmap language.
 - AI work is described as capability only, and every example is labelled illustrative.
-- No mock product interfaces. Use real screenshots or a plain placeholder.
+- No product screenshots, mock product interfaces or sample figures. The product is shown in words and diagrams.
 - Do not state or imply unverified clients, results, partnerships, certifications, compliance,
   government work or product availability.
 - Keep SG2 company experience separate from an individual's professional background.

@@ -1,7 +1,7 @@
 // Check the generated pages a static host actually serves, including links and form detection.
 // Run after npm run build.
 import assert from 'node:assert/strict'
-import { access, readdir, readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { formsEnabled } from './deploy-env.mjs'
 
@@ -37,13 +37,6 @@ for (const [route, html] of pages) {
     const href = rawHref.replaceAll('&amp;', '&')
     if (!href.startsWith('/') && !href.startsWith('#')) continue
     const target = new URL(href, `https://sg2tech.com${route}`)
-    // A link to a file (such as a full-size screenshot) must point at a file in the build.
-    if (/\.(png|webp|avif|svg|pdf)$/.test(target.pathname)) {
-      await access(join('dist', target.pathname)).catch(() =>
-        assert.fail(`${route}: missing file ${href}`),
-      )
-      continue
-    }
     const targetRoute = target.pathname.replace(/\/$/, '') || '/'
     assert.ok(pages.has(targetRoute), `${route}: broken route ${href}`)
     if (target.hash) {
@@ -94,7 +87,7 @@ for (const text of [
 assert.doesNotMatch(
   productHtml,
   /nothing is saved|Screenshot slot|<table|pos system|\bPOS\b/i,
-  'Product page: no recreated UI, slots or unverified sources in production HTML',
+  'Product page: no screenshots, recreated UI, sample data or unverified sources',
 )
 
 const contact = pages.get('/contact')

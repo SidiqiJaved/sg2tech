@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { ProductSlot } from '@/components/ui/ProductSlot'
 import { modules } from '@/content/product'
 
 const names = new Map<string, string>(modules.map((m) => [m.slug, m.name]))
@@ -12,7 +11,7 @@ function summary(chosen: string[]) {
 }
 
 /**
- * The four modules: one outcome line each, a checkbox, and a slot for a real screenshot. A plain
+ * The four modules: one outcome line each and a checkbox. A plain
  * GET form, so the chosen modules reach the demo request even without JavaScript.
  */
 export function ModuleExplorer() {
@@ -48,7 +47,6 @@ export function ModuleExplorer() {
                 </span>
               </label>
             </div>
-            <ProductSlot name={m.shot} />
           </li>
         ))}
       </ul>

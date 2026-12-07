@@ -7,7 +7,6 @@ import { PlatformGroups } from '@/components/sections/PlatformGroups'
 import { SolutionList } from '@/components/sections/SolutionList'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { ProductShot } from '@/components/ui/ProductShot'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { demoLink, modules, product } from '@/content/product'
@@ -70,28 +69,26 @@ export function HomePage() {
       </Section>
 
       <Section id="products" tone="soft" labelledBy="products-title">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <SectionHeader
-              eyebrow="Our software platform"
-              title={<span id="products-title">{product.name}</span>}
-              lead={`${product.line} ${product.audience}`}
-            />
-            <ul className="home-modules mt-7" aria-label="Modules">
-              {modules.map((m) => (
-                <li key={m.slug}>
-                  <Link to={`${product.path}#${m.slug}`}>{m.name}</Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Button to={demoLink()}>Request a demo</Button>
-              <Link to={product.path} className="arrow-link">
-                Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-          <ProductShot name="overview" sizes="(min-width: 64rem) 560px, 100vw" />
+        <SectionHeader
+          eyebrow="Our software platform"
+          title={<span id="products-title">{product.name}</span>}
+          lead={`${product.line} ${product.audience}`}
+        />
+        <ul className="home-modules mt-8">
+          {modules.map((m) => (
+            <li key={m.slug}>
+              <h3>
+                <Link to={`${product.path}#${m.slug}`}>{m.name}</Link>
+              </h3>
+              <p>{m.outcome}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Button to={demoLink()}>Request a demo</Button>
+          <Link to={product.path} className="arrow-link">
+            Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </Section>
 

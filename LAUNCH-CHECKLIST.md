@@ -7,7 +7,7 @@ This section replaces everything below it where they conflict. Plan: `docs/site-
 ### Blocks a production build
 
 - [ ] Product capabilities: confirm each listed item is live.
-- [ ] Product screenshots with demo data (homepage and product page).
+- [x] ~~Product screenshots with demo data (homepage and product page).~~ Superseded: the product pages show no screenshots.
 
 ### Needs content or confirmation
 
@@ -44,7 +44,7 @@ conflict with this one (for example capability status badges), this section appl
 ### Assets and content to supply
 
 - [ ] Approved team names, titles, biographies, expertise and photographs (`src/content/team.ts`).
-- [ ] Approved product screenshots (current product visuals are illustrative).
+- [x] ~~Approved product screenshots (current product visuals are illustrative).~~ Superseded: the product pages show no screenshots.
 - [ ] Complete brand package. The supplied folder's `START-HERE.html` points to subfolders that were not included (among them the simplified light SVG and `favicon.ico`).
 - [ ] Verified security practices, if you want specifics published.
 
@@ -117,9 +117,9 @@ The build contains **no invented company facts**. Everything below needs your in
 
 ## 3. Product assets
 
-- [ ] Approved screenshots of Financial Intelligence (revenue overview, gross vs. net, payouts, location comparison).
-- [ ] Approved screenshots of Franchise Management (location overview, inspection checklist, compliance, royalty, invoices).
-- [ ] Replace illustrative `ProductFrame`s via the `screenshot` prop; alt text should describe what the screen shows.
+- [x] ~~Approved screenshots of Financial Intelligence (revenue overview, gross vs. net, payouts, location comparison).~~ Superseded: the product pages show no screenshots.
+- [x] ~~Approved screenshots of Franchise Management (location overview, inspection checklist, compliance, royalty, invoices).~~ Superseded: the product pages show no screenshots.
+- [x] ~~Replace illustrative `ProductFrame`s via the `screenshot` prop; alt text should describe what the screen shows.~~ Superseded: the product pages show no screenshots.
 
 ## 4. Customer references
 
@@ -205,11 +205,9 @@ The build contains **no invented company facts**. Everything below needs your in
 Supersedes the older Financial Intelligence notes above. Content: `src/content/product.ts`. Basis: `docs/franchise-product-phase1.md`.
 
 - [ ] **Product page is a data-flow story, not a recreated interface.** `src/components/diagrams/DataFlow.tsx`, content in `src/content/product.ts`. Sources: imported delivery platform statements; royalty rates and manual entries set by the team; purchases and receipts, inspection results with photos, and team members and hours entered by the team. Outputs: one business overview, franchise invoices and royalties (PDF only, no email delivery claim), reports. **Confirm the "Reports" output:** it links Financial Analytics (ranking, monthly tables), Purchases (spending views, CSV export) and Inspections (history), not Team & Hours. **POS systems are deliberately not shown as a source:** the product documents verify only imported statements, and provider and Clover connection code was never run against live accounts. Add POS only when a working path can be shown.
-- [ ] **Screenshot slots.** Financial Analytics and Purchases show the existing real screenshots (1x; recapture at about 2880 px wide, without the floating widget overlay and old logo). Inspections and Team & Hours have none, so their slots are invisible in production and a dashed outline in development. Add `product-originals/inspections.png` and `product-originals/team-and-hours.png`, run `npm run images`, commit the outputs. Nothing drawn stands in for a screenshot.
-- [ ] **Homepage product section** shows the real overview screenshot (1x). Recapture at about 3780 px wide.
+- [x] **No screenshots, product UI or sample figures** on the homepage product section or the product page (owner decision). The screenshot pipeline, `sharp`, originals, slots and the placeholder build guard were removed. Anything that shows the product again needs a new decision.
 - [ ] **Legal text: counsel review.** Only the product name changed in the Privacy Policy and its meta description ("SG2 Franchise Management Solutions platform" replaces "financial intelligence application"). Substance is not rewritten. `scripts/validate-clover.mjs` checked that the old phrase stayed in the policy (it ties the policy to the product the Clover app review describes), so it now checks the new phrase at the same strictness.
 - [ ] **Held wording.** "Use one module on its own or several together" is not on the site until it is confirmed that a customer can run a single module today. The demo form only asks which modules interest the visitor.
 - [ ] **Cut claims** (no working screen or route confirmed): payout reconciliation, compliance wording, supplier invoices, scheduling, attendance, labor cost analytics, "SaaS". `validate-site.mjs` fails a product page that mentions them. Team & Hours copy covers employees and hours only.
 - [ ] **Share image.** The product page uses `/social/home.png`. Approve a dedicated 1200 x 630 image. The old `financial-intelligence.png` was removed.
 - [ ] **Logo band** left untouched in this branch, by decision.
-- [ ] `sharp` is a pinned devDependency installed by Netlify but never run there; image outputs are committed.
