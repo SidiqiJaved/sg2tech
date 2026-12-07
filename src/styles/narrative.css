@@ -25,23 +25,8 @@
 }
 
 /* ---------- Platforms: two slow rows ---------- */
-.platform-groups {
-  position: relative;
-}
 .platform-group {
   padding-top: 1.5rem;
-}
-.marquee-pause {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  color: var(--color-fg-soft);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.marquee-pause:hover {
-  color: var(--color-fg);
 }
 .marquee {
   --logo-scale: 0.7;
@@ -55,11 +40,8 @@
   width: max-content;
   animation: marquee-run 40s linear infinite;
 }
-.marquee[data-reverse] .marquee-track {
-  animation-direction: reverse;
-  animation-duration: 55s;
-}
-.platform-groups[data-paused] .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 .marquee ul {
@@ -79,13 +61,6 @@
 .marquee img {
   width: auto;
   max-width: none;
-}
-.marquee-name {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
 }
 @keyframes marquee-run {
   to {
@@ -109,13 +84,28 @@
     width: auto;
     animation: none;
   }
-  .marquee ul[aria-hidden='true'],
-  .marquee-pause {
+  .marquee ul[aria-hidden='true'] {
     display: none;
   }
   .marquee ul {
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+/* Platforms the team works in: a still row. */
+.platform-logos {
+  --logo-scale: 0.7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1.5rem 3rem;
+  padding-block: 1.5rem 0.5rem;
+}
+@media (min-width: 48rem) {
+  .platform-logos {
+    --logo-scale: 1;
   }
 }
 
