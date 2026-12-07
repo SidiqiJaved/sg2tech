@@ -71,7 +71,7 @@
 }
 .marquee li {
   display: grid;
-  height: 3.5rem;
+  min-height: 3.5rem;
   min-width: calc(15rem * var(--logo-scale));
   padding-inline: 1.5rem;
   place-items: center;

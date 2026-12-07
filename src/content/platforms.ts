@@ -9,6 +9,9 @@
 import clover from '@/assets/platforms/clover.svg'
 import doordash from '@/assets/platforms/doordash.svg'
 import grubhub from '@/assets/platforms/grubhub.svg'
+import powerbi from '@/assets/platforms/powerbi.png'
+import salesforce from '@/assets/platforms/salesforce.png'
+import tableau from '@/assets/platforms/tableau.png'
 import ubereats from '@/assets/platforms/ubereats.svg'
 
 export interface Integration {
@@ -27,5 +30,9 @@ export const integrations: Integration[] = [
   { name: 'Clover', logo: clover, ratio: 164 / 40, height: 38 },
 ]
 
-/** Typeset, without logos. */
-export const teamPlatforms = ['Salesforce', 'Microsoft Power BI', 'Tableau'] as const
+/** Logos supplied by the owner. */
+export const teamPlatforms: Integration[] = [
+  { name: 'Salesforce', logo: salesforce, ratio: 700 / 490, height: 76 },
+  { name: 'Microsoft Power BI', logo: powerbi, ratio: 321 / 375, height: 84 },
+  { name: 'Tableau', logo: tableau, ratio: 726 / 187, height: 46 },
+]

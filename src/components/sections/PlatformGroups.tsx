@@ -25,9 +25,15 @@ export function PlatformGroups() {
       <div className="platform-group rule-tick mt-8">
         <h3 className="t-label text-accent-text">Platforms our team works in</h3>
         <Marquee label="Platforms our team works in" reverse>
-          {teamPlatforms.map((name) => (
-            <li key={name} className="marquee-name">
-              {name}
+          {teamPlatforms.map(({ name, logo, ratio, height }) => (
+            <li key={name}>
+              <img
+                src={logo}
+                alt={name}
+                width={Math.round(height * ratio)}
+                height={height}
+                style={{ height: `calc(${height}px * var(--logo-scale))` }}
+              />
             </li>
           ))}
         </Marquee>
