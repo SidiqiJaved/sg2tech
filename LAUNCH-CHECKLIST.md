@@ -199,3 +199,15 @@ The build contains **no invented company facts**. Everything below needs your in
 - [ ] Approve the illustrative Custom Software examples (they are generic, not client stories).
 - [ ] Confirm the four homepage problem statements describe your customers' real pain points.
 - [ ] Decide whether to keep the "Technologies" wordmark hidden on very narrow phones (<400px) or show it everywhere.
+
+## SG2 Franchise Management Solutions (feature/franchise-product, local only)
+
+Supersedes the older Financial Intelligence notes above. Content: `src/content/product.ts`. Basis: `docs/franchise-product-phase1.md`.
+
+- [ ] **Screenshots still to supply.** Inspections and Team & Hours have no screenshot, so they show a placeholder and **a production build fails** until they are added (`product-originals/<key>.png`, then `npm run images`; keys `inspections`, `team-and-hours`). Existing three are 1x (1890 px wide for the overview, 1440 px for the others). Recapture at 2x (about 3780 and 2880 px wide) so small text is readable. Captures show a floating widget overlay and an old logo: retake without them.
+- [ ] **Legal text: counsel review.** Only the product name changed in the Privacy Policy and its meta description ("SG2 Franchise Management Solutions platform" replaces "financial intelligence application"). Substance is not rewritten. `scripts/validate-clover.mjs` checked that the old phrase stayed in the policy (it ties the policy to the product the Clover app review describes), so it now checks the new phrase at the same strictness.
+- [ ] **Held wording.** "Use one module on its own or several together" is not on the site until it is confirmed that a customer can run a single module today. The demo form only asks which modules interest the visitor.
+- [ ] **Cut claims** (no working screen or route confirmed): payout reconciliation, compliance wording, supplier invoices, scheduling, attendance, labor cost analytics, "SaaS". `validate-site.mjs` fails a product page that mentions them. Team & Hours copy covers employees and hours only.
+- [ ] **Share image.** The product page uses `/social/home.png`. Approve a dedicated 1200 x 630 image. The old `financial-intelligence.png` was removed.
+- [ ] **Logo band** left untouched in this branch, by decision.
+- [ ] `sharp` is a pinned devDependency installed by Netlify but never run there; image outputs are committed.

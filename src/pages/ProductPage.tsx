@@ -1,41 +1,66 @@
+import { PlatformDiagram } from '@/components/diagrams/PlatformDiagram'
+import { ModuleExplorer } from '@/components/sections/ModuleExplorer'
 import { PageIntro } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { Placeholder } from '@/components/ui/Placeholder'
+import { ProductShot } from '@/components/ui/ProductShot'
 import { Section } from '@/components/ui/Section'
+import { SectionHeader } from '@/components/ui/SectionHeader'
+import { demoLink, platformPoints, product } from '@/content/product'
 
-/* TODO(sg2): confirm that every capability below is live today, including invoicing and royalties. */
-const capabilities = [
-  'Financial intelligence',
-  'Consolidated sales visibility',
-  'Revenue and platform fee analytics',
-  'Delivery platform reporting',
-  'Payment and payout reconciliation',
-  'Multi-location performance comparison',
-  'Franchise invoicing and royalty management',
-]
-
-/** The rest of the product page waits for screenshots and further detail. */
+/** The platform and its four modules. Content: src/content/product.ts. */
 export function ProductPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Our software product"
-        title="SG2 Financial Intelligence"
-        lead="A software platform from SG2, built for multi-location restaurant groups."
+        eyebrow="Our software platform"
+        title={product.name}
+        lead={
+          <>
+            {product.line} {product.audience}
+          </>
+        }
         actions={
-          <Button to="/contact/?inquiry=demo&product=financial-intelligence">Request a demo</Button>
+          <>
+            <Button to={demoLink()}>Request a demo</Button>
+            <Button to="#modules" variant="secondary" arrow={false}>
+              See the modules
+            </Button>
+          </>
         }
       />
-      <Section>
-        <h2 className="t-h2">Capabilities</h2>
-        <ul className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map((capability) => (
-            <li key={capability} className="rule-tick pt-6">
-              <h3 className="t-h3">{capability}</h3>
+
+      <Section tone="soft" labelledBy="overview-title">
+        <SectionHeader
+          title={<span id="overview-title">One view of every location.</span>}
+          lead="The business overview brings each module’s key figures and what needs attention onto one page."
+        />
+        <div className="mt-10">
+          <ProductShot name="overview" priority />
+        </div>
+        <ul className="mt-8 grid gap-3 md:grid-cols-3 md:gap-8">
+          {platformPoints.map((point) => (
+            <li key={point} className="rule-tick pt-4 t-body">
+              {point}
             </li>
           ))}
         </ul>
-        <Placeholder label="Product screenshots to be supplied" className="mt-16" />
+      </Section>
+
+      <Section tone="ink" labelledBy="foundation-title">
+        <SectionHeader
+          title={<span id="foundation-title">Shared foundation, four modules.</span>}
+          lead="Locations, people and sign-in are shared. Each module adds its own records."
+        />
+        <PlatformDiagram />
+      </Section>
+
+      <Section id="modules" labelledBy="modules-title">
+        <SectionHeader
+          title={<span id="modules-title">The modules.</span>}
+          lead="Open a module to see what it does. Tick the ones you want to talk about and request a personalized demo."
+          className="mb-10"
+        />
+        <ModuleExplorer />
       </Section>
     </>
   )

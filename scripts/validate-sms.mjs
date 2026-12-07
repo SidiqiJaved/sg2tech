@@ -27,6 +27,21 @@ try {
       data.set(k, v)
     return data
   }
+  // Modules of interest: only known modules, each once. None is fine ("help me choose").
+  const modulesCase = (...values) => {
+    const data = inquiry()
+    for (const value of values) data.append('modules', value)
+    return validate(data)
+  }
+  assert.deepEqual(modulesCase(), {})
+  assert.deepEqual(modulesCase('financial-analytics', 'purchases'), {})
+  assert.deepEqual(
+    modulesCase('financial-analytics', 'purchases', 'inspections', 'team-and-hours'),
+    {},
+  )
+  assert.ok(modulesCase('payroll').modules, 'Reject an unknown module')
+  assert.ok(modulesCase('purchases', 'purchases').modules, 'Reject a repeated module')
+  assert.ok(modulesCase('financial-intelligence').modules, 'The old module name is not a value')
   const timestamp = '2026-10-18T20:00:00.000Z'
   const withoutSms = inquiry()
   assert.deepEqual(validate(withoutSms), {})

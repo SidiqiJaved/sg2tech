@@ -1,4 +1,8 @@
-export type Errors = Partial<Record<'name' | 'email' | 'company' | 'message' | 'phone', string>>
+import { moduleSlugs } from '../content/product'
+
+export type Errors = Partial<
+  Record<'name' | 'email' | 'company' | 'message' | 'phone' | 'modules', string>
+>
 
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -14,6 +18,11 @@ export function validate(d: FormData): Errors {
   if (d.get('inquiry') === 'custom' && message.length < 20)
     e.message = 'Please describe your needs in at least a sentence or two (20+ characters).'
   if (message.length > 3000) e.message = 'Please keep the description under 3,000 characters.'
+  // Modules of interest (demo requests): only the known modules, each at most once.
+  const chosen = d.getAll('modules').map(String)
+  const known = new Set<string>(moduleSlugs)
+  if (chosen.some((value) => !known.has(value)) || new Set(chosen).size !== chosen.length)
+    e.modules = 'Choose modules from the list.'
   const phone = String(d.get('phone') ?? '').trim()
   const digits = phone.replace(/\D/g, '')
   if (phone && (!/^[+0-9() .-]+$/.test(phone) || digits.length < 7 || digits.length > 15))

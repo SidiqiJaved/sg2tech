@@ -5,11 +5,11 @@ import { PageIntro } from '@/components/ui/Blocks'
 import { cn } from '@/lib/cn'
 import { formsEnabled } from '@/lib/env'
 import { contact } from '@/content/site'
+import { modules as productModules, moduleSlugs, product, type ModuleSlug } from '@/content/product'
 import { mobilePrivacyNotice, smsConsentDisclosure, smsConsentVersion } from '@/content/legal'
 import { validate, recordSmsConsent, type Errors } from '@/lib/contactValidation'
 
 type Inquiry = 'demo' | 'custom'
-type Product = '' | 'financial-intelligence'
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'not-configured'
 
 /**
@@ -61,7 +61,7 @@ function Field({
 export function ContactPage() {
   const [params] = useSearchParams()
   const [inquiry, setInquiry] = useState<Inquiry>('custom')
-  const [product, setProduct] = useState<Product>('')
+  const [modules, setModules] = useState<ModuleSlug[]>([])
   const [status, setStatus] = useState<Status>('idle')
   const [errors, setErrors] = useState<Errors>({})
   const [sentTo, setSentTo] = useState({ name: '', email: '' })
@@ -70,12 +70,15 @@ export function ContactPage() {
   // Synchronous guard: state updates are async, so a fast double click could otherwise post twice.
   const inFlight = useRef(false)
 
-  // Read the query after hydration so server and client markup match.
+  // Read the query after hydration so server and client markup match. Modules arrive as
+  // ?modules=a,b or ?modules=a&modules=b. The old ?product=financial-intelligence still works.
   useEffect(() => {
+    const requested = params.getAll('modules').flatMap((value) => value.split(','))
+    if (params.get('product') === 'financial-intelligence') requested.push('financial-analytics')
+    const chosen = moduleSlugs.filter((slug) => requested.includes(slug))
+    setModules(chosen)
     const q = params.get('inquiry')
-    setInquiry(q === 'demo' || (!q && params.get('product')) ? 'demo' : 'custom')
-    const selected = params.get('product')
-    setProduct(selected === 'financial-intelligence' ? selected : '')
+    setInquiry(q === 'demo' || (!q && chosen.length) ? 'demo' : 'custom')
     setErrors({})
   }, [params])
 
@@ -121,7 +124,7 @@ export function ContactPage() {
       })
       setStatus('sent')
       formRef.current?.reset()
-      setProduct('')
+      setModules([])
     } catch {
       setStatus('error')
     } finally {
@@ -262,19 +265,49 @@ export function ContactPage() {
               </fieldset>
 
               <div hidden={inquiry !== 'demo'}>
-                <Field id="product" label="Which solution? (optional)">
-                  <select
-                    id="product"
-                    name="product"
-                    disabled={inquiry !== 'demo'}
-                    value={product}
-                    onChange={(event) => setProduct(event.target.value as Product)}
-                    className={inputCls}
-                  >
-                    <option value="">Help me choose</option>
-                    <option value="financial-intelligence">SG2 Financial Intelligence</option>
-                  </select>
-                </Field>
+                <fieldset aria-describedby={errors.modules ? 'modules-error' : 'modules-hint'}>
+                  <legend className="text-sm font-medium">
+                    Which modules are you interested in? (optional)
+                  </legend>
+                  <p id="modules-hint" className="t-caption">
+                    Leave all unticked and we will help you choose.
+                  </p>
+                  <div className="mt-3 grid gap-x-6 sm:grid-cols-2">
+                    {productModules.map((m) => (
+                      <label
+                        key={m.slug}
+                        className="flex min-h-11 cursor-pointer items-center gap-3"
+                      >
+                        <input
+                          type="checkbox"
+                          name="modules"
+                          value={m.slug}
+                          disabled={inquiry !== 'demo'}
+                          checked={modules.includes(m.slug)}
+                          onChange={(event) =>
+                            setModules((current) =>
+                              event.target.checked
+                                ? moduleSlugs.filter((s) => s === m.slug || current.includes(s))
+                                : current.filter((s) => s !== m.slug),
+                            )
+                          }
+                          aria-invalid={!!errors.modules}
+                          className="size-5 accent-accent-text"
+                        />
+                        {m.name}
+                      </label>
+                    ))}
+                  </div>
+                  {errors.modules && (
+                    <p
+                      id="modules-error"
+                      className="mt-2 flex items-start gap-1.5 text-sm text-danger"
+                    >
+                      <CircleAlert aria-hidden size={16} className="mt-0.5 shrink-0" />{' '}
+                      {errors.modules}
+                    </p>
+                  )}
+                </fieldset>
               </div>
 
               <div className="grid gap-7 sm:grid-cols-2">
@@ -500,7 +533,8 @@ export function ContactPage() {
               <div className="rule-tick pt-5">
                 <dt className="t-h3">Product demonstration</dt>
                 <dd className="t-body mt-2 text-[0.95rem]">
-                  For multi-location restaurant groups interested in SG2 Financial Intelligence.
+                  For franchise organizations, restaurant groups and multi-location businesses
+                  interested in {product.name}.
                 </dd>
               </div>
             </dl>

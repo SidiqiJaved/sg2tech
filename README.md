@@ -120,7 +120,7 @@ share image URLs on the live site.
 ## Inquiry links
 
 Homepage anchors: `#home`, `#solutions`, `#products`, `#industries`, `#contact`. Links may
-preselect an inquiry with `inquiry=demo|custom` and `product=financial-intelligence`.
+preselect an inquiry with `inquiry=demo|custom` and `modules=financial-analytics,purchases` (module slugs from `src/content/product.ts`; the old `product=financial-intelligence` maps to Financial Analytics).
 
 ### SMS consent and policy pages
 

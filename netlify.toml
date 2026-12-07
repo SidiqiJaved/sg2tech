@@ -23,13 +23,13 @@
 # Restructure: removed and renamed pages. Netlify matches with or without a trailing slash.
 [[redirects]]
   from = "/solutions/franchise-management"
-  to = "/products/financial-intelligence/"
+  to = "/products/franchise-management/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/solutions/financial-intelligence"
-  to = "/products/financial-intelligence/"
+  to = "/products/franchise-management/"
   status = 301
   force = true
 
@@ -88,8 +88,14 @@
   force = true
 
 [[redirects]]
+  from = "/products/financial-intelligence"
+  to = "/products/franchise-management/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/products"
-  to = "/products/financial-intelligence/"
+  to = "/products/franchise-management/"
   status = 302
   force = true
 

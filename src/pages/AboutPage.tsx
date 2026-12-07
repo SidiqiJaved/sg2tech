@@ -43,7 +43,7 @@ export function AboutPage() {
             <p className="t-body">
               We help organizations in any industry modernize what has aged, connect what is
               separate and build what is missing. We also make our own software, including SG2
-              Financial Intelligence.
+              Franchise Management Solutions.
             </p>
             <div className="rule-tick pt-6">
               <h3 className="t-label text-accent-text">Our purpose</h3>

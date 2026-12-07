@@ -24,7 +24,7 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="industries" element={<IndustriesPage />} />
-        <Route path="products/financial-intelligence" element={<ProductPage />} />
+        <Route path="products/franchise-management" element={<ProductPage />} />
         <Route path="solutions" element={<SolutionsPage />} />
         <Route
           path="solutions/enterprise-modernization"

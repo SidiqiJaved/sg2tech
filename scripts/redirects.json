@@ -1,12 +1,12 @@
 [
   [
     "/solutions/franchise-management",
-    "/products/financial-intelligence/",
+    "/products/franchise-management/",
     301
   ],
   [
     "/solutions/financial-intelligence",
-    "/products/financial-intelligence/",
+    "/products/franchise-management/",
     301
   ],
   [
@@ -55,8 +55,13 @@
     301
   ],
   [
+    "/products/financial-intelligence",
+    "/products/franchise-management/",
+    301
+  ],
+  [
     "/products",
-    "/products/financial-intelligence/",
+    "/products/franchise-management/",
     302
   ]
 ]

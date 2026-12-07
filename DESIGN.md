@@ -10,7 +10,7 @@ Intelligence.** Headline: "Engineering clarity from complexity."
 | Area       | Question it answers              | Where                               |
 | ---------- | -------------------------------- | ----------------------------------- |
 | Solutions  | What can SG2 do for you?         | `/solutions/`, four areas           |
-| Product    | What does SG2 make?              | `/products/financial-intelligence/` |
+| Product    | What does SG2 make?              | `/products/franchise-management/` |
 | Industries | Whose problems does it apply to? | `/industries/`, five sectors        |
 | Work       | What has been done, and how?     | `/work/`                            |
 

@@ -1,3 +1,4 @@
+import { product } from '@/content/product'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { ApproachPath } from '@/components/diagrams/ApproachPath'
@@ -47,13 +48,14 @@ export function WorkPage() {
       <Section id="demonstrations" tone="soft">
         <SectionHeader eyebrow="Our product" title="SG2 product demonstrations." />
         <div className="rule-tick mt-10 grid gap-4 pt-6 lg:grid-cols-2 lg:gap-16">
-          <h3 className="t-h3">SG2 Financial Intelligence</h3>
+          <h3 className="t-h3">{product.name}</h3>
           <div>
             <p className="t-body">
-              A software platform from SG2, built for multi-location restaurant groups.
+              A software platform for franchise organizations, restaurant groups and multi-location
+              businesses.
             </p>
-            <Link to="/products/financial-intelligence/" className="arrow-link mt-2">
-              Explore the product <ArrowUpRight size={18} aria-hidden="true" />
+            <Link to={product.path} className="arrow-link mt-2">
+              Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>

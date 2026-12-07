@@ -22,7 +22,7 @@ export const routeMeta: RouteMeta[] = [
     canonicalPath: '/privacy-policy/',
     title: 'Privacy Policy | SG2 Technologies',
     description:
-      'SG2 Technologies privacy practices for its website, SMS, Clover integration, financial intelligence application and merchant data, including California privacy rights.',
+      'SG2 Technologies privacy practices for its website, SMS, Clover integration, SG2 Franchise Management Solutions platform and merchant data, including California privacy rights.',
     indexable: true,
   },
   {
@@ -38,7 +38,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/home.png',
     title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
-      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Financial Intelligence for multi-location businesses.',
+      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management Solutions, a software platform for multi-location businesses.',
     indexable: true,
   },
   {
@@ -50,11 +50,12 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
   {
-    path: '/products/financial-intelligence',
-    shareImage: '/social/financial-intelligence.png',
-    title: 'SG2 Financial Intelligence | SG2 Technologies',
+    path: '/products/franchise-management',
+    // TODO(sg2): a dedicated 1200 x 630 share image for the platform, for approval.
+    shareImage: '/social/home.png',
+    title: 'SG2 Franchise Management Solutions | SG2 Technologies',
     description:
-      'SG2 Financial Intelligence is a software platform from SG2, built for multi-location restaurant groups.',
+      'A software platform for franchise organizations, restaurant groups and multi-location businesses: financial analytics, purchases, inspections, and team and hours.',
     indexable: true,
   },
   {

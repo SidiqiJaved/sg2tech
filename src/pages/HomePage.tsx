@@ -8,9 +8,10 @@ import { ProofSlot } from '@/components/sections/ProofSlot'
 import { SolutionList } from '@/components/sections/SolutionList'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { Placeholder } from '@/components/ui/Placeholder'
+import { ProductShot } from '@/components/ui/ProductShot'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { demoLink, modules, product } from '@/content/product'
 import { sectors } from '@/content/sectors'
 import { company } from '@/content/site'
 
@@ -73,20 +74,25 @@ export function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <SectionHeader
-              eyebrow="Our software product"
-              title={<span id="products-title">SG2 Financial Intelligence</span>}
-              lead="A software platform from SG2, built for multi-location restaurant groups. It brings sales, platform fees and payouts across locations into one view."
+              eyebrow="Our software platform"
+              title={<span id="products-title">{product.name}</span>}
+              lead={`${product.line} ${product.audience}`}
             />
+            <ul className="home-modules mt-7" aria-label="Modules">
+              {modules.map((m) => (
+                <li key={m.slug}>
+                  <Link to={`${product.path}#${m.slug}`}>{m.name}</Link>
+                </li>
+              ))}
+            </ul>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Button to="/contact/?inquiry=demo&product=financial-intelligence">
-                Request a demo
-              </Button>
-              <Link to="/products/financial-intelligence/" className="arrow-link">
-                Explore the product <ArrowUpRight size={18} aria-hidden="true" />
+              <Button to={demoLink()}>Request a demo</Button>
+              <Link to={product.path} className="arrow-link">
+                Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
             </div>
           </div>
-          <Placeholder label="Screenshot to be supplied" className="aspect-[16/10]" />
+          <ProductShot name="overview" sizes="(min-width: 64rem) 560px, 100vw" />
         </div>
       </Section>
 

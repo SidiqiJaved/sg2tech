@@ -1,6 +1,7 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
 import { showFounder } from './founder'
 import { offerings } from './offerings'
+import { product as productInfo } from './product'
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(/\/$/, '')
 
@@ -35,10 +36,7 @@ export interface NavLink {
 }
 
 const solutionLinks: NavLink[] = offerings.map(({ name, path }) => ({ label: name, to: path }))
-const product: NavLink = {
-  label: 'SG2 Financial Intelligence',
-  to: '/products/financial-intelligence/',
-}
+const product: NavLink = { label: productInfo.name, to: productInfo.path }
 
 /** Sections of the About page. Each `to` must match a section id in AboutPage. */
 const companyLinks: NavLink[] = [

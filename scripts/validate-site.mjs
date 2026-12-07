@@ -1,7 +1,7 @@
 // Check the generated pages a static host actually serves, including links and form detection.
 // Run after npm run build.
 import assert from 'node:assert/strict'
-import { readdir, readFile } from 'node:fs/promises'
+import { access, readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { formsEnabled } from './deploy-env.mjs'
 
@@ -12,7 +12,7 @@ const routes = [
   '/solutions/marketing-intelligence',
   '/solutions/custom-software-integration',
   '/solutions/ai-workflows',
-  '/products/financial-intelligence',
+  '/products/franchise-management',
   '/industries',
   '/work',
   '/about',
@@ -37,6 +37,13 @@ for (const [route, html] of pages) {
     const href = rawHref.replaceAll('&amp;', '&')
     if (!href.startsWith('/') && !href.startsWith('#')) continue
     const target = new URL(href, `https://sg2tech.com${route}`)
+    // A link to a file (such as a full-size screenshot) must point at a file in the build.
+    if (/\.(png|webp|avif|svg|pdf)$/.test(target.pathname)) {
+      await access(join('dist', target.pathname)).catch(() =>
+        assert.fail(`${route}: missing file ${href}`),
+      )
+      continue
+    }
     const targetRoute = target.pathname.replace(/\/$/, '') || '/'
     assert.ok(pages.has(targetRoute), `${route}: broken route ${href}`)
     if (target.hash) {
@@ -56,6 +63,11 @@ for (const [route, anchor] of [
   ['/about', 'people'],
   ['/work', 'how-we-deliver'],
   ['/work', 'demonstrations'],
+  ['/products/franchise-management', 'modules'],
+  ['/products/franchise-management', 'financial-analytics'],
+  ['/products/franchise-management', 'purchases'],
+  ['/products/franchise-management', 'inspections'],
+  ['/products/franchise-management', 'team-and-hours'],
   ['/work', 'use-cases'],
   ['/solutions/custom-software-integration', 'integrations'],
   ['/work', 'documentation'],
@@ -69,7 +81,7 @@ assert.match(contact, /<form[^>]*name="contact"[^>]*method="POST"/)
 for (const name of [
   ...(formsEnabled() ? ['form-name'] : []),
   'inquiry',
-  'product',
+  'modules',
   'name',
   'email',
   'company',
@@ -110,8 +122,10 @@ for (const [route, html] of pages) {
 // No development-status wording on marketing pages, and no unlisted modules on the product page.
 const status =
   /\b(in development|active development|coming soon|planned|future|not built|roadmap|explore with you|directions|beta|pilot)\b/i
+// Product pages may name only the four approved modules and their verified capabilities. These
+// were cut or are unconfirmed (docs/franchise-product-phase1.md); "not payroll" is a permitted limit.
 const unlisted =
-  /workforce|inventory|inspections?|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
+  /workforce|inventory|compliance|reconcil|scheduling|attendance|labou?r cost|(?<!not )payroll|saas|supplier invoice|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
 for (const [route, html] of pages) {
   if (['/privacy-policy', '/terms-and-conditions', '/eula'].includes(route)) continue
   // Keep markup (alt text, labels, meta) and JSON-LD; drop other scripts and inline styles.
