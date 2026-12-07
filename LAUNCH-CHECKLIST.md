@@ -51,7 +51,7 @@ conflict with this one (for example capability status badges), this section appl
 ### Technical
 
 - [ ] **Canonical origin.** The build default is `https://sg2tech.com`; the live site is `https://www.sg2tech.com`. Decide, set `VITE_SITE_URL`, and update the validators that expect the non-www form.
-- [ ] **Contact delivery is untested** against Netlify. `netlify.toml` enables the form for every Netlify build.
+- [ ] **Contact delivery is untested** against Netlify. The form submits only in the production deploy of sg2tech.com (`scripts/deploy-env.mjs`); previews show "Message not sent". Inbound mail to hello@sg2tech.com is confirmed working (owner, December 2026). Remaining: Netlify email notification and one real production submission.
 - [ ] Redirects for legacy URLs.
 - [ ] On a deploy preview: Lighthouse (mobile and desktop), screen-reader pass, CSP check in the console, Safari and Firefox, and a real phone.
 - [ ] Legal review of the policy pages if the new capability and industry statements affect them. Their content was not changed.
@@ -65,7 +65,7 @@ Content direction is approved. The site is **not yet cleared for production**. R
 
 - [ ] **Security details from Adil.** Copy states a security-focused approach only. Add verified safeguards (no certifications, encryption standards or compliance claims until confirmed).
 - [ ] **Final AI demonstration review.** Adil to check the example question, answer and anomaly insights in `AskYourDataMock` / `AnomalyInsightsMock` against real behavior, and confirm which AI features are included in implementations.
-- [ ] **Contact form delivery to hello@sg2tech.com.** The form is wired for Netlify Forms and shows an honest "not connected" message unless `VITE_FORMS_ENABLED=true`. Delivery has **not been tested**. After the Microsoft 365 mailbox is live: deploy, set `VITE_FORMS_ENABLED=true`, submit a test, confirm it appears in Netlify Forms, add an email notification to hello@sg2tech.com, and confirm receipt.
+- [ ] **Contact form delivery to hello@sg2tech.com.** The form is wired for Netlify Forms and shows an honest "not connected" message unless `VITE_FORMS_ENABLED=true`. Delivery has **not been tested**. The mailbox is live. Form submission turns on by itself in the production deploy (`VITE_FORMS_ENABLED` is only an optional off switch): deploy, submit a test, confirm it appears in Netlify Forms, add an email notification to hello@sg2tech.com, and confirm receipt.
 - [ ] **Privacy policy.** The form promises details are used only to respond to the inquiry, and no privacy page exists yet. Publish one and link it from the form and footer.
 - [ ] **Business-fact confirmations** listed in sections 1 and 7 (Franchise Management scope, engineering-lead confirmation of the reconciliation workflow split, etc.).
 - [ ] **Vector logo (SVG).** The raster logo is faithful but should be replaced by a vector master (and a reversed version for dark backgrounds).
@@ -129,7 +129,7 @@ The build contains **no invented company facts**. Everything below needs your in
 ## 5. Technical launch tasks
 
 - [ ] Create the Netlify site and deploy to a preview URL.
-- [ ] Set `VITE_SITE_URL` (production origin) and `VITE_FORMS_ENABLED=true`.
+- [ ] Set `VITE_SITE_URL` (production origin). Leave `VITE_FORMS_ENABLED` unset; `false` is only a kill switch.
 - [ ] Submit a test form; confirm it appears in Netlify → Forms; configure email notifications.
 - [ ] Decide on redirects from legacy URLs (`/services/`, `/small-business`, `/contact/`).
 - [ ] Run Lighthouse and a screen-reader pass on the deployed preview.
@@ -151,7 +151,7 @@ The build contains **no invented company facts**. Everything below needs your in
 - [ ] **Security & data protection** copy is philosophy only. No controls, certifications, encryption, backup or monitoring claims are made. Supply verified specifics from engineering if you want them published.
 - [ ] **Technology section** describes ingest → structure → check for gaps/mismatches → report. Confirm the "check for gaps and mismatches" step exists.
 - [ ] **Franchise Management** capability list (inspections, checklists, training, follow-ups, invoicing, royalty workflows) is shown with illustrative visuals. Confirm each is shipped, and mark any that are not.
-- [ ] **Staging:** set `VITE_NOINDEX=true` on the staging site so it is not indexed, and leave it unset on production. Set `VITE_FORMS_ENABLED=true` and confirm the `contact` form appears in Netlify Forms, then route notifications to the shared mailbox.
+- [ ] **Staging:** set `VITE_NOINDEX=true` on the staging site so it is not indexed, and leave it unset on production. Confirm the `contact` form appears in Netlify Forms after a production deploy, then route notifications to the shared mailbox.
 - [ ] Open Graph image, privacy policy, Lighthouse run and screen-reader pass are still outstanding.
 
 ## 8. AI positioning update (needs human verification)
