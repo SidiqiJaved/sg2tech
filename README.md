@@ -104,9 +104,12 @@ Security headers (CSP, frame denial, referrer policy, HSTS) and asset caching ar
 
 ## Colour themes
 
-Visitors choose **Navy** (default) or **Light** in the header or mobile menu. The choice is kept in
-`localStorage` (`sg2-theme`) and applied before paint by `public/theme.js`. Navy values are the
-tokens in `src/styles/tokens.css`; the light theme is `src/styles/theme-light.css`.
+Navy is the default for every first-time visitor, whatever their system settings. A sun/moon icon
+button at the right of the header (and a labelled one in the mobile menu) switches to Light and
+back. The choice is kept in `localStorage` (`sg2-theme`, wrapped in try/catch) and applied before
+first paint by an inline script in `index.html`. `scripts/prerender.mjs` adds that script's hash to
+the CSP in `dist/_headers`, so change the script only in `index.html`. Navy values are the tokens in
+`src/styles/tokens.css`; the light theme is `src/styles/theme-light.css`.
 
 ## Indexing
 

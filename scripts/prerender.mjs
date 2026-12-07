@@ -1,5 +1,6 @@
 // Static generation: renders every route to HTML, injects per-page <head> tags,
 // writes sitemap.xml and the 404 page. Runs after `build:client` and `build:server`.
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -14,6 +15,18 @@ const { render, canonicalFor, routeMeta, notFoundMeta, SITE_URL } = await import
 )
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
+
+// The theme script runs inline so it applies before first paint. The Content-Security-Policy
+// allows exactly that script by hash, so inline scripts stay blocked for everything else.
+const themeScript = template.match(/<script>([\s\S]*?)<\/script>/)?.[1]
+if (!themeScript?.includes('data-theme'))
+  throw new Error('Inline theme script not found in index.html')
+const themeHash = `'sha256-${createHash('sha256').update(themeScript).digest('base64')}'`
+const headersPath = join(dist, '_headers')
+const headers = await readFile(headersPath, 'utf8')
+if (!headers.includes("script-src 'self'"))
+  throw new Error('public/_headers: expected "script-src \'self\'" in the CSP')
+await writeFile(headersPath, headers.replace("script-src 'self'", `script-src 'self' ${themeHash}`))
 // Only the production deploy of sg2tech.com is indexable (see deploy-env.mjs).
 const PRODUCTION = isProduction()
 const NOINDEX = !PRODUCTION

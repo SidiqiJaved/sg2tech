@@ -165,36 +165,44 @@
 }
 
 /* ---------- Theme choice ---------- */
-.theme-toggle {
+.theme-button {
   display: none;
-  width: max-content;
-  gap: 0.125rem;
-  padding: 0.125rem;
-  border: 1px solid var(--color-art);
-  border-radius: var(--radius-control);
-}
-:root[data-theme] .theme-toggle {
-  display: flex;
-}
-:root[data-theme] .theme-toggle-bar {
-  display: none;
-}
-.theme-toggle button {
+  min-width: 2.75rem;
   min-height: 2.75rem;
-  padding: 0 0.75rem;
-  border-radius: calc(var(--radius-control) - 0.125rem);
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border-radius: var(--radius-control);
   color: var(--color-on-dark-bright);
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
 }
-.theme-toggle button[aria-pressed='true'] {
-  background: var(--color-on-dark);
-  color: var(--color-dark);
+.theme-button:hover {
+  color: var(--color-on-dark);
+}
+:root[data-theme] .theme-button {
+  display: inline-flex;
+}
+/* The icon shows the theme the button switches to: sun from navy, moon from light. */
+.theme-icon-moon,
+:root[data-theme='light'] .theme-icon-sun {
+  display: none;
+}
+:root[data-theme='light'] .theme-icon-moon {
+  display: block;
+}
+.theme-button-labelled {
+  justify-content: flex-start;
+}
+/* In the bar only from the width where the desktop navigation shows; the menu has its own. */
+:root[data-theme] .theme-button-bar {
+  display: none;
 }
 @media (min-width: 58rem) {
-  :root[data-theme] .theme-toggle-bar {
-    display: flex;
+  :root[data-theme] .theme-button-bar {
+    display: inline-flex;
+    margin-right: -0.5rem;
   }
 }
 

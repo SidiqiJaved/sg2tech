@@ -1,22 +1,29 @@
 import { useSyncExternalStore } from 'react'
 
-/** Navy is the default. public/theme.js applies the saved choice before the first paint. */
+/**
+ * Navy is the default for every first-time visitor, whatever their system settings.
+ * The inline script in index.html applies a saved choice before the first paint.
+ */
 export type Theme = 'navy' | 'light'
 
 const key = 'sg2-theme'
 const listeners = new Set<() => void>()
 const read = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'navy')
 
-export function setTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme
-  // The browser toolbar follows the header colour.
+/** The browser toolbar follows the header colour. */
+export function syncThemeColor() {
   const header = document.querySelector('.site-header')
   const meta = document.querySelector('meta[name="theme-color"]')
   if (header) meta?.setAttribute('content', getComputedStyle(header).backgroundColor)
+}
+
+export function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme
+  syncThemeColor()
   try {
     localStorage.setItem(key, theme)
   } catch {
-    // The choice then lasts for this visit only.
+    // Storage can be unavailable. The choice then lasts for this visit only.
   }
   listeners.forEach((listener) => listener())
 }

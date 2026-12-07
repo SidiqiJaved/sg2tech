@@ -4,7 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0f1e33" />
-    <script src="/theme.js"></script>
+    <script>
+      // Sets the colour theme before first paint. Navy is the default for every first-time
+      // visitor; only a saved choice of light changes it. scripts/prerender.mjs adds this
+      // script's hash to the Content-Security-Policy, so edit it here and nowhere else.
+      ;(function () {
+        var theme = 'navy'
+        try {
+          if (localStorage.getItem('sg2-theme') === 'light') theme = 'light'
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

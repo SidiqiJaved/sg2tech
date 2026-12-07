@@ -141,7 +141,10 @@ for (const entry of await readdir('src', { recursive: true })) {
   )
 }
 for (const [route, html] of pages) {
-  assert.ok(html.includes('src="/theme.js"'), `${route}: theme applied before paint`)
-  assert.ok(html.includes('aria-label="Colour theme"'), `${route}: theme choice`)
+  assert.ok(
+    /<script>[^<]*data-theme[^<]*<\/script>/.test(html.split('</head>')[0] ?? ''),
+    `${route}: theme applied by an inline script in the head`,
+  )
+  assert.ok(html.includes('class="theme-button'), `${route}: theme button`)
 }
 console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)
