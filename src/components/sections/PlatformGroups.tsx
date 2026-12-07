@@ -1,7 +1,7 @@
 import { teamPlatforms } from '@/content/platforms'
 import { LogoBand } from './LogoBand'
 
-/** Delivered integrations as a slow marquee, then the platforms the team works in as a still row. */
+/** Delivered integrations and the platforms the team works in, both as still rows of logos. */
 export function PlatformGroups() {
   return (
     <>
@@ -13,7 +13,7 @@ export function PlatformGroups() {
         <h3 id="platforms-team" className="t-label text-accent-text">
           Platforms our team works in
         </h3>
-        <ul aria-labelledby="platforms-team" className="platform-logos">
+        <ul aria-labelledby="platforms-team" className="logo-row">
           {teamPlatforms.map(({ name, logo, ratio, height }) => (
             <li key={name}>
               <img

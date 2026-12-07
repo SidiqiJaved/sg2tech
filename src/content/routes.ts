@@ -110,7 +110,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/work.png',
     title: 'Our Work | SG2 Technologies',
     description:
-      'SG2 product demonstrations, illustrative use cases and how we deliver: discovery, definition, engineering, testing and documentation.',
+      'Our software, illustrative examples of problems we solve, and how we deliver: discovery, definition, engineering, testing and documentation.',
     indexable: true,
   },
   {

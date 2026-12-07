@@ -1,10 +1,9 @@
 import { integrations } from '@/content/platforms'
-import { Marquee } from './Marquee'
 
-/** Delivered integrations as a moving row of logos. */
+/** Delivered integrations as a still row of logos. Nothing moves, so there is nothing to pause. */
 export function LogoBand() {
   return (
-    <Marquee label="Integrations delivered by SG2">
+    <ul aria-label="Integrations delivered by SG2" className="logo-row">
       {integrations.map(({ name, logo, ratio, height }) => (
         <li key={name}>
           <img
@@ -16,6 +15,6 @@ export function LogoBand() {
           />
         </li>
       ))}
-    </Marquee>
+    </ul>
   )
 }
