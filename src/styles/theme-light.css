@@ -57,3 +57,7 @@
 :root[data-theme='light'] .site-header .site-nav a:not(.site-nav-contact) {
   background-image: linear-gradient(var(--color-accent-text) 0 0);
 }
+/* Links inside the dropdown panels have no underline line, so they get no fill either. */
+:root[data-theme='light'] .site-header .site-nav .nav-menu a {
+  background-image: none;
+}

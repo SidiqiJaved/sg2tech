@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import { ChevronDown, Menu, X } from 'lucide-react'
 import { contact, contactLink, primaryNav, type NavLink } from '@/content/site'
@@ -17,27 +18,93 @@ function useCurrent() {
   }
 }
 
-/** A section link with a disclosure button for its pages. */
+/** Time the menu stays open after the pointer leaves, so crossing the gap does not flicker. */
+const CLOSE_DELAY = 150
+
+/**
+ * A section link with a disclosure button for its pages.
+ * Opens on mouse hover, on keyboard focus and on click or tap of the button. Hover alone is never
+ * the only way: the button works with touch, mouse and keyboard.
+ */
 function NavGroup({ link }: { link: NavLink }) {
   const [open, setOpen] = useState(false)
+  // Pinned: opened by a click, tap or key press, so leaving with the pointer does not close it.
+  const pinned = useRef(false)
+  // Set when focus returns to the button after Escape, so that focus does not reopen the menu.
+  const skipFocusOpen = useRef(false)
+  const timer = useRef<number | undefined>(undefined)
+  const group = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLUListElement>(null)
   const { key } = useLocation()
   const current = useCurrent()
   const id = `menu-${link.label.toLowerCase()}`
 
-  useEffect(() => setOpen(false), [key])
+  const show = () => {
+    window.clearTimeout(timer.current)
+    setOpen(true)
+  }
+  const hide = () => {
+    window.clearTimeout(timer.current)
+    pinned.current = false
+    setOpen(false)
+  }
+  const hideSoon = () => {
+    window.clearTimeout(timer.current)
+    if (!pinned.current) timer.current = window.setTimeout(hide, CLOSE_DELAY)
+  }
+
+  useEffect(hide, [key])
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  // A press anywhere outside closes the menu.
+  useEffect(() => {
+    if (!open) return
+    const onPress = (event: PointerEvent) => {
+      if (!group.current?.contains(event.target as Node)) hide()
+    }
+    document.addEventListener('pointerdown', onPress)
+    return () => document.removeEventListener('pointerdown', onPress)
+  }, [open])
+
+  const items = () => [...(menu.current?.querySelectorAll<HTMLElement>('a') ?? [])]
 
   return (
     <div
+      ref={group}
       className="nav-group"
       data-open={open}
-      onPointerEnter={(event) => event.pointerType === 'mouse' && setOpen(true)}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(false)}
-      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
+      onPointerEnter={(event) => event.pointerType === 'mouse' && show()}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && hideSoon()}
+      onFocus={(event) => {
+        if (skipFocusOpen.current) skipFocusOpen.current = false
+        else if (event.target.matches(':focus-visible')) show()
+      }}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && hide()}
       onKeyDown={(event) => {
-        if (event.key !== 'Escape' || !open) return
-        setOpen(false)
-        toggle.current?.focus()
+        const links = items()
+        const at = links.indexOf(document.activeElement as HTMLElement)
+        if (event.key === 'Escape' && open) {
+          hide()
+          if (document.activeElement !== toggle.current) {
+            skipFocusOpen.current = true
+            toggle.current?.focus()
+          }
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault()
+          flushSync(show)
+          links[at + 1 < links.length ? at + 1 : at < 0 ? 0 : at]?.focus()
+        } else if (event.key === 'ArrowUp' && open) {
+          event.preventDefault()
+          if (at > 0) links[at - 1]?.focus()
+          else if (at === 0) toggle.current?.focus()
+        } else if (event.key === 'Home' && at >= 0) {
+          event.preventDefault()
+          links[0]?.focus()
+        } else if (event.key === 'End' && at >= 0) {
+          event.preventDefault()
+          links.at(-1)?.focus()
+        }
       }}
     >
       <Link to={link.to} aria-current={current(link)}>
@@ -50,11 +117,17 @@ function NavGroup({ link }: { link: NavLink }) {
         aria-expanded={open}
         aria-controls={id}
         aria-label={`${link.label} menu`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          if (open && pinned.current) hide()
+          else {
+            pinned.current = true
+            show()
+          }
+        }}
       >
         <ChevronDown aria-hidden size={16} />
       </button>
-      <ul id={id} className="nav-menu">
+      <ul ref={menu} id={id} className="nav-menu">
         {link.children!.map((child) => (
           <li key={child.to}>
             <Link to={child.to} aria-current={current(child)}>
@@ -64,6 +137,50 @@ function NavGroup({ link }: { link: NavLink }) {
         ))}
       </ul>
     </div>
+  )
+}
+
+/** One entry of the mobile menu: a link, and its pages as a list or an accordion. */
+function MobileItem({ link, close }: { link: NavLink; close: () => void }) {
+  const [expanded, setExpanded] = useState(false)
+  const current = useCurrent()
+  const id = `mobile-sub-${link.label.toLowerCase()}`
+  const sub = link.children && (
+    <ul id={id} className="site-mobile-sub" hidden={link.collapsible && !expanded}>
+      {link.children.map((child) => (
+        <li key={child.to}>
+          <Link to={child.to} aria-current={current(child)} onClick={close}>
+            {child.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+  return (
+    <li>
+      {link.collapsible ? (
+        <div className="mobile-row">
+          <Link to={link.to} aria-current={current(link)} onClick={close}>
+            {link.label}
+          </Link>
+          <button
+            type="button"
+            className="mobile-expand"
+            aria-expanded={expanded}
+            aria-controls={id}
+            aria-label={`${link.label} pages`}
+            onClick={() => setExpanded((value) => !value)}
+          >
+            <ChevronDown aria-hidden size={20} />
+          </button>
+        </div>
+      ) : (
+        <Link to={link.to} aria-current={current(link)} onClick={close}>
+          {link.label}
+        </Link>
+      )}
+      {sub}
+    </li>
   )
 }
 
@@ -168,26 +285,7 @@ export function SiteHeader() {
         <div className="container-page pb-10 pt-2">
           <ul>
             {[...primaryNav, contactLink].map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} aria-current={current(link)} onClick={() => setOpen(false)}>
-                  {link.label}
-                </Link>
-                {link.children && (
-                  <ul className="site-mobile-sub">
-                    {link.children.map((child) => (
-                      <li key={child.to}>
-                        <Link
-                          to={child.to}
-                          aria-current={current(child)}
-                          onClick={() => setOpen(false)}
-                        >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
+              <MobileItem key={link.to} link={link} close={() => setOpen(false)} />
             ))}
           </ul>
           <ThemeButton label className="mt-8" />

@@ -1,3 +1,5 @@
+import { isProduction } from '@/lib/env'
+
 /**
  * The founder. `experience` is the individual's professional history and must never be
  * presented as SG2 client work. No employer or client logos.
@@ -14,3 +16,6 @@ export interface Founder {
 
 // TODO(sg2): approved name, title, bio, experience wording and photo.
 export const founder = null as Founder | null
+
+/** The Leadership section renders in production only once the founder is approved. */
+export const showFounder = !!founder || !isProduction

@@ -8,23 +8,10 @@ import { DraftSlot } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { stages } from '@/content/delivery'
-import { founder } from '@/content/founder'
+import { founder, showFounder } from '@/content/founder'
 import { mission, people, vision } from '@/content/identity'
 import { company } from '@/content/site'
 import { teamMembers } from '@/content/team'
-import { isProduction } from '@/lib/env'
-
-const showFounder = !!founder || !isProduction
-
-const chapters = [
-  ['who', 'Who we are'],
-  ['vision', 'Vision'],
-  ['mission', 'Mission'],
-  ['why', 'Why SG2'],
-  ...(showFounder ? ([['founder', 'Leadership']] as const) : []),
-  ['people', 'Our people'],
-  ['delivery', 'How we deliver'],
-] as const
 
 export function AboutPage() {
   return (
@@ -36,21 +23,10 @@ export function AboutPage() {
             Technology should serve the organization. <span>Not the other way around.</span>
           </h1>
           <div className="about-open-foot">
-            <p className="t-lead">
+            <p className="t-lead max-w-3xl">
               SG2 Technologies is a technology solutions and software product company. Software.
               Data. Intelligence.
             </p>
-            <nav aria-label="On this page">
-              <ul className="about-index">
-                {chapters.map(([id, label]) => (
-                  <li key={id}>
-                    <a href={`#${id}`} className="footer-link">
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
         </div>
       </section>

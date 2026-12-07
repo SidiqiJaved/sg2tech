@@ -110,6 +110,30 @@
 .site-mobile-nav .site-mobile-sub {
   padding-left: 1rem;
 }
+.site-mobile-nav .site-mobile-sub[hidden] {
+  display: none;
+}
+.site-mobile-nav .mobile-row {
+  display: flex;
+  border-bottom: 1px solid var(--color-edge-dark);
+}
+.site-mobile-nav .mobile-row a {
+  flex: 1;
+  border-bottom: 0;
+}
+.mobile-expand {
+  display: grid;
+  width: 3.75rem;
+  place-items: center;
+  color: var(--color-on-dark-bright);
+  cursor: pointer;
+}
+.mobile-expand svg {
+  transition: rotate 0.2s;
+}
+.mobile-expand[aria-expanded='true'] svg {
+  rotate: 180deg;
+}
 .site-mobile-nav .site-mobile-sub a {
   min-height: 3rem;
   font-family: var(--font-sans);
