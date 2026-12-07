@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { ConnectedLayers } from '@/components/diagrams/ConnectedLayers'
 import { Converge } from '@/components/diagrams/Converge'
 import { HeroPanorama } from '@/components/diagrams/HeroPanorama'
-import { MotionToggle } from '@/components/diagrams/MotionToggle'
 import { PlatformGroups } from '@/components/sections/PlatformGroups'
 import { ProofSlot } from '@/components/sections/ProofSlot'
 import { SolutionList } from '@/components/sections/SolutionList'
@@ -42,9 +41,6 @@ export function HomePage() {
         </div>
         <div className="container-page hero-stage">
           <HeroPanorama />
-          <div className="hero-toggle">
-            <MotionToggle />
-          </div>
         </div>
       </section>
 

@@ -45,68 +45,30 @@
 }
 
 /* ---------- Logo band ---------- */
-/* The still row is the default, so every logo shows without JavaScript or under reduced motion. */
-.marquee {
+/* A still row: it never moves, so it needs no pause control. */
+.logo-band {
   --logo-scale: 0.7;
-  overflow: hidden;
   padding-block: 1.5rem 0.5rem;
 }
-.marquee-track {
-  display: flex;
-  justify-content: center;
-}
-.marquee-group {
+.logo-band ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
 }
-.marquee-group + .marquee-group,
-.marquee-item[data-extra='true'] {
-  display: none;
-}
-.marquee-item {
+.logo-band li {
   display: grid;
   width: calc(15rem * var(--logo-scale));
   height: 3rem;
   place-items: center;
 }
-.marquee-item img {
+.logo-band img {
   width: auto;
   max-width: none;
 }
 @media (min-width: 48rem) {
-  .marquee {
+  .logo-band {
     --logo-scale: 1;
-  }
-}
-/* Scrolling, once useDiagramMotion has taken over. */
-.marquee:is([data-state='waiting'], [data-state='live'], [data-state='paused']) {
-  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
-
-  .marquee-track {
-    width: max-content;
-    justify-content: flex-start;
-  }
-  .marquee-group {
-    flex: none;
-    flex-wrap: nowrap;
-    animation: marquee 64s linear infinite;
-    animation-play-state: paused;
-  }
-  .marquee-group + .marquee-group {
-    display: flex;
-  }
-  .marquee-item[data-extra='true'] {
-    display: grid;
-  }
-}
-.marquee[data-state='live'] .marquee-group {
-  animation-play-state: running;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
   }
 }
 

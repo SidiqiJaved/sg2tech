@@ -1,42 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react'
-
-/* One site-wide pause switch (WCAG 2.2.2), remembered per visitor. */
-const KEY = 'sg2-motion'
-const listeners = new Set<() => void>()
-let paused: boolean | undefined
-
-function read() {
-  if (paused === undefined) {
-    try {
-      paused = window.localStorage.getItem(KEY) === 'off'
-    } catch {
-      paused = false
-    }
-    if (paused) document.documentElement.dataset.motion = 'off'
-  }
-  return paused
-}
-
-export function setMotionPaused(next: boolean) {
-  paused = next
-  if (next) document.documentElement.dataset.motion = 'off'
-  else delete document.documentElement.dataset.motion
-  try {
-    window.localStorage.setItem(KEY, next ? 'off' : 'on')
-  } catch {
-    /* storage unavailable: the choice lasts for this visit */
-  }
-  listeners.forEach((listener) => listener())
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
-
-export function useMotionPaused() {
-  return useSyncExternalStore(subscribe, read, () => false)
-}
+import { useEffect, useRef } from 'react'
 
 /* Continuous motion waits until the page has loaded, so it never competes with first paint. */
 let settled: Promise<void> | undefined
@@ -50,13 +12,20 @@ export function pageSettled() {
 }
 
 /**
+ * Moving content that starts by itself must stop within 5 seconds (WCAG 2.2.2), so each diagram
+ * may run for this long in total, counted only while it is live. After that it rests, with its
+ * signals frozen in place, and stays at rest.
+ */
+const RUN_BUDGET_MS = 4500
+
+/**
  * Drives a diagram through `data-state`:
- * waiting (below the fold, unassembled) → live (in view) → paused (out of view or switched off).
- * Reduced motion renders `static`. Off-screen diagrams do no animation work.
+ * waiting (below the fold, unassembled) → live (in view, within its run budget) → paused
+ * (out of view or budget spent). Reduced motion renders `static`.
+ * Off-screen diagrams do no animation work.
  */
 export function useDiagramMotion<T extends HTMLElement>(onChange?: (live: boolean) => void) {
   const ref = useRef<T>(null)
-  const userPaused = useMotionPaused()
   const notify = useRef(onChange)
   notify.current = onChange
 
@@ -69,20 +38,38 @@ export function useDiagramMotion<T extends HTMLElement>(onChange?: (live: boolea
     let inView = false
     let ready = false
     let active = true
+    let remaining = RUN_BUDGET_MS
+    let liveSince = 0
+    let budgetTimer: number | undefined
+
+    const stopClock = () => {
+      if (!liveSince) return
+      remaining -= performance.now() - liveSince
+      liveSince = 0
+      window.clearTimeout(budgetTimer)
+    }
 
     const apply = () => {
       const state = reduce.matches
         ? 'static'
-        : userPaused
-          ? 'paused'
-          : inView
-            ? ready
-              ? 'live'
-              : 'paused'
-            : root.dataset.state === 'waiting' ||
-                (!root.dataset.state && root.getBoundingClientRect().top > window.innerHeight * 0.9)
-              ? 'waiting'
-              : 'paused'
+        : inView
+          ? ready && remaining > 0
+            ? 'live'
+            : 'paused'
+          : root.dataset.state === 'waiting' ||
+              (!root.dataset.state && root.getBoundingClientRect().top > window.innerHeight * 0.9)
+            ? 'waiting'
+            : 'paused'
+      if (state === 'live') {
+        if (!liveSince) {
+          liveSince = performance.now()
+          budgetTimer = window.setTimeout(() => {
+            stopClock()
+            remaining = 0
+            if (active) apply()
+          }, remaining)
+        }
+      } else stopClock()
       root.dataset.state = state
       root.querySelectorAll('svg').forEach((svg) => {
         if (state === 'live' && wide.matches) svg.unpauseAnimations?.()
@@ -108,11 +95,12 @@ export function useDiagramMotion<T extends HTMLElement>(onChange?: (live: boolea
     })
     return () => {
       active = false
+      stopClock()
       observer.disconnect()
       reduce.removeEventListener('change', apply)
       wide.removeEventListener('change', apply)
     }
-  }, [userPaused])
+  }, [])
 
   return ref
 }

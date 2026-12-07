@@ -92,7 +92,9 @@ which sets `data-state`: `waiting` (not yet seen) → `live` → `paused`, or `s
 - **Text is never hidden or animated in on scroll.** Diagrams may assemble; labels stay readable.
 - Content is complete without JavaScript, in prerendered HTML and under reduced motion.
 - Continuous motion starts only after the page has loaded and only while in view.
-- One site-wide pause control (WCAG 2.2.2), remembered in `localStorage` (`sg2-motion`).
+- No pause button. Anything that starts by itself stops within 5 seconds (WCAG 2.2.2): each
+  diagram has a 4.5 s run budget, counted while it is live, then rests with signals frozen.
+  Entrances are one-shot (under 3 s). Everything else moves only on user action.
 - Narrow screens (below 64rem) have no travelling signals or shimmer. "Connected by design"
   becomes stacked cards there.
 - Smooth scrolling is limited to `html:focus-within`.
@@ -100,8 +102,7 @@ which sets `data-state`: `waiting` (not yet seen) → `live` → `paused`, or `s
 ## Platforms
 
 `src/content/platforms.ts` holds two groups. "Integrations delivered by SG2" (Uber Eats,
-DoorDash, Grubhub, Clover) is a scrolling logo band with a pause control; it is a still row without
-JavaScript or under reduced motion. "Platforms our team works in" is typeset, without logos. Only
+DoorDash, Grubhub, Clover) is a still logo row (it does not move). "Platforms our team works in" is typeset, without logos. Only
 confirmed integrations go in the first group. Never describe a company as a partner, customer or
 certifying body, and keep the trademark note.
 

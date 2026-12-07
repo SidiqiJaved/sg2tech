@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { Logo } from './Logo'
-import { MotionToggle } from '@/components/diagrams/MotionToggle'
 import { company, contact, footerGroups } from '@/content/site'
 
 const legal = [
@@ -63,7 +62,6 @@ export function SiteFooter() {
                 {label}
               </Link>
             ))}
-            <MotionToggle />
           </nav>
         </div>
       </div>

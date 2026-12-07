@@ -252,10 +252,6 @@
 .hero-stage {
   padding-block: 1.25rem 0.25rem;
 }
-/* The hero pause control floats beside the picture; narrow screens use the one just below. */
-.hero-toggle {
-  display: none;
-}
 .dg-caption.hero-caption {
   display: none;
 }
@@ -263,12 +259,6 @@
   .hero-stage {
     position: relative;
     padding-bottom: 1.25rem;
-  }
-  .hero-toggle {
-    display: block;
-    position: absolute;
-    top: 0.5rem;
-    right: var(--gutter);
   }
   .dg-caption.hero-caption {
     display: flex;

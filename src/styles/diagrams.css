@@ -228,7 +228,7 @@
 }
 
 /* Travelling signals and shimmer repaint on every frame, which is too much to ask of a phone.
-   Narrow screens keep the entrances and the platform marquee, then the diagrams rest. */
+   Narrow screens keep the entrances, then the diagrams rest. */
 @media (max-width: 63.99rem) {
   .dg-signal {
     display: none;

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { layers } from '@/content/layers'
 import { cn } from '@/lib/cn'
 import { useDiagramMotion } from './motion'
-import { MotionToggle } from './MotionToggle'
 import { Signal } from './Signal'
 
 /** Information descends from integration to intelligence, one layer relying on the last. */
@@ -95,7 +94,6 @@ export function ConnectedLayers() {
               </li>
             ))}
           </ol>
-          <MotionToggle className="mt-3" />
         </div>
       </div>
     </>
