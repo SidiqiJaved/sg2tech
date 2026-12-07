@@ -24,54 +24,98 @@
   font-size: clamp(1.875rem, 1.2rem + 2.2vw, 3rem);
 }
 
-/* ---------- Platforms: two still columns ---------- */
+/* ---------- Platforms: two slow rows ---------- */
+.platform-groups {
+  position: relative;
+}
 .platform-group {
   padding-top: 1.5rem;
 }
-.platform-names {
-  display: grid;
-  margin-top: 0.75rem;
-}
-.platform-names li {
-  padding-block: 0.875rem;
-  border-bottom: 1px solid var(--color-edge);
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-}
-@media (min-width: 48rem) {
-  .platform-names {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 2.5rem;
-  }
-}
-
-/* ---------- Logo band ---------- */
-/* A still row: it never moves, so it needs no pause control. */
-.logo-band {
-  --logo-scale: 0.7;
-  padding-block: 1.5rem 0.5rem;
-}
-.logo-band ul {
-  display: flex;
-  flex-wrap: wrap;
+.marquee-pause {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-fg-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
-.logo-band li {
+.marquee-pause:hover {
+  color: var(--color-fg);
+}
+.marquee {
+  --logo-scale: 0.7;
+  container-type: inline-size;
+  overflow: hidden;
+  padding-block: 1.25rem 0.5rem;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-run 40s linear infinite;
+}
+.marquee[data-reverse] .marquee-track {
+  animation-direction: reverse;
+  animation-duration: 55s;
+}
+.platform-groups[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+.marquee ul {
+  display: flex;
+  min-width: 100cqw;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+}
+.marquee li {
   display: grid;
-  width: calc(15rem * var(--logo-scale));
-  height: 3rem;
+  height: 3.5rem;
+  min-width: calc(15rem * var(--logo-scale));
+  padding-inline: 1.5rem;
   place-items: center;
 }
-.logo-band img {
+.marquee img {
   width: auto;
   max-width: none;
 }
+.marquee-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+@keyframes marquee-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
 @media (min-width: 48rem) {
-  .logo-band {
+  .marquee {
     --logo-scale: 1;
+  }
+  .marquee li {
+    min-width: 15rem;
+  }
+}
+/* Reduced motion: one still, wrapped row; the repeated copy is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+  }
+  .marquee-track {
+    width: auto;
+    animation: none;
+  }
+  .marquee ul[aria-hidden='true'],
+  .marquee-pause {
+    display: none;
+  }
+  .marquee ul {
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 

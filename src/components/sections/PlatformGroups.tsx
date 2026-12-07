@@ -1,24 +1,37 @@
+import { useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import { teamPlatforms } from '@/content/platforms'
 import { LogoBand } from './LogoBand'
+import { Marquee } from './Marquee'
 
-/** Delivered integrations as a logo band, then the platforms the team works in as typeset names. */
+/** Delivered integrations, then the platforms the team works in, as two slow rows with one pause. */
 export function PlatformGroups() {
+  const [paused, setPaused] = useState(false)
   return (
-    <>
+    <div className="platform-groups" data-paused={paused || undefined}>
+      <button
+        type="button"
+        className="marquee-pause"
+        aria-pressed={paused}
+        onClick={() => setPaused((p) => !p)}
+      >
+        {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        <span>{paused ? 'Play' : 'Pause'} movement</span>
+      </button>
       <div className="platform-group rule-tick">
         <h3 className="t-label text-accent-text">Integrations delivered by SG2</h3>
         <LogoBand />
       </div>
       <div className="platform-group rule-tick mt-8">
-        <h3 id="platforms-team" className="t-label text-accent-text">
-          Platforms our team works in
-        </h3>
-        <ul aria-labelledby="platforms-team" className="platform-names">
+        <h3 className="t-label text-accent-text">Platforms our team works in</h3>
+        <Marquee label="Platforms our team works in" reverse>
           {teamPlatforms.map((name) => (
-            <li key={name}>{name}</li>
+            <li key={name} className="marquee-name">
+              {name}
+            </li>
           ))}
-        </ul>
+        </Marquee>
       </div>
-    </>
+    </div>
   )
 }
