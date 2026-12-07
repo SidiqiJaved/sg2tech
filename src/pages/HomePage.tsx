@@ -8,7 +8,7 @@ import { ProofSlot } from '@/components/sections/ProofSlot'
 import { SolutionList } from '@/components/sections/SolutionList'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { ProductShot } from '@/components/ui/ProductShot'
+import { ProductDemo } from '@/components/ui/ProductDemo'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { demoLink, modules, product } from '@/content/product'
@@ -92,7 +92,7 @@ export function HomePage() {
               </Link>
             </div>
           </div>
-          <ProductShot name="overview" sizes="(min-width: 64rem) 560px, 100vw" />
+          <ProductDemo name="overview" />
         </div>
       </Section>
 

@@ -14,45 +14,9 @@ export const product = {
   audience: 'For franchise organizations, restaurant groups and multi-location businesses.',
 } as const
 
-/** Keys of the screenshot originals in product-originals/. */
-export type ShotKey =
+/** Keys of the interactive sample screens. */
+export type DemoKey =
   'overview' | 'financial-analytics' | 'purchases' | 'inspections' | 'team-and-hours'
-
-export interface Shot {
-  key: ShotKey
-  /** What the screen shows, for people who cannot see it. */
-  alt: string
-  /** Shown when no original exists yet. */
-  missing: string
-}
-
-export const shots: Record<ShotKey, Shot> = {
-  overview: {
-    key: 'overview',
-    alt: 'Business overview for a sample restaurant group with 22 locations. Four panels show recorded sales and orders, recorded purchases, completed inspections, and recorded and approved hours. A list below shows items that need attention.',
-    missing: 'Business overview screenshot to be supplied',
-  },
-  'financial-analytics': {
-    key: 'financial-analytics',
-    alt: 'Financial overview with filters for location, vendor and date range, and figures for recorded sales, recorded orders and sales per recorded order, each compared with the same dates last year.',
-    missing: 'Financial Analytics screenshot to be supplied',
-  },
-  purchases: {
-    key: 'purchases',
-    alt: 'Purchases overview with recorded purchases, the number of purchases and purchases without a receipt, then counts awaiting approval, ready to pay, payments recorded and rejected, and totals by category, supplier and location.',
-    missing: 'Purchases screenshot to be supplied',
-  },
-  inspections: {
-    key: 'inspections',
-    alt: 'Inspections screen.',
-    missing: 'Inspections screenshot to be supplied',
-  },
-  'team-and-hours': {
-    key: 'team-and-hours',
-    alt: 'Team and hours screen.',
-    missing: 'Team & Hours screenshot to be supplied',
-  },
-}
 
 export interface ProductModule {
   slug: 'financial-analytics' | 'purchases' | 'inspections' | 'team-and-hours'
@@ -61,7 +25,7 @@ export interface ProductModule {
   capabilities: string[]
   /** An honest limit, shown under the list. */
   note: string
-  shot: ShotKey
+  demo: DemoKey
 }
 
 /** Financial Analytics leads: it is the deepest module and answers the franchisor's first question. */
@@ -78,7 +42,7 @@ export const modules: ProductModule[] = [
       'Royalty invoices as PDF files',
     ],
     note: 'Figures are recorded sales, not profit.',
-    shot: 'financial-analytics',
+    demo: 'financial-analytics',
   },
   {
     slug: 'purchases',
@@ -92,7 +56,7 @@ export const modules: ProductModule[] = [
       'CSV export',
     ],
     note: 'Payments are recorded, not made. No money moves through the platform.',
-    shot: 'purchases',
+    demo: 'purchases',
   },
   {
     slug: 'inspections',
@@ -105,7 +69,7 @@ export const modules: ProductModule[] = [
       'History, with each completed inspection keeping the checklist it used',
     ],
     note: 'Results are internal records, not official inspections.',
-    shot: 'inspections',
+    demo: 'inspections',
   },
   {
     slug: 'team-and-hours',
@@ -118,7 +82,7 @@ export const modules: ProductModule[] = [
       'Recorded and approved hours on the business overview',
     ],
     note: 'Hours are recorded, not paid. This is not payroll.',
-    shot: 'team-and-hours',
+    demo: 'team-and-hours',
   },
 ]
 

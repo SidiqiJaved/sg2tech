@@ -2,7 +2,7 @@ import { PlatformDiagram } from '@/components/diagrams/PlatformDiagram'
 import { ModuleExplorer } from '@/components/sections/ModuleExplorer'
 import { PageIntro } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
-import { ProductShot } from '@/components/ui/ProductShot'
+import { ProductDemo } from '@/components/ui/ProductDemo'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { demoLink, platformPoints, product } from '@/content/product'
@@ -35,7 +35,7 @@ export function ProductPage() {
           lead="The business overview brings each module’s key figures and what needs attention onto one page."
         />
         <div className="mt-10">
-          <ProductShot name="overview" priority />
+          <ProductDemo name="overview" />
         </div>
         <ul className="mt-8 grid gap-3 md:grid-cols-3 md:gap-8">
           {platformPoints.map((point) => (

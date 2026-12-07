@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
-import { ProductShot } from '@/components/ui/ProductShot'
+import { ProductDemo } from '@/components/ui/ProductDemo'
 import { demoLink, modules } from '@/content/product'
 
 const names = new Map<string, string>(modules.map((m) => [m.slug, m.name]))
@@ -67,10 +67,7 @@ export function ModuleExplorer() {
                     <ArrowRight size={17} aria-hidden="true" />
                   </a>
                 </div>
-                <ProductShot
-                  name={m.shot}
-                  sizes="(min-width: 1100px) 520px, (min-width: 64rem) 45vw, 100vw"
-                />
+                <ProductDemo name={m.demo} />
               </div>
             </details>
             <label className="explorer-choose">
