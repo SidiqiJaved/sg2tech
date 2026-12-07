@@ -76,7 +76,7 @@ side lockup) are in `docs/brand/` and are not used anywhere.
 - Hairline rules with a short orange tick instead of boxed cards.
 - Asymmetric splits and typographic rows instead of repeating card grids.
 - No stock photography, generated portraits, gradients as decoration, testimonials or statistics.
-- Container `78rem`; section rhythm `--section-y`; control radius `0.375rem`.
+- Container: `--container` 75rem of content plus `--gutter` side padding (about 1280 px outer); reading width `--measure` 70ch; body text 16 / 17 / 18 px at phone / 768 px / 1440 px; section rhythm `--section-y`; control radius `0.375rem`.
 
 Styles are split by purpose: `index.css` (tokens, type, base), `site.css` (layout, header,
 page components), `diagrams.css` (diagram language and motion), `narrative.css` (homepage and
