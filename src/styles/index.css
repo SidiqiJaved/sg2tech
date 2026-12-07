@@ -16,7 +16,7 @@
 :root {
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   /* Content width of the shared container, excluding the side padding. */
-  --container: 75rem;
+  --container: 90rem;
   /* Reading width for running text: about 65 to 75 characters a line. */
   --measure: 70ch;
   /* Heading width: matches the text measure beneath it. */
@@ -52,6 +52,16 @@ body {
 @media (min-width: 90rem) {
   body {
     font-size: 1.125rem;
+  }
+}
+/* From 1600px wide the whole rem scale grows 12.5%: type, spacing, the data-flow and every
+   rem-sized diagram follow, and the container keeps the same share of the screen. */
+@media (min-width: 100rem) {
+  html {
+    font-size: 112.5%;
+  }
+  :root {
+    --container: 80rem;
   }
 }
 ::selection {
