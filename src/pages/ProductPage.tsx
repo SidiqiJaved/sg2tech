@@ -1,6 +1,6 @@
 import { DataFlow } from '@/components/diagrams/DataFlow'
 import { FinancialMock } from '@/components/sections/FinancialMock'
-import { LogoRow } from '@/components/sections/LogoRow'
+import { LogoMarquee } from '@/components/sections/LogoMarquee'
 import { ModuleExplorer } from '@/components/sections/ModuleExplorer'
 import { ClientsRow } from '@/components/sections/PlatformGroups'
 import { PageIntro } from '@/components/ui/Blocks'
@@ -36,7 +36,7 @@ export function ProductPage() {
           <p id="works-with-text" className="t-lead">
             Works with Uber Eats, DoorDash, Grubhub and Clover (POS and kiosks).
           </p>
-          <LogoRow items={integrations} labelledBy="works-with-text" />
+          <LogoMarquee items={integrations} labelledBy="works-with-text" />
         </div>
         <ClientsRow as="p" className="mt-8" />
       </Section>

@@ -62,6 +62,38 @@
   }
 }
 
+/* ---------- Logo marquee (product page "Works with") ---------- */
+.logo-marquee {
+  overflow: hidden;
+}
+.logo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: logo-marquee 40s linear infinite;
+}
+.logo-marquee .logo-row {
+  flex-wrap: nowrap;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+.logo-marquee:hover .logo-marquee-track,
+.logo-marquee:focus-within .logo-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+  .logo-marquee-track > [aria-hidden='true'] {
+    display: none;
+  }
+}
+
 /* ---------- Industries on the homepage ---------- */
 .sector-index {
   display: grid;
