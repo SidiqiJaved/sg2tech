@@ -16,8 +16,8 @@ export function TeamStrip() {
                   className="team-photo"
                   src={photo}
                   alt={`Portrait of ${member.name}, ${member.title} at SG2 Technologies`}
-                  width={480}
-                  height={480}
+                  width={640}
+                  height={640}
                   loading="lazy"
                 />
               )}
