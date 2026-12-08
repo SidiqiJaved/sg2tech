@@ -1,7 +1,9 @@
+import { clients } from '@/content/clients'
 import { teamPlatforms } from '@/content/platforms'
 import { LogoBand } from './LogoBand'
+import { LogoRow } from './LogoRow'
 
-/** Delivered integrations and the platforms the team works in, both as still rows of logos. */
+/** Delivered integrations, the platforms the team works in and the businesses that use the software. */
 export function PlatformGroups() {
   return (
     <>
@@ -13,20 +15,22 @@ export function PlatformGroups() {
         <h3 id="platforms-team" className="t-label text-accent-text">
           Platforms our team works in
         </h3>
-        <ul aria-labelledby="platforms-team" className="logo-row">
-          {teamPlatforms.map(({ name, logo, ratio, height }) => (
-            <li key={name}>
-              <img
-                src={logo}
-                alt={name}
-                width={Math.round(height * ratio)}
-                height={height}
-                style={{ height: `calc(${height}px * var(--logo-scale))` }}
-              />
-            </li>
-          ))}
-        </ul>
+        <LogoRow items={teamPlatforms} labelledBy="platforms-team" />
       </div>
+      <ClientsRow className="mt-8" />
     </>
+  )
+}
+
+/** "Trusted by": built from one list in content/clients.ts. Renders nothing if the list is empty. */
+export function ClientsRow({ className }: { className?: string }) {
+  if (!clients.length) return null
+  return (
+    <div className={`platform-group rule-tick ${className ?? ''}`}>
+      <h3 id="clients-heading" className="t-label text-accent-text">
+        Trusted by
+      </h3>
+      <LogoRow items={clients} labelledBy="clients-heading" />
+    </div>
   )
 }

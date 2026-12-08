@@ -7,7 +7,6 @@ import { DraftSlot } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { documents, stages } from '@/content/delivery'
-import { founder } from '@/content/founder'
 import { caseStudy, useCases } from '@/content/work'
 import { isProduction } from '@/lib/env'
 
@@ -16,8 +15,8 @@ export function WorkPage() {
     <>
       <PageIntro
         eyebrow="Work"
-        title="Software built around the work you do."
-        lead="What we have delivered, what we make and what we can engineer, kept clearly apart. Then how we go about it."
+        title="What we build and how we build it."
+        lead="Our software, the problems we take on, and how we deliver."
       />
 
       {(caseStudy || !isProduction) && (
@@ -64,13 +63,13 @@ export function WorkPage() {
       <Section id="use-cases">
         <SectionHeader
           eyebrow="Examples"
-          title="Problems we solve."
-          lead="Situations where integration, application, automation and analytics work makes a difference. These are illustrative scenarios, not client case studies."
+          title="Typical problems we solve."
+          lead="Situations where integration, application, automation and analytics work makes a difference."
         />
         <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
           {useCases.map(([kind, title, detail]) => (
             <li key={title} className="rule-tick py-7">
-              <p className="t-label text-[0.75rem] text-accent-text">Illustrative · {kind}</p>
+              <p className="t-label text-[0.75rem] text-accent-text">{kind}</p>
               <h3 className="t-h3 mt-2">{title}</h3>
               <p className="t-body mt-2 text-[0.95rem]">{detail}</p>
             </li>
@@ -139,18 +138,13 @@ export function WorkPage() {
               After release, we improve the software based on how people actually use it, making
               everyday workflows clearer and more effective.
             </p>
-            {(founder || !isProduction) && (
-              <Link to="/about/#founder" className="arrow-link">
-                Founder and team professional experience{' '}
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </Link>
-            )}
           </div>
         </div>
       </Section>
 
       <CtaBand
         title="Have a software project to discuss?"
+        lead="Tell us what the software needs to do and who will use it."
         primary={{ label: 'Start a conversation', to: '/contact/?inquiry=custom' }}
       />
     </>

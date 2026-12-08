@@ -1,21 +1,8 @@
-/** Who SG2 is: vision, mission, principles and values. One source for every page. */
-
-export const vision = {
-  statement: 'A world where complex business challenges are no longer barriers to progress.',
-  narrative:
-    'We envision a world where organizations of all sizes can benefit from connected software, meaningful data and intelligent systems to operate with greater clarity, efficiency and confidence.',
-} as const
-
-export const mission = {
-  statement: 'To engineer technology that makes complexity manageable and intelligence accessible.',
-  narrative:
-    'Our mission is to understand real business challenges and engineer connected technology solutions that simplify operations, improve decisions and create lasting business value.',
-  belief: 'Technology should serve the organization, not the organization serve the technology.',
-} as const
+/** Who SG2 is: what we believe and the five principles. One source for every page. */
 
 /**
- * Why SG2. `belief` is the principle (homepage). `practice` is what a client
- * experiences because of it (About page), so the two pages never repeat each other.
+ * The five principles, shown on the About page. `practice` is what a client experiences because of
+ * each one. `belief` is the principle's statement and is not shown.
  */
 export const principles = [
   {
@@ -38,7 +25,7 @@ export const principles = [
   },
   {
     id: 'purpose',
-    name: 'Engineering with Purpose',
+    name: 'Every feature earns its place',
     belief:
       'Every system, integration and capability should contribute to a meaningful business outcome: a problem solved, complexity removed, value you can measure.',
     practice:
@@ -56,7 +43,7 @@ export const principles = [
   },
   {
     id: 'long-term',
-    name: 'Long-Term Thinking',
+    name: 'We plan for whoever runs it next',
     belief:
       'Lasting value continues beyond the initial implementation. Meaningful technology relationships should evolve alongside the organizations they serve.',
     practice:
@@ -67,10 +54,40 @@ export const principles = [
 
 export type PrincipleId = (typeof principles)[number]['id']
 
-export const people = {
-  headline: 'Different perspectives. One purpose.',
-  description: [
-    'We bring together people across engineering, product, design and business who share a belief that meaningful technology begins with understanding real problems.',
-    'Our strength comes from combining different perspectives, challenging assumptions and working together to engineer better solutions.',
+/** The About page's single belief statement. */
+export const believe = {
+  statement: 'Every organization should be able to see how it is really running, and act on it.',
+  body: 'We build the software, data and AI that make that possible, starting with the problem in front of us.',
+} as const
+
+/** The "Why SG2" short version on the homepage. */
+export const whyShort = {
+  heading: 'Enterprise expertise. Without enterprise barriers.',
+  body: 'Large organizations can afford sophisticated technology and deep expertise. Most growing businesses cannot. We do not think the size of an organization should decide the quality of its technology. SG2 brings the engineering discipline of large, complex organizations to growing businesses, at a scale and pace that fits them.',
+  points: [
+    [
+      'We build and run our own software.',
+      'SG2 Franchise Management is live with multi-location businesses, so we engineer for the long run, not for handover day.',
+    ],
+    ['Integrations already in place.', 'Uber Eats, DoorDash, Grubhub and Clover (POS and kiosks).'],
+    [
+      'Everything is documented.',
+      'Requirements, decisions, tests and deployment, so your team can maintain what we build.',
+    ],
+    [
+      'We tell you when something is not worth building.',
+      'If a requirement will cost more than it returns, we say so.',
+    ],
+  ],
+  closing: 'The ambition is yours. The technology should never hold it back.',
+} as const
+
+/** The About page "Why SG2" opening, before the five principles. */
+export const whyAbout = {
+  heading: 'Enterprise expertise. Without enterprise barriers.',
+  paragraphs: [
+    'Our team has spent years building technology inside large, complex organizations, where connected systems, trusted data and well-engineered software are simply how work gets done. We have seen what that makes possible: faster decisions, fewer manual hours, and problems caught before they grow.',
+    'Most growing businesses never get that. The firms that deliver it are built for large enterprises, with the budgets, timelines and overhead to match. So growing companies, restaurant groups and franchise organizations end up running on spreadsheets and disconnected tools. Not because their problems are simpler, but because the right help was built for someone else.',
+    'SG2 exists to close that gap. We bring the same engineering discipline, data practices and thoughtful use of AI to organizations that are still growing, shaped to their size, their pace and the results they need.',
   ],
 } as const

@@ -199,6 +199,31 @@
   fill: var(--color-accent);
   stroke: var(--color-accent);
 }
+/* Connected by design: the four-step flow of one customer request. */
+.flow-step .dg-module {
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+.flow-step.is-active .dg-module {
+  fill: var(--color-panel-accent);
+  stroke: var(--color-accent);
+}
+.flow-step-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--color-on-dark);
+}
+.flow-step.is-active .flow-step-num {
+  fill: var(--color-on-accent);
+}
+.flow-step-label {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--color-on-dark);
+}
 .layer-list button {
   display: grid;
   width: 100%;

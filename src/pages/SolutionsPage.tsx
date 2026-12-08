@@ -25,7 +25,7 @@ export function SolutionsPage() {
           </Link>
         </div>
       </Section>
-      <CtaBand />
+      <CtaBand lead="Tell us what is slow, unclear or unreliable. A few sentences is enough." />
     </>
   )
 }

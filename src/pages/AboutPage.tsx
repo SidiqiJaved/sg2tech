@@ -1,17 +1,13 @@
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
-import { Horizon } from '@/components/diagrams/Horizon'
-import { PeopleDirectory } from '@/components/sections/PeopleDirectory'
+import { TeamGrid } from '@/components/sections/TeamGrid'
 import { WhySg2 } from '@/components/sections/WhySg2'
 import { CtaBand } from '@/components/ui/Blocks'
-import { DraftSlot } from '@/components/ui/Placeholder'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { stages } from '@/content/delivery'
-import { founder, showFounder } from '@/content/founder'
-import { mission, people, vision } from '@/content/identity'
-import { company } from '@/content/site'
-import { teamMembers } from '@/content/team'
+import { believe, whyAbout } from '@/content/identity'
+import { product } from '@/content/product'
 
 /** The two-column pattern of "Who we are": heading left, text right. */
 const split = 'grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20'
@@ -27,8 +23,8 @@ export function AboutPage() {
           </h1>
           <div className="about-open-foot">
             <p className="t-lead max-w-3xl">
-              SG2 Technologies is a technology solutions and software product company. Software.
-              Data. Intelligence.
+              SG2 Technologies builds software, data platforms and AI for organizations with complex
+              operations, and makes its own software products.
             </p>
           </div>
         </div>
@@ -45,107 +41,46 @@ export function AboutPage() {
             </p>
             <p className="t-body">
               We help organizations in any industry modernize what has aged, connect what is
-              separate and build what is missing. We also make our own software, including SG2
-              Franchise Management Solutions.
+              separate and build what is missing. We also make our own software, including{' '}
+              {product.name}.
             </p>
-            <div className="rule-tick pt-6">
-              <h3 className="t-label text-accent-text">Our purpose</h3>
-              <p className="t-h3 mt-4">{company.purpose}</p>
-            </div>
           </div>
         </div>
       </Section>
 
-      <Section id="vision" tone="ink" labelledBy="vision-title">
+      <Section id="believe" tone="ink" labelledBy="believe-title">
         <div className={split}>
           <div>
-            <p className="t-label mb-6 text-accent-lift">Our vision</p>
-            <h2 id="vision-title" className="statement statement-split">
-              {vision.statement}
+            <p className="t-label mb-6 text-accent-lift">What we believe</p>
+            <h2 id="believe-title" className="statement statement-split">
+              {believe.statement}
             </h2>
           </div>
-          <p className="t-lead">{vision.narrative}</p>
-        </div>
-        <Horizon />
-      </Section>
-
-      <Section id="mission" tone="soft" labelledBy="mission-title">
-        <div className={split}>
-          <div>
-            <p className="t-label mb-6 text-accent-text">Our mission</p>
-            <h2 id="mission-title" className="statement statement-split">
-              {mission.statement}
-            </h2>
-          </div>
-          <p className="t-lead">{mission.narrative}</p>
+          <p className="t-lead">{believe.body}</p>
         </div>
       </Section>
 
       <Section id="why">
-        <WhySg2 header={<SectionHeader eyebrow="Why SG2" title="A different starting point." />} />
-      </Section>
-
-      {showFounder && (
-        <Section id="founder" tone="soft">
-          <div className={split}>
-            <SectionHeader eyebrow="Founder and leadership" title="Who leads SG2." />
-            <div>
-              {founder ? (
-                <div className="grid gap-10 sm:grid-cols-[12rem_1fr] sm:gap-10">
-                  {founder.photo && (
-                    <img
-                      className="person-photo"
-                      src={founder.photo}
-                      alt={`Portrait of ${founder.name}`}
-                      width={640}
-                      height={800}
-                      loading="lazy"
-                    />
-                  )}
-                  <div>
-                    <h3 className="t-h3">{founder.name}</h3>
-                    <p className="t-label mt-2 text-accent-text">{founder.title}</p>
-                    <p className="t-body mt-4">{founder.bio}</p>
-                    <h4 className="t-label mt-8 text-fg-soft">Professional experience</h4>
-                    <ul className="t-body mt-2">
-                      {founder.experience.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <p className="t-caption mt-3">
-                      Individual professional experience, not SG2 client engagements.
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <DraftSlot label="Founder: name, title, bio, experience and photo" />
-              )}
-            </div>
-          </div>
-        </Section>
-      )}
-
-      <Section id="people" labelledBy="people-title">
-        <div className={split}>
-          <div>
-            <p className="t-label mb-5 text-accent-text">Our people</p>
-            <h2 id="people-title" className="t-h1">
-              {people.headline}
-            </h2>
-          </div>
-          <div className="t-lead space-y-4">
-            {people.description.map((paragraph) => (
+        <div className={`${split} mb-16`}>
+          <SectionHeader eyebrow="Why SG2" title={whyAbout.heading} />
+          <div className="t-lead space-y-6">
+            {whyAbout.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
-        <PeopleDirectory />
-        {teamMembers.length === 0 && (
-          <DraftSlot className="mt-10" label="Team profiles: names, titles, bios and photos" />
-        )}
+        <WhySg2 />
       </Section>
 
-      <Section id="delivery" tone="soft">
+      <Section id="people" tone="soft" labelledBy="people-title">
+        <SectionHeader
+          eyebrow="Our people"
+          title={<span id="people-title">The people you will work with.</span>}
+        />
+        <TeamGrid />
+      </Section>
+
+      <Section id="delivery">
         <div className={split}>
           <SectionHeader eyebrow="How we deliver" title="Four stages, in the open." />
           <div>
@@ -164,7 +99,7 @@ export function AboutPage() {
         </div>
       </Section>
 
-      <CtaBand />
+      <CtaBand lead="Tell us what is not working. A few sentences is enough." />
     </>
   )
 }

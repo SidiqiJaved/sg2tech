@@ -19,20 +19,18 @@ export interface Integration {
   logo: string
   /** viewBox width divided by height */
   ratio: number
-  /** Rendered height in pixels, tuned so the wordmarks look optically equal. */
-  height: number
 }
 
 export const integrations: Integration[] = [
-  { name: 'Uber Eats', logo: ubereats, ratio: 1052 / 170, height: 27 },
-  { name: 'DoorDash', logo: doordash, ratio: 154 / 18, height: 20 },
-  { name: 'Grubhub', logo: grubhub, ratio: 371 / 78, height: 30 },
-  { name: 'Clover', logo: clover, ratio: 164 / 40, height: 38 },
+  { name: 'Uber Eats', logo: ubereats, ratio: 1052 / 170 },
+  { name: 'DoorDash', logo: doordash, ratio: 154 / 18 },
+  { name: 'Grubhub', logo: grubhub, ratio: 371 / 78 },
+  { name: 'Clover', logo: clover, ratio: 164 / 40 },
 ]
 
 /** Logos supplied by the owner. */
 export const teamPlatforms: Integration[] = [
-  { name: 'Salesforce', logo: salesforce, ratio: 700 / 490, height: 76 },
-  { name: 'Microsoft Power BI', logo: powerbi, ratio: 321 / 375, height: 84 },
-  { name: 'Tableau', logo: tableau, ratio: 726 / 187, height: 46 },
+  { name: 'Salesforce', logo: salesforce, ratio: 700 / 490 },
+  { name: 'Microsoft Power BI', logo: powerbi, ratio: 321 / 375 },
+  { name: 'Tableau', logo: tableau, ratio: 726 / 187 },
 ]

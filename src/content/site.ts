@@ -1,5 +1,4 @@
 /** Company-wide facts and navigation. Only verified facts belong here. */
-import { showFounder } from './founder'
 import { offerings } from './offerings'
 import { product as productInfo } from './product'
 
@@ -12,8 +11,6 @@ export const company = {
   positioning: 'Engineering clarity from complexity.',
   connected:
     'A system is only as useful as the connections inside it. We design software, data and intelligence to work as one.',
-  purpose:
-    'We believe thoughtfully engineered technology should help organizations operate with greater clarity, efficiency and intelligence.',
   year: new Date().getFullYear(),
 } as const
 
@@ -42,11 +39,8 @@ const product: NavLink = { label: productInfo.name, to: productInfo.path }
 const companyLinks: NavLink[] = [
   { label: 'About SG2', to: '/about/' },
   { label: 'Who we are', to: '/about/#who' },
-  { label: 'Vision', to: '/about/#vision' },
-  { label: 'Mission', to: '/about/#mission' },
+  { label: 'What we believe', to: '/about/#believe' },
   { label: 'Why SG2', to: '/about/#why' },
-  // The section is hidden in production until the founder is approved, so its link is too.
-  ...(showFounder ? [{ label: 'Leadership', to: '/about/#founder' }] : []),
   { label: 'Our people', to: '/about/#people' },
   { label: 'How we deliver', to: '/about/#delivery' },
 ]

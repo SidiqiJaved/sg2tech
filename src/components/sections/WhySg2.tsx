@@ -31,14 +31,13 @@ export function WhySg2({ header }: { header?: ReactNode }) {
         </div>
       </div>
       <ol ref={list}>
-        {principles.map(({ id, name, belief, practice }, i) => (
+        {principles.map(({ id, name, practice }, i) => (
           <li key={id} data-index={i} data-active={i === active} className="why-item">
             <p className="t-label text-accent-text" aria-hidden="true">
               0{i + 1}
             </p>
             <h3 className="why-name">{name}</h3>
-            <p className="t-lead mt-4 max-w-xl">{belief}</p>
-            <p className="t-body mt-3 max-w-xl">{practice}</p>
+            <p className="t-lead mt-4 max-w-xl">{practice}</p>
             <PrincipleDiagram active={i} className="why-inline" />
           </li>
         ))}

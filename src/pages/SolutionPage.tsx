@@ -73,7 +73,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
       </Section>
 
       <Section tone="ink" id="applies">
-        <SectionHeader eyebrow="How it comes together" title="Software. Data. Intelligence." />
+        <SectionHeader eyebrow="How it comes together" title={item.togetherTitle} />
         <dl className="columns-3 mt-12">
           {(
             [
@@ -92,11 +92,10 @@ export function SolutionPage({ id }: { id: OfferingId }) {
 
       <Section id="example">
         <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <p className="t-label pt-2 text-accent-text">Illustrative example</p>
+          <p className="t-label pt-2 text-accent-text">A typical scenario</p>
           <div>
             <h2 className="t-h2">{item.example.title}</h2>
             <p className="t-lead mt-5 max-w-2xl">{item.example.text}</p>
-            <p className="t-caption mt-4">An illustration, not a description of client work.</p>
           </div>
         </div>
       </Section>
@@ -148,22 +147,33 @@ export function SolutionPage({ id }: { id: OfferingId }) {
               See how we approach each industry <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
-          <div>
-            <h2 className="t-h3">{id === 'custom' ? 'How we deliver' : 'Built to fit'}</h2>
-            <p className="t-body mt-3">
-              {id === 'custom'
-                ? 'Discovery, definition, engineering and validation, with documentation you can maintain from.'
-                : 'Where a standard tool stops, our custom engineering fills the gap and connects it to what you run.'}
+          {id === 'custom' ? (
+            <div>
+              <h2 className="t-h3">How we deliver</h2>
+              <p className="t-body mt-3">
+                Discovery, definition, engineering and validation, all documented so your team can
+                maintain the result.
+              </p>
+              <Link to="/work/" className="arrow-link mt-2">
+                See how we work <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
+          ) : (
+            <p className="t-body self-center">
+              Need something no standard tool does?{' '}
+              <Link to={custom.path} className="arrow-link inline-flex">
+                See {custom.name} <ArrowUpRight size={18} aria-hidden="true" />
+              </Link>
             </p>
-            <Link to={id === 'custom' ? '/work/' : custom.path} className="arrow-link mt-2">
-              {id === 'custom' ? 'See how we work' : custom.name}{' '}
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
+          )}
         </div>
       </Section>
 
-      <CtaBand title={item.closing} primary={{ label: 'Start a conversation', to: project }} />
+      <CtaBand
+        title={item.closing}
+        lead={item.cta}
+        primary={{ label: 'Start a conversation', to: project }}
+      />
     </>
   )
 }

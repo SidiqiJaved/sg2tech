@@ -1,14 +1,15 @@
 /**
- * SG2 Franchise Management Solutions: the software platform and its four modules.
+ * SG2 Franchise Management: the software platform and its four modules.
  *
  * Only capabilities with a working screen or a recorded check in the product's own documents
  * belong here (see docs/franchise-product-phase1.md). Module names are the product's own, so the
  * words on this site match its screens. Do not add: payout reconciliation, compliance or
  * regulatory wording, supplier invoices, scheduling, attendance, labor cost, "SaaS", pricing,
  * or a claim that one module can be bought or run on its own (owner has not confirmed it).
+ * The owner approved the Financial Analytics and Team & Hours lines below in December 2026.
  */
 export const product = {
-  name: 'SG2 Franchise Management Solutions',
+  name: 'SG2 Franchise Management',
   path: '/products/franchise-management/',
   line: 'One platform. The capabilities your business needs.',
   audience: 'For franchise organizations, restaurant groups and multi-location businesses.',
@@ -27,7 +28,8 @@ export const modules: ProductModule[] = [
   {
     slug: 'financial-analytics',
     name: 'Financial Analytics',
-    outcome: 'See sales, orders and royalties across every location.',
+    outcome:
+      'See sales, delivery-platform fees, payouts and royalties for every location, reconciled in one place.',
   },
   {
     slug: 'purchases',
@@ -42,7 +44,7 @@ export const modules: ProductModule[] = [
   {
     slug: 'team-and-hours',
     name: 'Team & Hours',
-    outcome: 'Keep a record of who works where, and the hours they log.',
+    outcome: 'See who works at each location and the hours they log, without chasing timesheets.',
   },
 ]
 

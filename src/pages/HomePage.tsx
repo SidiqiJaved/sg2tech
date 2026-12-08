@@ -5,10 +5,13 @@ import { Converge } from '@/components/diagrams/Converge'
 import { HeroPanorama } from '@/components/diagrams/HeroPanorama'
 import { PlatformGroups } from '@/components/sections/PlatformGroups'
 import { SolutionList } from '@/components/sections/SolutionList'
+import { TeamStrip } from '@/components/sections/TeamStrip'
+import { WhyShort } from '@/components/sections/WhyShort'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
+import { stages } from '@/content/delivery'
 import { demoLink, modules, product } from '@/content/product'
 import { sectors } from '@/content/sectors'
 import { company } from '@/content/site'
@@ -49,6 +52,10 @@ export function HomePage() {
           lead="We start with what is slow, unclear or unreliable. The technology follows."
         />
         <SolutionList />
+      </Section>
+
+      <Section id="why" tone="soft" labelledBy="why-title">
+        <WhyShort />
       </Section>
 
       <Section id="connected" tone="deep" labelledBy="connected-title">
@@ -97,10 +104,13 @@ export function HomePage() {
           title={<span id="industries-title">Different industries. Familiar complexity.</span>}
           className="mb-8"
         />
-        <ul className="sector-index">
-          {sectors.map(({ id, name }) => (
+        <ul className="home-modules">
+          {sectors.map(({ id, name, challenge }) => (
             <li key={id}>
-              <Link to={`/industries/#${id}`}>{name}</Link>
+              <h3>
+                <Link to={`/industries/#${id}`}>{name}</Link>
+              </h3>
+              <p>{challenge}</p>
             </li>
           ))}
         </ul>
@@ -114,8 +124,8 @@ export function HomePage() {
           <SectionHeader title={<span id="work-title">How we work.</span>} />
           <div>
             <p className="t-lead">
-              We understand the business, define the solution, engineer it in steps you can see and
-              test it against real needs, with documentation you can maintain from.
+              We learn how the business runs, agree what to build, deliver it in steps you can see
+              and test it against real needs. Everything is documented so your team can maintain it.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-8">
               <Link to="/work/" className="arrow-link">
@@ -127,6 +137,24 @@ export function HomePage() {
             </div>
           </div>
         </div>
+        <ol className="stage-names">
+          {stages.map(([title], i) => (
+            <li key={title} className="rule-tick">
+              <p className="t-label text-accent-text" aria-hidden="true">
+                0{i + 1}
+              </p>
+              <h3 className="t-h3 mt-2">{title}</h3>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="team" labelledBy="team-title">
+        <SectionHeader
+          eyebrow="Our team"
+          title={<span id="team-title">The people behind SG2.</span>}
+        />
+        <TeamStrip />
       </Section>
 
       <CtaBand

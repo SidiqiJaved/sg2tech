@@ -1,5 +1,5 @@
 /**
- * Work, in clearly separate categories. Never move an illustrative example into client work.
+ * Work, in clearly separate categories. Never move a typical scenario into client work.
  */
 export interface CaseStudy {
   /** The client's name, or an approved anonymous description. */
@@ -37,6 +37,6 @@ export const useCases = [
   [
     'AI-enabled application',
     'Questions the data could already answer',
-    'A services firm wants plain-language answers from its own operational data. An application can be designed to make that possible where it fits the problem.',
+    'A services firm wants plain-language answers from its own operational data. An assistant answers plain-language questions from the firm’s own data and shows where each answer came from.',
   ],
 ] as const

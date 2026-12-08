@@ -1,6 +1,6 @@
 /**
  * The four solution areas. Describe capabilities only: nothing here may read as a completed
- * client engagement, and every example is labelled illustrative on the page. No em dashes.
+ * client engagement, and every example is labelled as a typical scenario on the page. No em dashes.
  */
 export type OfferingId = 'modernization' | 'marketing' | 'custom' | 'ai'
 
@@ -17,10 +17,14 @@ export interface Offering {
   problem: { title: string; lead: string; points: readonly string[] }
   deliverTitle: string
   deliver: readonly Pair[]
+  /** Heading of the three-column "How it comes together" block. */
+  togetherTitle: string
   applies: { software: string; data: string; intelligence: string }
   example: { title: string; text: string }
   industries: string
   closing: string
+  /** Body text of the closing call to action. */
+  cta: string
 }
 
 export const offerings: readonly Offering[] = [
@@ -60,6 +64,7 @@ export const offerings: readonly Offering[] = [
         'Redesign manual processes and automate the routine steps inside them.',
       ],
     ],
+    togetherTitle: 'What modernization changes',
     applies: {
       software: 'Applications and workflows rebuilt around how the work is done now.',
       data: 'History migrated, reconciled against the old source and kept traceable.',
@@ -72,6 +77,7 @@ export const offerings: readonly Offering[] = [
     industries:
       'Long-lived systems and manual reporting are common to healthcare, public services and professional services alike.',
     closing: 'Which system or report is holding you back?',
+    cta: 'Tell us which application or report it is, and what it costs you today.',
   },
   {
     id: 'marketing',
@@ -108,10 +114,11 @@ export const offerings: readonly Offering[] = [
         'Campaign measurement, attribution and customer journey analysis, with reporting that refreshes itself.',
       ],
     ],
+    togetherTitle: 'What a measured view changes',
     applies: {
       software: 'Connectors and reporting tools that remove manual exports.',
       data: 'One model for spend, response and results, with agreed definitions.',
-      intelligence: 'Direct attention to what changed and what is worth a closer look.',
+      intelligence: 'Highlights what changed and what deserves a closer look.',
     },
     example: {
       title: 'One definition of a lead',
@@ -120,6 +127,7 @@ export const offerings: readonly Offering[] = [
     industries:
       'Any organization that markets through several channels meets the same problem, from health services to media and professional services.',
     closing: 'What do you wish you could measure?',
+    cta: 'Tell us which channels you run and what you cannot see yet.',
   },
   {
     id: 'custom',
@@ -157,6 +165,7 @@ export const offerings: readonly Offering[] = [
         'APIs and data pipelines between your systems and the services you rely on.',
       ],
     ],
+    togetherTitle: 'What a connected system changes',
     applies: {
       software: 'The application, its interfaces and the integrations behind it.',
       data: 'Entered once, kept consistent and trusted wherever it appears.',
@@ -169,6 +178,7 @@ export const offerings: readonly Offering[] = [
     industries:
       'Disconnected systems appear in distribution, public services, healthcare administration and any organization that has grown tool by tool.',
     closing: 'Tell us what you need to build.',
+    cta: 'Tell us what your team re-enters, exports or works around.',
   },
   {
     id: 'ai',
@@ -206,6 +216,7 @@ export const offerings: readonly Offering[] = [
         'AI placed inside business applications, with human-in-the-loop approval for consequential actions.',
       ],
     ],
+    togetherTitle: 'What AI changes, and what stays with people',
     applies: {
       software: 'AI inside the systems and workflows your teams already use.',
       data: 'Grounded in information you approve, with access controlled.',
@@ -218,6 +229,7 @@ export const offerings: readonly Offering[] = [
     industries:
       'The pattern applies wherever skilled people repeat the same research, drafting or routing work.',
     closing: 'Which task should take less of your team’s time?',
+    cta: 'Tell us the task, who does it today and how often.',
   },
 ]
 

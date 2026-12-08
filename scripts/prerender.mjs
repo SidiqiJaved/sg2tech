@@ -45,7 +45,7 @@ const orgJsonLd = {
   telephone: '+1-202-468-1590',
   slogan: 'Engineering clarity from complexity.',
   description:
-    'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management Solutions, a software platform for multi-location businesses.',
+    'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management, a software platform for multi-location businesses.',
 }
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`

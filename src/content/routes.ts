@@ -38,7 +38,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/home.png',
     title: 'SG2 Technologies | Engineering Clarity from Complexity',
     description:
-      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management Solutions, a software platform for multi-location businesses.',
+      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management, a software platform for multi-location businesses.',
     indexable: true,
   },
   {
@@ -53,7 +53,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/products/franchise-management',
     // TODO(sg2): a dedicated 1200 x 630 share image for the platform, for approval.
     shareImage: '/social/home.png',
-    title: 'SG2 Franchise Management Solutions | SG2 Technologies',
+    title: 'SG2 Franchise Management | SG2 Technologies',
     description:
       'A software platform for franchise organizations, restaurant groups and multi-location businesses: financial analytics, purchases, inspections, and team and hours.',
     indexable: true,
@@ -101,8 +101,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/about',
     shareImage: '/social/about.png',
     title: 'About SG2 Technologies',
-    description:
-      'Who SG2 is: our vision, mission, principles, leadership, people and how we deliver.',
+    description: 'Who SG2 is: what we believe, our principles, our team and how we deliver.',
     indexable: true,
   },
   {
@@ -110,7 +109,7 @@ export const routeMeta: RouteMeta[] = [
     shareImage: '/social/work.png',
     title: 'Our Work | SG2 Technologies',
     description:
-      'Our software, illustrative examples of problems we solve, and how we deliver: discovery, definition, engineering, testing and documentation.',
+      'Our software, typical problems we solve, and how we deliver: discovery, definition, engineering, testing and documentation.',
     indexable: true,
   },
   {
