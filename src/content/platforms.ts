@@ -19,6 +19,8 @@ export interface Integration {
   logo: string
   /** viewBox width divided by height */
   ratio: number
+  /** Makes artwork that reads small at the standard row height larger. */
+  scale?: number
 }
 
 export const integrations: Integration[] = [
@@ -31,6 +33,6 @@ export const integrations: Integration[] = [
 /** Logos supplied by the owner. */
 export const teamPlatforms: Integration[] = [
   { name: 'Salesforce', logo: salesforce, ratio: 700 / 490 },
-  { name: 'Microsoft Power BI', logo: powerbi, ratio: 321 / 375 },
+  { name: 'Microsoft Power BI', logo: powerbi, ratio: 321 / 375, scale: 1.8 },
   { name: 'Tableau', logo: tableau, ratio: 726 / 187 },
 ]

@@ -9,6 +9,8 @@ export interface LogoItem {
   logo?: string
   /** viewBox width divided by height */
   ratio?: number
+  /** Multiplies the row height for artwork that reads small at the standard height. */
+  scale?: number
 }
 
 /**
@@ -28,7 +30,7 @@ export function LogoRow({
 }) {
   return (
     <ul aria-label={label} aria-labelledby={labelledBy} className={cn('logo-row', className)}>
-      {items.map(({ name, logo, ratio }) => (
+      {items.map(({ name, logo, ratio, scale }) => (
         <li key={name}>
           {logo ? (
             <img
@@ -37,6 +39,7 @@ export function LogoRow({
               width={ratio ? Math.round(LOGO_HEIGHT * ratio) : undefined}
               height={LOGO_HEIGHT}
               loading="lazy"
+              style={scale ? { height: `calc(var(--logo-h) * ${scale})` } : undefined}
             />
           ) : (
             <span className="logo-name">{name}</span>
