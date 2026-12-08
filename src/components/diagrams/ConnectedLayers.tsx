@@ -65,7 +65,6 @@ export function ConnectedLayers() {
             <Signal path={FLOW_PATH} duration={3.6} delay={1.8} />
           </svg>
           <p className="layer-example" aria-hidden="true">
-            <span className="t-label text-accent-lift">Follow one customer request</span>
             <span key={active} className="layer-example-text">
               {layers[active]!.example}
             </span>

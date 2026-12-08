@@ -49,7 +49,7 @@ netlify.toml
 | Solution areas                         | `src/content/offerings.ts`                    |
 | Industries                             | `src/content/sectors.ts`                      |
 | Platform names                         | `src/content/platforms.ts`                    |
-| Case study and illustrative use cases  | `src/content/work.ts`                         |
+| Case study and typical problems  | `src/content/work.ts`                         |
 | Founder                                | `src/content/founder.ts`                      |
 | Team members and photos                | `src/content/team.ts` (photos `public/team/`) |
 | Homepage proof slot                    | `src/content/proof.ts`                        |

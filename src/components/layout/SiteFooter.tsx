@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
 import { Logo } from './Logo'
 import { company, contact, footerGroups } from '@/content/site'
 
@@ -23,6 +24,7 @@ export function SiteFooter() {
             className="-ml-5 h-auto w-[17.5rem]"
           />
           <p className="mt-2 max-w-xs text-on-dark-soft">{company.positioning}</p>
+          <p className="mt-1 text-on-dark-muted">{contact.location}</p>
           <ul className="mt-3">
             <li>
               <a className="footer-link" href={contact.emailHref}>
@@ -32,6 +34,18 @@ export function SiteFooter() {
             <li>
               <a className="footer-link" href={contact.phoneHref}>
                 {contact.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                className="footer-link gap-2"
+                href={contact.linkedinHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <LinkedInIcon size={18} />
+                LinkedIn
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

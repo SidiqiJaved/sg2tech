@@ -4,7 +4,7 @@ Brand direction: **Balanced Precision** (SG2 Brand Identity v1.0).
 
 ## Positioning
 
-SG2 Technologies is a technology solutions and software product company. **Software. Data.
+SG2 Technologies builds software, data platforms and AI for organizations with complex operations, and makes its own software products. **Software. Data.
 Intelligence.** Headline: "Engineering clarity from complexity."
 
 | Area       | Question it answers              | Where                               |
@@ -18,8 +18,8 @@ Restaurants are the current product market, not the company identity.
 
 ## Homepage
 
-Hero → what we solve → connected by design → the systems we work with → product → proof slot
-(hidden in production until approved) → industries → how we work → closing question.
+Hero → what we solve → Why SG2 → connected by design → the systems we work with (integrations, platforms,
+clients) → product → industries → how we work → meet the team → closing question.
 
 The "problem first, technology follows" idea is said once.
 
@@ -116,12 +116,12 @@ diagrams, labelled form fields with an error summary, reduced-motion support thr
 
 - Plain, confident, business-first language. **No em dashes.**
 - Describe what SG2 engineers. Do not publish "planned", "coming soon" or roadmap language.
-- AI work is described as capability only, and every example is labelled illustrative.
+- AI work is described as capability only, and every example is labelled "A typical scenario".
 - No product screenshots, mock product interfaces or sample figures. The product is shown in words and diagrams.
 - Do not state or imply unverified clients, results, partnerships, certifications, compliance,
   government work or product availability.
 - Keep SG2 company experience separate from an individual's professional background.
-- Illustrative figures are always labelled illustrative.
+- The product screen on the product page is a coded picture built from sample data and is labelled "Sample data".
 
 ## Rendering
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import { PageIntro } from '@/components/ui/Blocks'
+import { LinkedInIcon } from '@/components/ui/LinkedInIcon'
 import { cn } from '@/lib/cn'
 import { formsEnabled } from '@/lib/env'
 import { contact } from '@/content/site'
@@ -490,6 +491,25 @@ export function ContactPage() {
                 >
                   {contact.phone}
                 </a>
+              </li>
+              <li>
+                <span className="t-label block text-fg-muted">LinkedIn</span>
+                <a
+                  href={contact.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 break-words font-display text-lg font-semibold underline sm:text-xl decoration-accent/50 underline-offset-4 hover:decoration-accent-text"
+                >
+                  <LinkedInIcon size={20} />
+                  SG2 Technologies
+                  <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <span className="t-label block text-fg-muted">Location</span>
+                <span className="font-display text-lg font-semibold sm:text-xl">
+                  {contact.location}
+                </span>
               </li>
             </ul>
             <h2 className="t-label mb-6 text-accent-text">What happens next</h2>

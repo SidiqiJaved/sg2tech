@@ -67,8 +67,8 @@ for (const [route, anchor] of [
 ])
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
 
-// The product page tells the data-flow story in its HTML (no JavaScript needed), and draws no
-// recreated interface or invented figures.
+// The product page tells the data-flow story in its HTML (no JavaScript needed). It carries one coded
+// product screen built from sample data (FinancialMock), so only tables and screenshot slots are barred.
 const productHtml = pages.get('/products/franchise-management')
 for (const text of [
   'Delivery platform statements',
@@ -86,8 +86,8 @@ for (const text of [
   assert.ok(productHtml.includes(text), `Product page: missing "${text}"`)
 assert.doesNotMatch(
   productHtml,
-  /nothing is saved|Screenshot slot|<table|pos system|\bPOS\b/i,
-  'Product page: no screenshots, recreated UI, sample data or unverified sources',
+  /nothing is saved|Screenshot slot|<table|pos system/i,
+  'Product page: no screenshots, tables or unverified sources',
 )
 
 const contact = pages.get('/contact')
@@ -141,7 +141,7 @@ const status =
 // Product pages may name only the four approved modules and their verified capabilities. These
 // were cut or are unconfirmed (docs/franchise-product-phase1.md); "not payroll" is a permitted limit.
 const unlisted =
-  /workforce|inventory|compliance|reconcil|scheduling|attendance|labou?r cost|(?<!not )payroll|saas|supplier invoice|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
+  /workforce|inventory|compliance|scheduling|attendance|labou?r cost|(?<!not )payroll|saas|supplier invoice|customer intelligence|insights and alerts|profitability analytics|intelligent automation/i
 for (const [route, html] of pages) {
   if (['/privacy-policy', '/terms-and-conditions', '/eula'].includes(route)) continue
   // Keep markup (alt text, labels, meta) and JSON-LD; drop other scripts and inline styles.

@@ -19,6 +19,8 @@ export const contact = {
   phone: '+1 (202) 468-1590',
   phoneHref: 'tel:+12024681590',
   emailHref: 'mailto:hello@sg2tech.com',
+  linkedinHref: 'https://www.linkedin.com/company/sg2-technologies-llc/',
+  location: 'Arlington, Virginia',
 } as const
 
 export interface NavLink {
