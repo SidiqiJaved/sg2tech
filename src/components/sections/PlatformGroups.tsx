@@ -8,8 +8,10 @@ export function PlatformGroups() {
   return (
     <>
       <div className="platform-group rule-tick">
-        <h3 className="t-label text-accent-text">Integrations delivered by SG2</h3>
-        <LogoBand />
+        <h3 id="platforms-delivered" className="t-label text-accent-text">
+          Integrations delivered by SG2
+        </h3>
+        <LogoBand labelledBy="platforms-delivered" />
       </div>
       <div className="platform-group rule-tick mt-8">
         <h3 id="platforms-team" className="t-label text-accent-text">
