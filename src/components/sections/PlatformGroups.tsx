@@ -23,13 +23,19 @@ export function PlatformGroups() {
 }
 
 /** "Trusted by": built from one list in content/clients.ts. Renders nothing if the list is empty. */
-export function ClientsRow({ className }: { className?: string }) {
+export function ClientsRow({
+  className,
+  as: Heading = 'h3',
+}: {
+  className?: string
+  as?: 'h3' | 'p'
+}) {
   if (!clients.length) return null
   return (
     <div className={`platform-group rule-tick ${className ?? ''}`}>
-      <h3 id="clients-heading" className="t-label text-accent-text">
+      <Heading id="clients-heading" className="t-label text-accent-text">
         Trusted by
-      </h3>
+      </Heading>
       <LogoRow items={clients} labelledBy="clients-heading" />
     </div>
   )

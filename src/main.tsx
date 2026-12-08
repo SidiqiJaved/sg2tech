@@ -6,6 +6,7 @@ import './styles/index.css'
 import './styles/site.css'
 import './styles/diagrams.css'
 import './styles/narrative.css'
+import './styles/product-mock.css'
 import './styles/theme-light.css'
 
 const container = document.getElementById('root')!

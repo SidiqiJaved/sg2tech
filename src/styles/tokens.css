@@ -43,6 +43,10 @@
   --color-art-bright: #b6c3d9;
   --color-art-faint: #465976;
 
+  /* Trend indicators on dark panels (the product screen); the light-theme values sit in theme-light.css */
+  --color-trend-up: #6fcf97;
+  --color-trend-down: #ff8f80;
+
   /* Form states */
   --color-success: #2f5740;
   --color-success-bg: #eef3ef;

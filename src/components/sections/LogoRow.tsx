@@ -1,7 +1,7 @@
 import { cn } from '@/lib/cn'
 
 /** Rendered logo height in pixels (see .logo-row in narrative.css), used to set the image's size. */
-const LOGO_HEIGHT = 40
+const LOGO_HEIGHT = 32
 
 export interface LogoItem {
   name: string

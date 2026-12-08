@@ -59,6 +59,7 @@ export function PageIntro({
   lead,
   actions,
   aside,
+  wideAside = false,
   compact = false,
 }: {
   eyebrow: string
@@ -66,6 +67,8 @@ export function PageIntro({
   lead: ReactNode
   actions?: ReactNode
   aside?: ReactNode
+  /** Gives the aside more than half of the width, for a picture that carries small text. */
+  wideAside?: boolean
   /** Tighter spacing for pages that lead straight into their content. */
   compact?: boolean
 }) {
@@ -79,7 +82,8 @@ export function PageIntro({
       <div
         className={cn(
           'container-page grid gap-10',
-          !!aside && 'lg:grid-cols-2 lg:items-center lg:gap-16',
+          !!aside && 'lg:items-center lg:gap-16',
+          !!aside && (wideAside ? 'lg:grid-cols-[0.8fr_1.2fr]' : 'lg:grid-cols-2'),
         )}
       >
         <div className="min-w-0">

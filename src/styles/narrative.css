@@ -29,7 +29,7 @@
   padding-top: 1.5rem;
 }
 .logo-row {
-  --logo-h: 2rem;
+  --logo-h: 1.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -46,12 +46,12 @@
   width: auto;
   height: var(--logo-h);
   max-width: none;
-  filter: grayscale(1) brightness(0.55) contrast(1.15);
-  opacity: 0.8;
+  filter: grayscale(1) contrast(1.1);
+  opacity: 0.85;
 }
 .logo-name {
   font-family: var(--font-display);
-  font-size: calc(var(--logo-h) * 0.7);
+  font-size: calc(var(--logo-h) * 0.85);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -60,7 +60,7 @@
 }
 @media (min-width: 48rem) {
   .logo-row {
-    --logo-h: 2.5rem;
+    --logo-h: 2rem;
   }
 }
 
@@ -424,6 +424,9 @@
 @media (min-width: 64rem) {
   .team-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .team-card .t-label {
+    min-height: 2.6em;
   }
 }
 
@@ -868,6 +871,13 @@
 }
 .explorer-submit:hover {
   background: var(--color-accent-hover);
+}
+@media (min-width: 64rem) {
+  .explorer-item.is-feature {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
 }
 @media (min-width: 64rem) {
   .explorer-list {

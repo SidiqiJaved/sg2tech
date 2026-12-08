@@ -2,10 +2,13 @@ import primaryDark from '@/assets/sg2-primary-dark.svg'
 import primaryLight from '@/assets/sg2-primary-light.svg'
 import simplifiedDark from '@/assets/sg2-simplified-dark.svg'
 import simplifiedLight from '@/assets/sg2-simplified-light.svg'
+import symbolDark from '@/assets/sg2-symbol-dark.svg'
+import symbolLight from '@/assets/sg2-symbol-light.svg'
 
 const art = {
   primary: { dark: primaryDark, light: primaryLight },
   simplified: { dark: simplifiedDark, light: simplifiedLight },
+  symbol: { dark: symbolDark, light: symbolLight },
 }
 
 /**

@@ -44,6 +44,8 @@
   --color-art-mid: #746f66;
   --color-art-bright: #57534c;
   --color-art-faint: #bab3a5;
+  --color-trend-up: #2f5740;
+  --color-trend-down: #a8321b;
 
   img.logo-for-dark {
     display: none;
