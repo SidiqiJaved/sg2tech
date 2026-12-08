@@ -5,3 +5,4 @@ dist-server
 .env.*
 !.env.example
 .DS_Store
+design-reference/
