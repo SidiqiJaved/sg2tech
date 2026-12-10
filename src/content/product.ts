@@ -17,6 +17,8 @@ const brand = {
 
 export const product = {
   name: brand.name,
+  /** For a first mention where the logo already says who makes it. */
+  markedName: `${brand.name}${brand.mark}`,
   /** For the first mention on a page. Later mentions use `name`. */
   fullName: `${brand.name}${brand.mark} by SG2 Technologies`,
   descriptor: brand.descriptor,

@@ -21,15 +21,13 @@ export function ProductPage() {
         title={<MamizLogo themed />}
         lead={
           <>
-            <span className="mb-3 block font-semibold">
-              {product.fullName}. {product.descriptor}
-            </span>
+            <span className="mb-3 block font-semibold">{product.descriptor}</span>
             Sales, purchases, inspections and hours for every location, in one place.
           </>
         }
         actions={
           <>
-            <Button to={demoLink()}>Request a {product.name} demo</Button>
+            <Button to={demoLink()}>Request a {product.markedName} demo</Button>
             <Button to="#modules" variant="secondary" arrow={false}>
               See the modules
             </Button>
