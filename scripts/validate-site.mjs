@@ -67,8 +67,8 @@ for (const [route, anchor] of [
 ])
   assert.ok(pages.get(route).includes(`id="${anchor}"`), `${route}: preserve ${anchor}`)
 
-// The product page tells the data-flow story in its HTML (no JavaScript needed). It carries one coded
-// product screen built from sample data (FinancialMock), so only tables and screenshot slots are barred.
+// The product page tells the data-flow story in its HTML (no JavaScript needed). Its screenshots are
+// demo-mode captures with sample data, so only tables and empty screenshot slots are barred.
 const productHtml = pages.get('/products/mamiz')
 for (const text of [
   'Delivery platform statements',
@@ -89,6 +89,14 @@ assert.doesNotMatch(
   /nothing is saved|Screenshot slot|<table|pos system/i,
   'Product page: no screenshots, tables or unverified sources',
 )
+
+// Each module shows its own screenshot, in both themes, and each file is built.
+for (const slug of ['financial-analytics', 'purchases', 'inspections', 'team-and-hours'])
+  for (const theme of ['dark', 'light']) {
+    const src = `/images/product/mamiz-${slug}-${theme}.webp`
+    assert.ok(productHtml.includes(`src="${src}"`), `Product page: missing ${src}`)
+    await readFile(join('dist', src))
+  }
 
 const contact = pages.get('/contact')
 if (formsEnabled()) assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)

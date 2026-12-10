@@ -216,5 +216,5 @@ Supersedes the older Financial Intelligence notes above. Content: `src/content/p
 
 - [ ] **Counsel review:** the Privacy Policy and its meta description now say "Mamiz™ by SG2 Technologies platform". Only the name changed.
 - [ ] **Logo file:** it reads "Franchise Management Solutions" and has no ™, unlike the site descriptor.
-- [ ] **Sample screen:** the sidebar still reads "SG2 Technologies / Franchise management"; update when the app shows Mamiz.
+- [x] ~~**Sample screen:** coded picture replaced by Mamiz screenshots of each module (demo mode, invented data).~~
 - [ ] **mamiz.app:** after deploy, add the domain aliases and DNS, then check all four redirect forms live.

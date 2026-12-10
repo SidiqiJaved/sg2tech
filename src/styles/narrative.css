@@ -903,16 +903,9 @@
   background: var(--color-accent-hover);
 }
 @media (min-width: 64rem) {
-  .explorer-item.is-feature {
-    grid-column: 1 / -1;
+  .explorer-item {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    column-gap: 3rem;
     align-items: center;
-  }
-}
-@media (min-width: 64rem) {
-  .explorer-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 5rem;
   }
 }

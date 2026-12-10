@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { modules } from '@/content/product'
-import { FinancialMock } from './FinancialMock'
+import { ProductScreen } from './ProductScreen'
 
 const names = new Map<string, string>(modules.map((m) => [m.slug, m.name]))
 
@@ -12,7 +12,7 @@ function summary(chosen: string[]) {
 }
 
 /**
- * The four modules: one outcome line each and a checkbox. A plain
+ * The four modules: one outcome line, a screenshot and a checkbox each. A plain
  * GET form, so the chosen modules reach the demo request even without JavaScript.
  */
 export function ModuleExplorer() {
@@ -37,11 +37,7 @@ export function ModuleExplorer() {
       <input type="hidden" name="inquiry" value="demo" />
       <ul className="explorer-list">
         {modules.map((m) => (
-          <li
-            key={m.slug}
-            id={m.slug}
-            className={`explorer-item${m.slug === 'financial-analytics' ? ' is-feature' : ''}`}
-          >
+          <li key={m.slug} id={m.slug} className="explorer-item">
             <div className="explorer-text">
               <h3 className="t-h3">{m.name}</h3>
               <p className="explorer-outcome">{m.outcome}</p>
@@ -52,7 +48,7 @@ export function ModuleExplorer() {
                 </span>
               </label>
             </div>
-            {m.slug === 'financial-analytics' && <FinancialMock className="explorer-visual" />}
+            <ProductScreen slug={m.slug} />
           </li>
         ))}
       </ul>

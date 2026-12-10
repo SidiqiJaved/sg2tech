@@ -67,6 +67,38 @@ export const modules: ProductModule[] = [
 export const moduleSlugs = modules.map((m) => m.slug)
 
 /**
+ * What each module's screenshot shows, for its alt text. The images are captures of the product in
+ * demo mode with invented data, in public/images/product/ as mamiz-<slug>-<dark|light>.webp.
+ */
+const screens: Record<ModuleSlug, [title: string, shows: string]> = {
+  'financial-analytics': [
+    'Financial overview',
+    'filters for location, vendor and date range, and sample figures for recorded sales, recorded orders and sales per order',
+  ],
+  purchases: [
+    'Purchases overview',
+    'filters for location and date, and sample figures for recorded purchases by category, supplier and location',
+  ],
+  inspections: [
+    'Inspections overview',
+    'sample counts of completed inspections and follow-ups, and lists of recent inspections and findings',
+  ],
+  'team-and-hours': [
+    'Team & Hours overview',
+    'sample recorded hours by location and recent time entries',
+  ],
+}
+
+export function screenFor(slug: ModuleSlug) {
+  const [title, shows] = screens[slug]
+  return {
+    dark: `/images/product/mamiz-${slug}-dark.webp`,
+    light: `/images/product/mamiz-${slug}-light.webp`,
+    alt: `A sample ${title} screen from ${product.name}, with ${shows}. All figures are sample data.`,
+  }
+}
+
+/**
  * The data flow. How each source enters the system is stated as the product documents record it:
  * statements are imported, everything else is entered or set by the team. Not shown, because the
  * documents do not verify them as sources: POS systems, live provider connections.

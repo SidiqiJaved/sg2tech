@@ -1,7 +1,7 @@
 import { DataFlow } from '@/components/diagrams/DataFlow'
-import { FinancialMock } from '@/components/sections/FinancialMock'
 import { LogoMarquee } from '@/components/sections/LogoMarquee'
 import { ModuleExplorer } from '@/components/sections/ModuleExplorer'
+import { ProductScreen } from '@/components/sections/ProductScreen'
 import { ClientsRow } from '@/components/sections/PlatformGroups'
 import { PageIntro } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
@@ -33,7 +33,7 @@ export function ProductPage() {
             </Button>
           </>
         }
-        aside={<FinancialMock />}
+        aside={<ProductScreen slug="financial-analytics" eager />}
         wideAside
       />
 
