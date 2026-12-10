@@ -22,6 +22,10 @@ const exists = (path) =>
   )
 
 assert.equal(rules.at(-1).from, '/*', 'The 404 fallback must be last')
+assert.ok(
+  rules.slice(0, 4).every((r) => new URL(r.from).hostname.endsWith('mamiz.app')),
+  'The mamiz.app domain rules must come first',
+)
 for (const [from, to, status] of approved)
   assert.ok(
     rules.some((r) => r.from === from && r.to === to && r.status === status && r.force),

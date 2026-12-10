@@ -28,6 +28,7 @@ import {
   UsersRound,
   X,
 } from 'lucide-react'
+import { product } from '@/content/product'
 import { Logo } from '@/components/layout/Logo'
 import { cn } from '@/lib/cn'
 
@@ -62,7 +63,7 @@ export function FinancialMock({ className }: { className?: string }) {
     <figure
       className={cn('mock-wrap', className)}
       role="img"
-      aria-label="A sample Financial overview screen from SG2 Franchise Management, with filters for location, vendor and date range, and sample figures for recorded sales, recorded orders and sales per order. All figures are sample data."
+      aria-label={`A sample Financial overview screen from ${product.name}, with filters for location, vendor and date range, and sample figures for recorded sales, recorded orders and sales per order. All figures are sample data.`}
     >
       <div className="app-mock on-dark" aria-hidden="true">
         <aside className="mock-side">

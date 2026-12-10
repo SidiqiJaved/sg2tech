@@ -26,6 +26,8 @@ export const contact = {
 export interface NavLink {
   label: string
   to: string
+  /** A short line under the link, in the footer. */
+  note?: string
   /** Other route prefixes that belong to this section, for the active state. */
   also?: string[]
   /** Shown as a menu on wide screens and as an indented list on narrow ones. */
@@ -35,7 +37,11 @@ export interface NavLink {
 }
 
 const solutionLinks: NavLink[] = offerings.map(({ name, path }) => ({ label: name, to: path }))
-const product: NavLink = { label: productInfo.name, to: productInfo.path }
+const product: NavLink = {
+  label: productInfo.fullName,
+  note: productInfo.descriptor,
+  to: productInfo.path,
+}
 
 /** Sections of the About page. Each `to` must match a section id in AboutPage. */
 const companyLinks: NavLink[] = [

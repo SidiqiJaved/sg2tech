@@ -364,3 +364,32 @@
 .on-dark .arrow-link {
   color: var(--color-accent-lift);
 }
+
+/*
+ * Mamiz lockup. The symbol is 188 of the file's 740 units wide, so a quarter of its height is
+ * 6.4% of the rendered width. The file's own margin is 42 units at the left (pulled back so the
+ * symbol aligns with the text) and 15 above and below.
+ */
+.mamiz-logo {
+  --w: min(20rem, 100%);
+  display: block;
+  margin-block: 1.25rem;
+}
+@media (min-width: 40rem) {
+  .mamiz-logo {
+    --w: min(24rem, 100%);
+  }
+}
+.mamiz-logo img {
+  display: block;
+  width: var(--w);
+  height: auto;
+  margin-left: calc(var(--w) * -0.057);
+}
+.mamiz-logo.is-themed .mamiz-logo-light,
+:root[data-theme='light'] .mamiz-logo.is-themed .mamiz-logo-navy {
+  display: none;
+}
+:root[data-theme='light'] .mamiz-logo.is-themed .mamiz-logo-light {
+  display: block;
+}

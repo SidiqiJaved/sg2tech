@@ -211,3 +211,10 @@ Supersedes the older Financial Intelligence notes above. Content: `src/content/p
 - [ ] **Cut claims** (no working screen or route confirmed): payout reconciliation, compliance wording, supplier invoices, scheduling, attendance, labor cost analytics, "SaaS". `validate-site.mjs` fails a product page that mentions them. Team & Hours copy covers employees and hours only.
 - [ ] **Share image.** The product page uses `/social/home.png`. Approve a dedicated 1200 x 630 image. The old `financial-intelligence.png` was removed.
 - [ ] **Logo band** left untouched in this branch, by decision.
+
+## Mamiz brand (feature/mamiz, local only)
+
+- [ ] **Counsel review:** the Privacy Policy and its meta description now say "Mamiz™ by SG2 Technologies platform". Only the name changed.
+- [ ] **Logo file:** it reads "Franchise Management Solutions" and has no ™, unlike the site descriptor.
+- [ ] **Sample screen:** the sidebar still reads "SG2 Technologies / Franchise management"; update when the app shows Mamiz.
+- [ ] **mamiz.app:** after deploy, add the domain aliases and DNS, then check all four redirect forms live.

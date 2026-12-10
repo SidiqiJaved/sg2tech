@@ -9,6 +9,7 @@ import { TeamStrip } from '@/components/sections/TeamStrip'
 import { WhyShort } from '@/components/sections/WhyShort'
 import { CtaBand } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
+import { MamizLogo } from '@/components/ui/MamizLogo'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { stages } from '@/content/delivery'
@@ -78,8 +79,17 @@ export function HomePage() {
       <Section id="products" tone="soft" labelledBy="products-title">
         <SectionHeader
           eyebrow="Our software platform"
-          title={<span id="products-title">{product.name}</span>}
-          lead={`${product.line} ${product.audience}`}
+          title={
+            <span id="products-title">
+              <MamizLogo />
+            </span>
+          }
+          lead={
+            <>
+              <span className="mb-3 block font-semibold">{product.descriptor}</span>
+              {product.line} {product.audience}
+            </>
+          }
         />
         <ul className="home-modules mt-8">
           {modules.map((m) => (
@@ -92,7 +102,7 @@ export function HomePage() {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Button to={demoLink()}>Request a demo</Button>
+          <Button to={demoLink()}>Request a {product.name} demo</Button>
           <Link to={product.path} className="arrow-link">
             Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
           </Link>

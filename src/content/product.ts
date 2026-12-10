@@ -1,5 +1,5 @@
 /**
- * SG2 Franchise Management: the software platform and its four modules.
+ * Mamiz: SG2's franchise management platform and its four modules.
  *
  * Only capabilities with a working screen or a recorded check in the product's own documents
  * belong here (see docs/franchise-product-phase1.md). Module names are the product's own, so the
@@ -8,9 +8,23 @@
  * or a claim that one module can be bought or run on its own (owner has not confirmed it).
  * The owner approved the Financial Analytics and Team & Hours lines below in December 2026.
  */
+/** The product brand. Change the name, symbol or descriptor here and nowhere else. */
+const brand = {
+  name: 'Mamiz',
+  mark: '™',
+  descriptor: 'Franchise management for multi-location restaurants.',
+} as const
+
 export const product = {
-  name: 'SG2 Franchise Management',
-  path: '/products/franchise-management/',
+  name: brand.name,
+  /** For the first mention on a page. Later mentions use `name`. */
+  fullName: `${brand.name}${brand.mark} by SG2 Technologies`,
+  descriptor: brand.descriptor,
+  path: '/products/mamiz/',
+  logo: {
+    light: '/brand/mamiz/mamiz-logo-B-no-leaf.svg',
+    onNavy: '/brand/mamiz/mamiz-logo-B-no-leaf-on-navy.svg',
+  },
   line: 'One platform. The capabilities your business needs.',
   audience: 'For franchise organizations, restaurant groups and multi-location businesses.',
 } as const

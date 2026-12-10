@@ -1,5 +1,7 @@
 /** Who SG2 is: what we believe and the five principles. One source for every page. */
 
+import { product } from './product'
+
 /**
  * The five principles, shown on the About page. `practice` is what a client experiences because of
  * each one. `belief` is the principle's statement and is not shown.
@@ -67,7 +69,7 @@ export const whyShort = {
   points: [
     [
       'We build and run our own software.',
-      'SG2 Franchise Management is live with multi-location businesses, so we engineer for the long run, not for handover day.',
+      `${product.fullName} is live with multi-location businesses, so we engineer for the long run, not for handover day.`,
     ],
     ['Integrations already in place.', 'Uber Eats, DoorDash, Grubhub and Clover (POS and kiosks).'],
     [

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { company, contact } from '@/content/site'
+import { product } from '@/content/product'
 import { mobilePrivacyNotice } from '@/content/legal'
 
 /** Consolidated approved disclosures; the merge remains a local review copy until approval. */
@@ -18,9 +19,8 @@ export function PrivacyPolicyPage() {
             <p>
               This Privacy Policy explains how {company.legalName} (SG2, we, us, or our) handles
               information in connection with our website, business inquiries, SMS communications,
-              Clover integration, SG2 Franchise Management Solutions platform and related
-              financial-dashboard services (the App). It is our single Privacy Policy for these
-              activities.
+              Clover integration, {product.fullName} platform and related financial-dashboard
+              services (the App). It is our single Privacy Policy for these activities.
             </p>
             <p>
               The business using the App is the Merchant. Information processed on a Merchant’s

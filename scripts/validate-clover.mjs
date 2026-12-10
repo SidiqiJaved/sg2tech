@@ -46,7 +46,7 @@ for (const phrase of [
   'An authorized agent',
   'Merchant Data is not used for SG2',
   'Clover',
-  'SG2 Franchise Management Solutions platform',
+  'Mamiz™ by SG2 Technologies platform',
   'STOP',
   'HELP',
   'not a condition of purchase',

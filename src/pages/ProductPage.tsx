@@ -5,6 +5,7 @@ import { ModuleExplorer } from '@/components/sections/ModuleExplorer'
 import { ClientsRow } from '@/components/sections/PlatformGroups'
 import { PageIntro } from '@/components/ui/Blocks'
 import { Button } from '@/components/ui/Button'
+import { MamizLogo } from '@/components/ui/MamizLogo'
 import { Section } from '@/components/ui/Section'
 import { SectionHeader } from '@/components/ui/SectionHeader'
 import { demoLink, product } from '@/content/product'
@@ -17,11 +18,18 @@ export function ProductPage() {
       <PageIntro
         compact
         eyebrow="Our software platform"
-        title={product.name}
-        lead="Sales, purchases, inspections and hours for every location, in one place."
+        title={<MamizLogo themed />}
+        lead={
+          <>
+            <span className="mb-3 block font-semibold">
+              {product.fullName}. {product.descriptor}
+            </span>
+            Sales, purchases, inspections and hours for every location, in one place.
+          </>
+        }
         actions={
           <>
-            <Button to={demoLink()}>Request a demo</Button>
+            <Button to={demoLink()}>Request a {product.name} demo</Button>
             <Button to="#modules" variant="secondary" arrow={false}>
               See the modules
             </Button>

@@ -1,3 +1,5 @@
+import { product } from './product'
+
 export interface RouteMeta {
   path: string
   title: string
@@ -21,8 +23,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/privacy-policy',
     canonicalPath: '/privacy-policy/',
     title: 'Privacy Policy | SG2 Technologies',
-    description:
-      'SG2 Technologies privacy practices for its website, SMS, Clover integration, SG2 Franchise Management Solutions platform and merchant data, including California privacy rights.',
+    description: `SG2 Technologies privacy practices for its website, SMS, Clover integration, ${product.fullName} platform and merchant data, including California privacy rights.`,
     indexable: true,
   },
   {
@@ -37,8 +38,7 @@ export const routeMeta: RouteMeta[] = [
     path: '/',
     shareImage: '/social/home.png',
     title: 'SG2 Technologies | Engineering Clarity from Complexity',
-    description:
-      'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management, a software platform for multi-location businesses.',
+    description: `SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. ${product.fullName}. ${product.descriptor}`,
     indexable: true,
   },
   {
@@ -50,12 +50,11 @@ export const routeMeta: RouteMeta[] = [
     indexable: true,
   },
   {
-    path: '/products/franchise-management',
+    path: '/products/mamiz',
     // TODO(sg2): a dedicated 1200 x 630 share image for the platform, for approval.
     shareImage: '/social/home.png',
-    title: 'SG2 Franchise Management | SG2 Technologies',
-    description:
-      'A software platform for franchise organizations, restaurant groups and multi-location businesses: financial analytics, purchases, inspections, and team and hours.',
+    title: product.fullName,
+    description: `${product.descriptor} Financial analytics, purchases, inspections, and team and hours for franchise organizations, restaurant groups and multi-location businesses.`,
     indexable: true,
   },
   {

@@ -42,7 +42,7 @@ export function AboutPage() {
             <p className="t-body">
               We help organizations in any industry modernize what has aged, connect what is
               separate and build what is missing. We also make our own software, including{' '}
-              {product.name}.
+              {product.fullName}. {product.descriptor}
             </p>
           </div>
         </div>

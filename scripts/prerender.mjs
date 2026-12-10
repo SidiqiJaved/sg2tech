@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const serverDir = join(root, 'dist-server')
 
-const { render, canonicalFor, routeMeta, notFoundMeta, SITE_URL } = await import(
+const { render, canonicalFor, routeMeta, notFoundMeta, product, SITE_URL } = await import(
   pathToFileURL(join(serverDir, 'entry-server.js')).href
 )
 
@@ -44,8 +44,18 @@ const orgJsonLd = {
   email: 'hello@sg2tech.com',
   telephone: '+1-202-468-1590',
   slogan: 'Engineering clarity from complexity.',
-  description:
-    'SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. Makers of SG2 Franchise Management, a software platform for multi-location businesses.',
+  description: routeMeta.find((r) => r.path === '/').description,
+}
+
+const productJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: product.name,
+  description: product.descriptor,
+  applicationCategory: 'BusinessApplication',
+  url: SITE_URL + product.path,
+  image: SITE_URL + product.logo.light,
+  publisher: { '@type': 'Organization', name: 'SG2 Technologies', url: SITE_URL },
 }
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`
@@ -89,6 +99,7 @@ function head(meta, { home = false } = {}) {
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
     home ? jsonLd(orgJsonLd) : meta.indexable ? jsonLd(breadcrumbs(meta)) : '',
+    canonicalFor(meta) === product.path ? jsonLd(productJsonLd) : '',
   ]
   return tags.filter(Boolean).join('\n    ')
 }

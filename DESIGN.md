@@ -7,12 +7,12 @@ Brand direction: **Balanced Precision** (SG2 Brand Identity v1.0).
 SG2 Technologies builds software, data platforms and AI for organizations with complex operations, and makes its own software products. **Software. Data.
 Intelligence.** Headline: "Engineering clarity from complexity."
 
-| Area       | Question it answers              | Where                               |
-| ---------- | -------------------------------- | ----------------------------------- |
-| Solutions  | What can SG2 do for you?         | `/solutions/`, four areas           |
-| Product    | What does SG2 make?              | `/products/franchise-management/` |
-| Industries | Whose problems does it apply to? | `/industries/`, five sectors        |
-| Work       | What has been done, and how?     | `/work/`                            |
+| Area       | Question it answers              | Where                        |
+| ---------- | -------------------------------- | ---------------------------- |
+| Solutions  | What can SG2 do for you?         | `/solutions/`, four areas    |
+| Product    | What does SG2 make?              | `/products/mamiz/`           |
+| Industries | Whose problems does it apply to? | `/industries/`, five sectors |
+| Work       | What has been done, and how?     | `/work/`                     |
 
 Restaurants are the current product market, not the company identity.
 

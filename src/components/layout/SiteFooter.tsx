@@ -59,6 +59,7 @@ export function SiteFooter() {
                   <Link className="footer-link text-[0.9375rem]" to={link.to}>
                     {link.label}
                   </Link>
+                  {link.note && <p className="text-sm text-on-dark-muted">{link.note}</p>}
                 </li>
               ))}
             </ul>

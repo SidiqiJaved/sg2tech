@@ -139,9 +139,11 @@ export function ContactPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Contact"
+        eyebrow={inquiry === 'demo' ? product.fullName : 'Contact'}
         title={
-          inquiry === 'demo' ? 'Request a product demo.' : 'What challenge are you trying to solve?'
+          inquiry === 'demo'
+            ? `Request a ${product.name} demo.`
+            : 'What challenge are you trying to solve?'
         }
         lead="Tell us a little about your organization. We will read it and reply to arrange a conversation. You do not need a finished brief."
       />
@@ -237,7 +239,7 @@ export function ContactPage() {
                   {(
                     [
                       ['custom', 'A business challenge or project'],
-                      ['demo', 'A product demo'],
+                      ['demo', `A demo of ${product.fullName}`],
                     ] as const
                   ).map(([v, l]) => (
                     <label
@@ -447,7 +449,7 @@ export function ContactPage() {
                   {status === 'sending'
                     ? 'Sending…'
                     : inquiry === 'demo'
-                      ? 'Request a demo'
+                      ? `Request a ${product.name} demo`
                       : 'Send message'}
                 </button>
               </div>
@@ -554,7 +556,7 @@ export function ContactPage() {
                 <dt className="t-h3">Product demonstration</dt>
                 <dd className="t-body mt-2 text-[0.95rem]">
                   For franchise organizations, restaurant groups and multi-location businesses
-                  interested in {product.name}.
+                  interested in {product.name}. {product.descriptor}
                 </dd>
               </div>
             </dl>

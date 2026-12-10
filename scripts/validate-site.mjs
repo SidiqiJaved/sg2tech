@@ -12,7 +12,7 @@ const routes = [
   '/solutions/marketing-intelligence',
   '/solutions/custom-software-integration',
   '/solutions/ai-workflows',
-  '/products/franchise-management',
+  '/products/mamiz',
   '/industries',
   '/work',
   '/about',
@@ -56,11 +56,11 @@ for (const [route, anchor] of [
   ['/about', 'people'],
   ['/work', 'how-we-deliver'],
   ['/work', 'demonstrations'],
-  ['/products/franchise-management', 'modules'],
-  ['/products/franchise-management', 'financial-analytics'],
-  ['/products/franchise-management', 'purchases'],
-  ['/products/franchise-management', 'inspections'],
-  ['/products/franchise-management', 'team-and-hours'],
+  ['/products/mamiz', 'modules'],
+  ['/products/mamiz', 'financial-analytics'],
+  ['/products/mamiz', 'purchases'],
+  ['/products/mamiz', 'inspections'],
+  ['/products/mamiz', 'team-and-hours'],
   ['/work', 'use-cases'],
   ['/solutions/custom-software-integration', 'integrations'],
   ['/work', 'documentation'],
@@ -69,7 +69,7 @@ for (const [route, anchor] of [
 
 // The product page tells the data-flow story in its HTML (no JavaScript needed). It carries one coded
 // product screen built from sample data (FinancialMock), so only tables and screenshot slots are barred.
-const productHtml = pages.get('/products/franchise-management')
+const productHtml = pages.get('/products/mamiz')
 for (const text of [
   'Delivery platform statements',
   'Imported',
@@ -158,6 +158,14 @@ for (const [route, html] of pages) {
   if (route.startsWith('/products/'))
     assert.doesNotMatch(copy, unlisted, `${route}: module that is not listed`)
 }
+// The product is Mamiz everywhere; the old name and URL are gone from every built page.
+for (const [route, html] of pages)
+  assert.doesNotMatch(
+    html,
+    /SG2 Franchise Management|products\/franchise-management/i,
+    `${route}: old product name or URL`,
+  )
+assert.match(productHtml, /"@type":"SoftwareApplication","name":"Mamiz"/)
 // Colour values live in the token file only.
 for (const entry of await readdir('src', { recursive: true })) {
   const file = entry.replaceAll('\\', '/')

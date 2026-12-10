@@ -1,6 +1,11 @@
 [
-  ["/solutions/franchise-management", "/products/franchise-management/", 301],
-  ["/solutions/financial-intelligence", "/products/franchise-management/", 301],
+  ["https://mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
+  ["http://mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
+  ["https://www.mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
+  ["http://www.mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
+  ["/products/franchise-management", "/products/mamiz/", 301],
+  ["/solutions/franchise-management", "/products/mamiz/", 301],
+  ["/solutions/financial-intelligence", "/products/mamiz/", 301],
   ["/services/custom-software-development", "/solutions/custom-software-integration/", 301],
   ["/services", "/solutions/", 301],
   ["/small-business", "/solutions/", 301],
@@ -10,6 +15,6 @@
   ["/expertise/data", "/solutions/enterprise-modernization/", 301],
   ["/expertise/intelligence", "/solutions/ai-workflows/", 301],
   ["/about/team", "/about/#people", 301],
-  ["/products/financial-intelligence", "/products/franchise-management/", 301],
-  ["/products", "/products/franchise-management/", 302]
+  ["/products/financial-intelligence", "/products/mamiz/", 301],
+  ["/products", "/products/mamiz/", 302]
 ]
