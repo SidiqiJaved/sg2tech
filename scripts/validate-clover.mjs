@@ -53,7 +53,7 @@ for (const phrase of [
 ])
   assert.ok(text.includes(phrase), `Missing unified policy disclosure: ${phrase}`)
 assert.match(privacy, /mailto:privacy@sg2tech.com/)
-assert.match(privacy, /1706 Amber Cir/)
+assert.doesNotMatch(privacy, /1706 Amber Cir/)
 assert.match(privacy, /id="mobile-information"/)
 for (const anchor of [
   'scope',

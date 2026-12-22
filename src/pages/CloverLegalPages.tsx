@@ -21,8 +21,7 @@ function LegalContact() {
     <p>
       Contact {company.legalName} at <a href="mailto:privacy@sg2tech.com">privacy@sg2tech.com</a>,{' '}
       <a href={contact.emailHref}>{contact.email}</a>, or{' '}
-      <a href={contact.phoneHref}>{contact.phone}</a>. Postal correspondence: 1706 Amber Cir,
-      Alexandria, VA 22304.
+      <a href={contact.phoneHref}>{contact.phone}</a>.
     </p>
   )
 }
