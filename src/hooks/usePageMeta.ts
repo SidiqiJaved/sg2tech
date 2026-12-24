@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { canonicalFor, metaFor } from '@/content/routes'
+import { canonicalFor, frozenMetaPaths, metaFor } from '@/content/routes'
 import { SITE_URL } from '@/content/site'
 import { isProduction } from '@/lib/env'
 
@@ -29,6 +29,9 @@ export function usePageMeta(pathname: string) {
       site_name: 'SG2 Technologies',
     }))
       setMeta('property', `og:${key}`, value)
+    const frozen = frozenMetaPaths.includes(meta.path)
+    if (frozen) document.head.querySelector('meta[property="og:locale"]')?.remove()
+    else setMeta('property', 'og:locale', 'en_US')
     for (const [key, value] of Object.entries({
       card: 'summary_large_image',
       title: meta.title,
@@ -36,6 +39,8 @@ export function usePageMeta(pathname: string) {
       image,
     }))
       setMeta('name', `twitter:${key}`, value)
+    if (frozen) document.head.querySelector('meta[name="twitter:image:alt"]')?.remove()
+    else setMeta('name', 'twitter:image:alt', meta.title)
     const preview = !isProduction
     if (preview) setMeta('name', 'robots', 'noindex,nofollow')
     else if (!meta.indexable) setMeta('name', 'robots', 'noindex')

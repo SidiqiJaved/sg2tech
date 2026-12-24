@@ -7,32 +7,6 @@
   # Indexing and form submission turn on only for the production deploy of sg2tech.com.
   # See scripts/deploy-env.mjs.
 
-# mamiz.app, once added to this site as a domain alias. These stay first so that no path rule
-# below can catch a mamiz.app request.
-[[redirects]]
-  from = "https://mamiz.app/*"
-  to = "https://sg2tech.com/products/mamiz/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://mamiz.app/*"
-  to = "https://sg2tech.com/products/mamiz/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "https://www.mamiz.app/*"
-  to = "https://sg2tech.com/products/mamiz/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "http://www.mamiz.app/*"
-  to = "https://sg2tech.com/products/mamiz/"
-  status = 301
-  force = true
-
 # Retired Clover policy: redirect both forms before static files and the 404 rule.
 [[redirects]]
   from = "/clover-privacy-policy"

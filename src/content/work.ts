@@ -1,5 +1,5 @@
 /**
- * Work, in clearly separate categories. Never move a typical scenario into client work.
+ * Work, in clearly separate categories. Never move a capability description into client work.
  */
 export interface CaseStudy {
   /** The client's name, or an approved anonymous description. */
@@ -12,31 +12,36 @@ export interface CaseStudy {
 // TODO(sg2): add only after written client permission. Named or anonymized is still open.
 export const caseStudy = null as CaseStudy | null
 
-/** Generic business problems, not client stories. */
+/** What we build: capability descriptions, not client stories. */
 export const useCases = [
   [
-    'Integration',
-    'Systems that don’t talk to each other',
-    'A multi-site operator re-keys orders from one system into another every day. Connecting them moves the data once, accurately.',
+    'Systems integration',
+    'Connected business systems',
+    'We connect order entry, finance and operations so teams can enter an order once and follow it through to invoicing.',
   ],
   [
-    'Analytics',
-    'Reports assembled by hand',
-    'A distributor’s weekly performance pack takes a day to build from three exports. A data pipeline and dashboard produce it from the same sources every time.',
+    'Data & analytics',
+    'Business intelligence and reporting',
+    'We bring data from multiple sources into dashboards that let managers compare performance by location, team or reporting period.',
   ],
   [
-    'Automation',
-    'Approvals and handoffs in email',
-    'Purchase and expense approvals chased across inboxes become a workflow application with clear owners and statuses.',
+    'Workflow automation',
+    'Purchase and expense approvals',
+    'We route requests to the right reviewer, keep receipts with each purchase and show staff which approvals are still pending.',
   ],
   [
-    'Custom application',
-    'A legacy tool nobody can change',
-    'An aging internal application the business depends on is rebuilt or extended without losing the rules it encodes.',
+    'Enterprise modernization',
+    'Modern applications and reporting',
+    'We update legacy applications and migrate reports in phases, checking each release against the business rules your team depends on.',
   ],
   [
-    'AI-enabled application',
-    'Questions the data could already answer',
-    'A services firm wants plain-language answers from its own operational data. An assistant answers plain-language questions from the firm’s own data and shows where each answer came from.',
+    'Artificial intelligence',
+    'AI agents and knowledge assistants',
+    'We build assistants that find approved information, cite their sources and prepare responses for your team to review.',
+  ],
+  [
+    'Marketing intelligence',
+    'Campaign performance across channels',
+    'We bring campaign costs, leads and conversions together so marketing teams can compare channels using the same definitions.',
   ],
 ] as const

@@ -44,16 +44,9 @@ const people: TeamMember[] = [
     photo: 'cassandra',
   },
   {
-    name: 'Tiernan Guinane',
-    title: 'Frontend Engineer, Client Requirements',
-    bio: 'Tiernan works at the point where client needs become software. He gathers and clarifies requirements with clients, designs and builds the frontend, and follows each requirement through to make sure it is met in the finished product.',
-    line: 'Turns client requirements into interfaces people can use, and checks that what is built matches what was asked for.',
-    photo: 'tiernan',
-  },
-  {
     name: 'Parvez Mashwani',
     title: 'Quality Assurance Engineer',
-    bio: 'Parvez makes sure SG2’s software does what the business needs, not only that it runs. He tests features end to end, validates business logic, and verifies financial calculations, royalty formulas and automated invoicing. He also tests integrations with Clover POS and kiosks, Uber Eats, DoorDash and Grubhub. A background in software engineering, backend development and relational databases lets him review requirements early and catch edge cases before release.',
+    bio: 'Parvez makes sure SG2’s software does what the business needs, not only that it runs. He tests financial reporting, invoicing and integrations with restaurant and delivery platforms. A background in software engineering, backend development and relational databases lets him review requirements early and catch edge cases before release.',
     line: 'Tests SG2’s software end to end, from business logic and financial calculations to third-party integrations.',
     photo: 'parvez',
   },
@@ -62,7 +55,7 @@ const people: TeamMember[] = [
 /** The About page grid. The founder comes first once `showFounder` is switched on. */
 export const teamMembers: TeamMember[] = showFounder ? [founder, ...people] : people
 
-/** The homepage strip: the four team members, always. */
+/** The homepage strip: the team members above, always. */
 export const teamStrip: TeamMember[] = people
 
 export const photoFor = (member: TeamMember) => publicImage('team', member.photo)

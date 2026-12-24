@@ -4,6 +4,8 @@ export interface RouteMeta {
   path: string
   title: string
   description: string
+  /** The page's name in breadcrumbs, when it differs from the first part of the title. */
+  crumb?: string
   /** Optional canonical path when it differs from the client route. */
   canonicalPath?: string
   /** Included in sitemap.xml */
@@ -37,16 +39,18 @@ export const routeMeta: RouteMeta[] = [
   {
     path: '/',
     shareImage: '/social/home.png',
-    title: 'SG2 Technologies | Engineering Clarity from Complexity',
-    description: `SG2 Technologies modernizes systems and reporting, connects business tools and builds AI workflows. ${product.fullName}. ${product.descriptor}`,
+    title: 'SG2 Technologies | Custom Software, Data Analytics & AI',
+    description:
+      'SG2 Technologies builds custom software, connects business systems and delivers data analytics and AI automation. Based in Arlington, Virginia.',
     indexable: true,
   },
   {
     path: '/industries',
+    crumb: 'Industries',
     shareImage: '/social/industries.png',
-    title: 'Industries | SG2 Technologies',
+    title: 'Industries We Serve | SG2 Technologies',
     description:
-      'How SG2 applies software, data and intelligence in healthcare, public services, multi-location businesses, marketing and media, and enterprise services.',
+      'Explore software, analytics and automation capabilities for healthcare, government, restaurants, marketing and professional services.',
     indexable: true,
   },
   {
@@ -54,69 +58,76 @@ export const routeMeta: RouteMeta[] = [
     // TODO(sg2): a dedicated 1200 x 630 share image for the platform, for approval.
     shareImage: '/social/home.png',
     title: product.fullName,
-    description: `${product.descriptor} Financial analytics, purchases, inspections, and team and hours for franchise organizations, restaurant groups and multi-location businesses.`,
+    description: `${product.descriptor} Financial Analytics, Purchases & Expenses, Inspections, and Team & Hours for independent restaurants, cafés, restaurant groups and franchises.`,
     indexable: true,
   },
   {
     path: '/solutions',
-    title: 'Solutions | SG2 Technologies',
+    crumb: 'Solutions',
+    title: 'Software, Data & AI Services | SG2 Technologies',
     description:
-      'Enterprise modernization, marketing intelligence, custom software and integration, and AI and agentic workflows from SG2 Technologies.',
+      'Explore custom software development, enterprise modernization, business intelligence, systems integration and AI automation services from SG2 Technologies.',
     indexable: true,
   },
   {
     path: '/solutions/enterprise-modernization',
+    crumb: 'Enterprise Modernization',
     shareImage: '/social/modernization.png',
-    title: 'Enterprise Modernization | SG2 Technologies',
+    title: 'Enterprise Application Modernization | SG2 Technologies',
     description:
-      'Modernize legacy applications, reporting, data platforms and manual workflows, including Tableau to Power BI migration.',
+      'Modernize legacy applications, migrate Tableau reports to Power BI and improve business processes with SG2 Technologies.',
     indexable: true,
   },
   {
     path: '/solutions/marketing-intelligence',
     shareImage: '/social/marketing-intelligence.png',
-    title: 'Marketing Intelligence | SG2 Technologies',
+    title: 'Marketing Intelligence & Analytics | SG2 Technologies',
     description:
-      'Unified campaign and channel measurement with Salesforce Marketing Cloud Intelligence, Power BI and marketing analytics.',
+      'Compare campaign performance, marketing spend and conversions with Salesforce Marketing Cloud Intelligence, Datorama and Power BI expertise.',
     indexable: true,
   },
   {
     path: '/solutions/custom-software-integration',
+    crumb: 'Custom Software & Systems Integration',
     shareImage: '/social/engineering.png',
-    title: 'Custom Software & Integration | SG2 Technologies',
+    title: 'Custom Software & API Development | SG2 Technologies',
     description:
-      'Custom software engineering, enterprise product development, connected business systems and system integrations.',
+      'SG2 Technologies builds custom business applications and APIs that connect enterprise systems and streamline daily operations.',
     indexable: true,
   },
   {
     path: '/solutions/ai-workflows',
     shareImage: '/social/ai-workflows.png',
-    title: 'AI & Agentic Workflows | SG2 Technologies',
+    title: 'AI Agents & Workflow Automation | SG2 Technologies',
     description:
-      'AI agents, agentic workflows, knowledge retrieval and decision support designed around your processes, with people approving the key steps.',
+      'Build AI assistants and automated workflows that help teams find information, prepare responses and complete routine business tasks with human oversight.',
     indexable: true,
   },
   {
     path: '/about',
+    crumb: 'About SG2 Technologies',
     shareImage: '/social/about.png',
-    title: 'About SG2 Technologies',
-    description: 'Who SG2 is: what we believe, our principles, our team and how we deliver.',
+    title: 'About SG2 Technologies | Arlington, Virginia',
+    description:
+      'Meet SG2 Technologies, LLC, an Arlington, Virginia software engineering company specializing in custom applications, data analytics, integration and AI.',
     indexable: true,
   },
   {
     path: '/work',
+    crumb: 'Our Work',
     shareImage: '/social/work.png',
-    title: 'Our Work | SG2 Technologies',
+    title: 'Software Engineering & Our Work | SG2 Technologies',
     description:
-      'Our software, typical problems we solve, and how we deliver: discovery, definition, engineering, testing and documentation.',
+      'Explore the software SG2 Technologies builds and discover our capabilities in systems integration, business intelligence, application development and AI.',
     indexable: true,
   },
   {
     path: '/contact',
+    crumb: 'Start a Conversation',
     shareImage: '/social/contact.png',
-    title: 'Start a Conversation | SG2 Technologies',
+    title: 'Contact SG2 Technologies | Arlington, Virginia',
     description:
-      'Tell SG2 about the business challenge you are trying to solve, or request a product demonstration.',
+      'Contact SG2 Technologies in Arlington, Virginia to discuss custom software development, business intelligence, enterprise modernization and AI automation.',
     indexable: true,
   },
 ]
@@ -125,6 +136,17 @@ export const routeMeta: RouteMeta[] = [
 export function canonicalFor(meta: RouteMeta) {
   return meta.canonicalPath ?? (meta.path === '/' ? '/' : `${meta.path}/`)
 }
+
+/**
+ * Pages whose search metadata is frozen: the Mamiz product page and the legal pages. Site-wide
+ * additions to sharing metadata (og:locale, twitter:image:alt) are left off these pages.
+ */
+export const frozenMetaPaths = [
+  '/products/mamiz',
+  '/eula',
+  '/privacy-policy',
+  '/terms-and-conditions',
+]
 
 export const notFoundMeta: RouteMeta = {
   path: '/404',

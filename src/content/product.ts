@@ -1,5 +1,5 @@
 /**
- * Mamiz: SG2's franchise management platform and its four modules.
+ * Mamiz: SG2's restaurant and franchise management software and its four modules.
  *
  * Only capabilities with a working screen or a recorded check in the product's own documents
  * belong here (see docs/franchise-product-phase1.md). Module names are the product's own, so the
@@ -12,7 +12,7 @@
 const brand = {
   name: 'Mamiz',
   mark: '™',
-  descriptor: 'Franchise management for multi-location restaurants.',
+  descriptor: 'Restaurant and franchise management software.',
 } as const
 
 export const product = {
@@ -27,8 +27,16 @@ export const product = {
     light: '/brand/mamiz/mamiz-logo-B-no-leaf.svg',
     onNavy: '/brand/mamiz/mamiz-logo-B-no-leaf-on-navy.svg',
   },
-  line: 'One platform. The capabilities your business needs.',
-  audience: 'For franchise organizations, restaurant groups and multi-location businesses.',
+  line: 'Sales, spending and operations in one place.',
+  audience:
+    'For independent restaurants, cafés, restaurant groups, franchise operators and franchise brands.',
+  /** The supporting line under the descriptor on the product page. */
+  summary:
+    'Track sales, delivery fees, purchases, inspections and employee hours, from a single café to a growing franchise.',
+  /** The public demo, with sample data. The stable root, never a redirected overview address. */
+  demoUrl: 'https://demo.mamiz.app/',
+  /** The product's own website: pricing, tours and the full restaurant story live there. */
+  siteUrl: 'https://mamiz.app/',
 } as const
 
 export type ModuleSlug = 'financial-analytics' | 'purchases' | 'inspections' | 'team-and-hours'
@@ -44,57 +52,63 @@ export const modules: ProductModule[] = [
   {
     slug: 'financial-analytics',
     name: 'Financial Analytics',
-    outcome:
-      'See sales, delivery-platform fees, payouts and royalties for every location, reconciled in one place.',
+    outcome: 'Compare recorded sales, delivery fees, payouts and royalties across locations.',
   },
   {
     slug: 'purchases',
-    name: 'Purchases',
-    outcome: 'Know what each location buys, and who approved it.',
+    name: 'Purchases & Expenses',
+    outcome: 'Review spending by supplier, check receipts and route purchases for approval.',
   },
   {
     slug: 'inspections',
     name: 'Inspections',
-    outcome: 'Run checklists at every location and follow up on what needs attention.',
+    outcome: 'Run location checklists, record findings and follow up on open items.',
   },
   {
     slug: 'team-and-hours',
     name: 'Team & Hours',
-    outcome: 'See who works at each location and the hours they log, without chasing timesheets.',
+    outcome: 'Review staff hours by location without chasing separate timesheets.',
   },
 ]
 
 export const moduleSlugs = modules.map((m) => m.slug)
 
 /**
- * What each module's screenshot shows, for its alt text. The images are captures of the product in
- * demo mode with invented data, in public/images/product/ as mamiz-<slug>-<dark|light>.webp.
+ * What each screenshot shows, for its alt text. The images are captures of the public demo
+ * (demo.mamiz.app, an invented restaurant group with sample data), in public/images/product/ as
+ * mamiz-<screen>-<dark|light>.webp. `overview` is the product page hero; each module has its own.
  */
-const screens: Record<ModuleSlug, [title: string, shows: string]> = {
+export type ScreenSlug = ModuleSlug | 'overview'
+
+const screens: Record<ScreenSlug, [title: string, shows: string]> = {
+  overview: [
+    'Business overview',
+    'location and date filters, quick actions for approvals, purchases and inspections, and sample recorded sales, orders and purchases',
+  ],
   'financial-analytics': [
-    'Financial overview',
-    'filters for location, vendor and date range, and sample figures for recorded sales, recorded orders and sales per order',
+    'Financial Analytics overview',
+    'filters for date range, locations and platforms, and sample recorded sales, completed orders, average order value, platform costs, payouts and royalty receivables',
   ],
   purchases: [
-    'Purchases overview',
-    'filters for location and date, and sample figures for recorded purchases by category, supplier and location',
+    'Purchases & Expenses overview',
+    'filters for location, supplier, approval and receipt status, and sample counts of purchases awaiting approval, outstanding bills and missing receipts',
   ],
   inspections: [
     'Inspections overview',
-    'sample counts of completed inspections and follow-ups, and lists of recent inspections and findings',
+    'filters for location, checklist and severity, and sample inspection scores, completion rate, critical findings and overdue corrective actions',
   ],
   'team-and-hours': [
-    'Team & Hours overview',
-    'sample recorded hours by location and recent time entries',
+    'Team & Hours weekly timesheet',
+    'daily hours for each employee and restaurant, and recorded, approved and pending hours for the week',
   ],
 }
 
-export function screenFor(slug: ModuleSlug) {
+export function screenFor(slug: ScreenSlug) {
   const [title, shows] = screens[slug]
   return {
     dark: `/images/product/mamiz-${slug}-dark.webp`,
     light: `/images/product/mamiz-${slug}-light.webp`,
-    alt: `A sample ${title} screen from ${product.name}, with ${shows}. All figures are sample data.`,
+    alt: `A ${title} screen from the ${product.name} public demo, with ${shows}. All names and figures are sample data.`,
   }
 }
 
@@ -132,11 +146,11 @@ export const outcomes: { label: string; modules: ModuleSlug[] }[] = [
 export const flowLines: Record<ModuleSlug, { in: string; out: string }> = {
   'financial-analytics': {
     in: 'Imported delivery platform statements, royalty rates and manual entries.',
-    out: 'Sales and orders by location, location rankings and royalty invoices as PDF files.',
+    out: 'Sales and orders by location, location rankings and royalty invoices.',
   },
   purchases: {
     in: 'Purchases and receipts entered by your team.',
-    out: 'Spending by category, supplier and location, approvals, payment records and a CSV export.',
+    out: 'Spending by supplier, category and location, plus approvals and payment records.',
   },
   inspections: {
     in: 'Checklist results, notes and photos entered by your team.',

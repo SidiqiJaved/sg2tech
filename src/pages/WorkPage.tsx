@@ -15,8 +15,8 @@ export function WorkPage() {
     <>
       <PageIntro
         eyebrow="Work"
-        title="What we build and how we build it."
-        lead="Our software, the problems we take on, and how we deliver."
+        title="Our work. Our engineering."
+        lead={`We built and operate ${product.markedName}. Explore the product, see what we build for other businesses and learn how we deliver a project.`}
       />
 
       {(caseStudy || !isProduction) && (
@@ -45,13 +45,23 @@ export function WorkPage() {
       )}
 
       <Section id="demonstrations" tone="soft">
-        <SectionHeader eyebrow="Our product" title="Our software." />
+        <SectionHeader eyebrow="Our product" title={`${product.name} for restaurant operators.`} />
         <div className="rule-tick mt-10 grid gap-4 pt-6 lg:grid-cols-2 lg:gap-16">
-          <h3 className="t-h3">{product.fullName}</h3>
+          <h3 className="t-h3">Sales, purchases and daily operations</h3>
           <div>
             <p className="t-body">
-              {product.descriptor} A software platform for franchise organizations, restaurant
-              groups and multi-location businesses.
+              Restaurant operators often review sales reports, delivery fees, receipts and staff
+              hours in separate systems. We built {product.name} to bring them together. A manager
+              can open a purchase, check the receipt and approve or reject it in one place.{' '}
+              <a
+                href={product.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Explore live demo<span className="sr-only"> (opens in a new tab)</span>
+              </a>{' '}
+              with sample restaurant data.
             </p>
             <Link to={product.path} className="arrow-link mt-2">
               Explore the platform <ArrowUpRight size={18} aria-hidden="true" />
@@ -62,9 +72,9 @@ export function WorkPage() {
 
       <Section id="use-cases">
         <SectionHeader
-          eyebrow="Examples"
-          title="Typical problems we solve."
-          lead="Situations where integration, application, automation and analytics work makes a difference."
+          eyebrow="Engineering capabilities"
+          title="What we build for businesses."
+          lead="We connect the systems your teams rely on, turn business data into reports and automate work that still moves through email and spreadsheets."
         />
         <ul className="mt-12 grid gap-x-16 md:grid-cols-2">
           {useCases.map(([kind, title, detail]) => (
@@ -78,10 +88,7 @@ export function WorkPage() {
       </Section>
 
       <Section id="how-we-deliver" tone="soft">
-        <SectionHeader
-          eyebrow="How we deliver"
-          title="Understand the problem, then build and test."
-        />
+        <SectionHeader eyebrow="How we deliver" title="From requirements to release." />
         <ApproachPath />
         <ol className="grid gap-x-16 md:grid-cols-2">
           {stages.map(([title, detail], i) => (
@@ -102,7 +109,7 @@ export function WorkPage() {
             <SectionHeader
               eyebrow="How we document our work"
               title="Documentation is part of the product."
-              lead="It keeps the work transparent while it is built, preserves continuity when people change, and lets you maintain the software long after delivery."
+              lead="We record requirements, design decisions, test results and deployment steps so your team can maintain the software after launch."
             />
             <p className="t-caption mt-8 max-w-md">
               Documentation is tailored to the scope and complexity of each engagement. Not every
@@ -130,13 +137,12 @@ export function WorkPage() {
           </div>
           <div className="t-lead space-y-6 lg:col-span-6 lg:col-start-7">
             <p>
-              Software should stay understandable, maintainable and adaptable as your organization
-              evolves. We favor clear structure over cleverness, and we explain our decisions so
-              that the people who inherit the system can work with it.
+              We organize the code, document key decisions and explain how the system works so your
+              team can make changes after launch.
             </p>
             <p>
-              After release, we improve the software based on how people actually use it, making
-              everyday workflows clearer and more effective.
+              When an engagement includes support after release, we improve the software based on
+              how people use it.
             </p>
           </div>
         </div>

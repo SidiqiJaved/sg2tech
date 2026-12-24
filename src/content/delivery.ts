@@ -10,11 +10,11 @@ export const stages = [
   ],
   [
     'Engineering & Integration',
-    'Applications, data pipelines, integrations and custom workflows are built in increments you can see and react to, and connected to the systems your teams already use.',
+    'We build and connect your software in stages. Your team can try each release and give feedback before the next one.',
   ],
   [
     'Testing & Validation',
-    'We check that the software does what the business needs, not only that it runs. Functionality is tested, defects are reviewed and fixed, requirements are verified, and findings feed the next iteration.',
+    'We test the software against your requirements, document issues and review release readiness with your team.',
   ],
 ] as const
 
@@ -22,9 +22,9 @@ export const documents = [
   ['Business and functional requirements', 'What the software must do, and why.'],
   ['Priorities and delivery plan', 'What matters most, and the order in which it is delivered.'],
   ['User workflows', 'How people move through the software to get their work done.'],
-  ['Architecture and integration documentation', 'How the pieces fit together and exchange data.'],
+  ['System overview', 'Which applications work together and what each one does.'],
   ['Technical decisions', 'The options considered and the reasons for the choice made.'],
   ['Testing and QA records', 'What was tested, what was found and how it was resolved.'],
-  ['Deployment documentation', 'How the software is released, configured and rolled back.'],
+  ['Release guidance', 'What your team needs to launch and support a release.'],
   ['Handover and support guidance', 'What the people who run the software need to know.'],
 ] as const

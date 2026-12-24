@@ -1,8 +1,4 @@
 [
-  ["https://mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
-  ["http://mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
-  ["https://www.mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
-  ["http://www.mamiz.app/*", "https://sg2tech.com/products/mamiz/", 301],
   ["/products/franchise-management", "/products/mamiz/", 301],
   ["/solutions/franchise-management", "/products/mamiz/", 301],
   ["/solutions/financial-intelligence", "/products/mamiz/", 301],

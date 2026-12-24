@@ -20,7 +20,7 @@ export const layers = [
   {
     name: 'Software',
     does: 'Puts it to work inside the processes and applications your teams use.',
-    without: 'Insight stays in a report nobody has time to act on.',
+    without: 'Staff have to check a separate report to see what needs attention.',
     step: 'Routed to the team',
     example: 'It is routed to the team that owns it, inside the workflow they use.',
   },

@@ -204,13 +204,12 @@ export function PrivacyPolicyPage() {
               rights.
             </p>
             <p>
-              Submit a request using the email, telephone or postal channels below. For requests
-              concerning Merchant Data, contact the relevant Merchant. We may verify identity using
-              information reasonably necessary to match the requester with the records and may ask
-              for clarification. An authorized agent may submit a request with evidence of
-              authority; we may also seek identity confirmation from the individual as permitted by
-              law. If an exception limits a request, we will explain the applicable reason where
-              required.
+              Submit a request using the email or telephone channels below. For requests concerning
+              Merchant Data, contact the relevant Merchant. We may verify identity using information
+              reasonably necessary to match the requester with the records and may ask for
+              clarification. An authorized agent may submit a request with evidence of authority; we
+              may also seek identity confirmation from the individual as permitted by law. If an
+              exception limits a request, we will explain the applicable reason where required.
             </p>
           </section>
           <section id="international">
@@ -231,8 +230,8 @@ export function PrivacyPolicyPage() {
               Questions, complaints and privacy requests may be sent to {company.legalName} at{' '}
               <a href="mailto:privacy@sg2tech.com">privacy@sg2tech.com</a>,{' '}
               <a href={contact.emailHref}>{contact.email}</a>, or{' '}
-              <a href={contact.phoneHref}>{contact.phone}</a>. Postal correspondence: 1706 Amber
-              Cir, Alexandria, VA 22304. You may also contact the responsible Merchant directly.
+              <a href={contact.phoneHref}>{contact.phone}</a>. You may also contact the responsible
+              Merchant directly.
             </p>
           </section>
         </div>

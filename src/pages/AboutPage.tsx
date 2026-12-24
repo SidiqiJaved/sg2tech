@@ -18,13 +18,12 @@ export function AboutPage() {
       <section className="about-open on-dark">
         <div className="container-page">
           <p className="t-label text-accent-lift">About SG2</p>
-          <h1 className="about-title">
-            Technology should serve the organization. <span>Not the other way around.</span>
-          </h1>
+          <h1 className="about-title">Software built around your operations.</h1>
           <div className="about-open-foot">
             <p className="t-lead max-w-3xl">
-              SG2 Technologies builds software, data platforms and AI for organizations with complex
-              operations, and makes its own software products.
+              SG2 Technologies builds business software, connects data and automates routine work.
+              We also develop and operate {product.name}, our restaurant and franchise management
+              platform.
             </p>
           </div>
         </div>
@@ -93,7 +92,7 @@ export function AboutPage() {
               ))}
             </ol>
             <Link to="/work/#how-we-deliver" className="arrow-link mt-6">
-              How we deliver, in full <ArrowUpRight size={18} aria-hidden="true" />
+              See our delivery process <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>

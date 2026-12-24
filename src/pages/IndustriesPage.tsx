@@ -10,8 +10,8 @@ export function IndustriesPage() {
     <>
       <PageIntro
         eyebrow="Industries"
-        title="Different industries. Familiar complexity."
-        lead="Every sector has its own language, systems and obligations. Underneath, the challenge is often the same: information and work that do not connect."
+        title="How we work across industries."
+        lead="The systems and requirements vary by industry. We start by mapping how your teams collect information, make decisions and deliver services."
       />
       <Section className="!pb-0">
         <h2 className="sr-only">Industries we engineer for</h2>
@@ -51,8 +51,8 @@ export function IndustriesPage() {
         })}
       </Section>
       <CtaBand
-        title="Which challenge sounds familiar?"
-        lead="Describe it in the words your organization uses. We will take it from there."
+        title="What would you like to improve?"
+        lead="Describe it in the words your organization uses. Tell us which systems you use and where work slows down."
       />
     </>
   )

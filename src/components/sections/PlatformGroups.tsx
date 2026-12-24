@@ -9,13 +9,13 @@ export function PlatformGroups() {
     <>
       <div className="platform-group rule-tick">
         <h3 id="platforms-delivered" className="t-label text-accent-text">
-          Integrations delivered by SG2
+          Point-of-sale & delivery platforms
         </h3>
         <LogoBand labelledBy="platforms-delivered" />
       </div>
       <div className="platform-group rule-tick mt-8">
         <h3 id="platforms-team" className="t-label text-accent-text">
-          Platforms our team works in
+          Data, analytics & marketing platforms
         </h3>
         <LogoRow items={teamPlatforms} labelledBy="platforms-team" />
       </div>

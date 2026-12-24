@@ -145,7 +145,11 @@ export function ContactPage() {
             ? `Request a ${product.name} demo.`
             : 'What challenge are you trying to solve?'
         }
-        lead="Tell us a little about your organization. We will read it and reply to arrange a conversation. You do not need a finished brief."
+        lead={
+          inquiry === 'demo'
+            ? `Tell us about your restaurant and which parts of ${product.name} you’d like to see. We’ll email you to arrange a walkthrough.`
+            : 'Tell us what you want to improve and which tools you use today. We’ll email you to discuss the next step.'
+        }
       />
 
       <div className="py-14 sm:py-20">
@@ -273,7 +277,7 @@ export function ContactPage() {
                     Which modules are you interested in? (optional)
                   </legend>
                   <p id="modules-hint" className="t-caption">
-                    Leave all unticked and we will help you choose.
+                    Not sure yet? Leave this blank and we’ll help you choose.
                   </p>
                   <div className="mt-3 grid gap-x-6 sm:grid-cols-2">
                     {productModules.map((m) => (
@@ -555,8 +559,8 @@ export function ContactPage() {
               <div className="rule-tick pt-5">
                 <dt className="t-h3">Product demonstration</dt>
                 <dd className="t-body mt-2 text-[0.95rem]">
-                  For franchise organizations, restaurant groups and multi-location businesses
-                  interested in {product.name}. {product.descriptor}
+                  Explore {product.name} for an independent restaurant, café, restaurant group or
+                  franchise. {product.descriptor}
                 </dd>
               </div>
             </dl>

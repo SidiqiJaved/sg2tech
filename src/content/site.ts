@@ -9,6 +9,18 @@ export const company = {
   legalName: 'SG2 Technologies, LLC',
   tagline: 'Software. Data. Intelligence.',
   positioning: 'Engineering clarity from complexity.',
+  /** The primary business areas, for structured data. */
+  capabilities: [
+    'Custom software development',
+    'Enterprise modernization',
+    'API development and systems integration',
+    'Business intelligence and data analytics',
+    'Marketing intelligence and analytics',
+    'AI agents and workflow automation',
+  ],
+  /** Used in search metadata and structured data, not shown on the page. */
+  description:
+    'SG2 Technologies, LLC is a software engineering company based in Arlington, Virginia, specializing in custom software development, enterprise modernization, data analytics, systems integration and artificial intelligence.',
   connected:
     'A system is only as useful as the connections inside it. We design software, data and intelligence to work as one.',
   year: new Date().getFullYear(),
@@ -18,9 +30,13 @@ export const contact = {
   email: 'hello@sg2tech.com',
   phone: '+1 (202) 468-1590',
   phoneHref: 'tel:+12024681590',
+  /** The phone number as structured data expects it. */
+  telephone: '+1-202-468-1590',
   emailHref: 'mailto:hello@sg2tech.com',
   linkedinHref: 'https://www.linkedin.com/company/sg2-technologies-llc/',
   location: 'Arlington, Virginia',
+  /** City, state and country only. Never add a street address or postal code. */
+  address: { locality: 'Arlington', region: 'VA', country: 'US' },
 } as const
 
 export interface NavLink {
@@ -36,7 +52,10 @@ export interface NavLink {
   collapsible?: boolean
 }
 
-const solutionLinks: NavLink[] = offerings.map(({ name, path }) => ({ label: name, to: path }))
+const solutionLinks: NavLink[] = offerings.map(({ name, navName, path }) => ({
+  label: navName ?? name,
+  to: path,
+}))
 const product: NavLink = {
   label: productInfo.fullName,
   note: productInfo.descriptor,

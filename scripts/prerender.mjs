@@ -10,9 +10,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const serverDir = join(root, 'dist-server')
 
-const { render, canonicalFor, routeMeta, notFoundMeta, product, SITE_URL } = await import(
-  pathToFileURL(join(serverDir, 'entry-server.js')).href
-)
+const {
+  render,
+  canonicalFor,
+  frozenMetaPaths,
+  routeMeta,
+  notFoundMeta,
+  product,
+  SITE_URL,
+  company,
+  contact,
+  offerings,
+} = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href)
 
 const template = await readFile(join(dist, 'index.html'), 'utf8')
 
@@ -35,16 +44,58 @@ console.log(
 )
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
+// One Organization entity, defined on the homepage and referenced by @id everywhere else.
+// City, state and country only: never a street address, postal code or coordinates.
+const ORG_ID = `${SITE_URL}/#organization`
+const WEBSITE_ID = `${SITE_URL}/#website`
 const orgJsonLd = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'SG2 Technologies, LLC',
-  url: SITE_URL,
+  '@id': ORG_ID,
+  name: company.name,
+  legalName: company.legalName,
+  url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
-  email: 'hello@sg2tech.com',
-  telephone: '+1-202-468-1590',
-  slogan: 'Engineering clarity from complexity.',
-  description: routeMeta.find((r) => r.path === '/').description,
+  email: contact.email,
+  telephone: contact.telephone,
+  slogan: company.positioning,
+  description: company.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: contact.address.locality,
+    addressRegion: contact.address.region,
+    addressCountry: contact.address.country,
+  },
+  sameAs: [contact.linkedinHref],
+  knowsAbout: company.capabilities,
+}
+
+const websiteJsonLd = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: company.name,
+  alternateName: 'SG2Tech',
+  url: `${SITE_URL}/`,
+  inLanguage: 'en-US',
+  publisher: { '@id': ORG_ID },
+}
+
+const homeJsonLd = { '@context': 'https://schema.org', '@graph': [orgJsonLd, websiteJsonLd] }
+
+/** Service entity for each solution page, built from the same content as the page. */
+function serviceJsonLd(meta) {
+  const item = offerings.find((o) => o.path === canonicalFor(meta))
+  if (!item) return null
+  const url = SITE_URL + item.path
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: item.name,
+    serviceType: item.serviceType,
+    description: item.summary,
+    url,
+    provider: { '@id': ORG_ID },
+  }
 }
 
 const productJsonLd = {
@@ -59,7 +110,7 @@ const productJsonLd = {
 }
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`
-const pageName = (meta) => meta.title.split(' | ')[0]
+const pageName = (meta) => meta.crumb ?? meta.title.split(' | ')[0]
 
 /** Home > section > page, using only pages that exist. */
 function breadcrumbs(meta) {
@@ -78,6 +129,7 @@ function breadcrumbs(meta) {
 
 function head(meta, { home = false } = {}) {
   const url = SITE_URL + canonicalFor(meta)
+  const frozen = frozenMetaPaths.includes(meta.path)
   const robots = NOINDEX ? 'noindex,nofollow' : meta.indexable ? '' : 'noindex'
   const canonical = meta.indexable && !NOINDEX && meta.path !== '/404'
   const tags = [
@@ -87,6 +139,7 @@ function head(meta, { home = false } = {}) {
     canonical ? `<link rel="canonical" href="${url}" />` : '',
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="SG2 Technologies" />`,
+    frozen ? '' : `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     canonical ? `<meta property="og:url" content="${url}" />` : '',
@@ -98,7 +151,9 @@ function head(meta, { home = false } = {}) {
     `<meta name="twitter:title" content="${esc(meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(meta.description)}" />`,
     `<meta name="twitter:image" content="${SITE_URL}${meta.shareImage ?? '/social/home.png'}" />`,
-    home ? jsonLd(orgJsonLd) : meta.indexable ? jsonLd(breadcrumbs(meta)) : '',
+    frozen ? '' : `<meta name="twitter:image:alt" content="${esc(meta.title)}" />`,
+    home ? jsonLd(homeJsonLd) : meta.indexable ? jsonLd(breadcrumbs(meta)) : '',
+    meta.indexable && serviceJsonLd(meta) ? jsonLd(serviceJsonLd(meta)) : '',
     canonicalFor(meta) === product.path ? jsonLd(productJsonLd) : '',
   ]
   return tags.filter(Boolean).join('\n    ')

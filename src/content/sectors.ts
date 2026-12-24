@@ -18,7 +18,7 @@ export const sectors: readonly Sector[] = [
     id: 'healthcare',
     name: 'Healthcare & Life Sciences',
     challenge:
-      'Clinical, operational and financial information sits in separate systems, and skilled people spend hours moving it between them.',
+      'We help teams bring operational and financial reporting together and route exceptions to the right reviewer.',
     applications: [
       'Reporting and data platform modernization',
       'Connected systems and integration',
@@ -30,7 +30,7 @@ export const sectors: readonly Sector[] = [
     id: 'government',
     name: 'Government & Public Services',
     challenge:
-      'Long-lived systems and manual processes slow services down, and reporting arrives after the decisions it should inform.',
+      'We modernize legacy applications, connect program data and simplify performance reporting for public service teams.',
     applications: [
       'Legacy application modernization',
       'Program and performance reporting',
@@ -42,7 +42,7 @@ export const sectors: readonly Sector[] = [
     id: 'multi-location',
     name: 'Restaurants & Multi-location',
     challenge:
-      'Sales, fees, payments and daily operations are spread across every location and channel.',
+      'Mamiz helps operators compare sales, delivery fees, purchases and staff hours across locations.',
     applications: [
       'Point of sale and delivery platform integration',
       'Consistent reporting across locations',
@@ -54,7 +54,7 @@ export const sectors: readonly Sector[] = [
     id: 'marketing-media',
     name: 'Marketing & Media',
     challenge:
-      'Campaign results arrive from many channels in different shapes, and effectiveness is hard to demonstrate.',
+      'We align campaign data across channels so teams can compare spend, leads and conversions.',
     applications: [
       'Cross-channel campaign measurement',
       'Marketing data integration',
@@ -66,7 +66,7 @@ export const sectors: readonly Sector[] = [
     id: 'enterprise',
     name: 'Enterprise & Professional Services',
     challenge:
-      'Sales, delivery and finance run on different systems, and leaders assemble the picture by hand.',
+      'We connect sales, project delivery and finance so leaders can track work from the first inquiry to invoicing.',
     applications: [
       'CRM and system integration',
       'Enterprise business intelligence',

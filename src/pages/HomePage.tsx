@@ -31,8 +31,9 @@ export function HomePage() {
           </div>
           <div>
             <p className="t-lead !text-wrap">
-              We modernize outdated systems and reporting, connect the tools your teams depend on,
-              and build AI into the way work gets done.
+              We help growing businesses and enterprises modernize legacy systems, connect their
+              data, automate operations and build intelligent software that solves real business
+              problems.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
               <Button to="/contact/">Start a conversation</Button>
@@ -50,7 +51,7 @@ export function HomePage() {
       <Section id="solutions" labelledBy="solutions-title">
         <SectionHeader
           title={<span id="solutions-title">What we solve.</span>}
-          lead="We start with what is slow, unclear or unreliable. The technology follows."
+          lead="Where does your team lose time, re-enter information or wait for a report?"
         />
         <SolutionList />
       </Section>
@@ -70,7 +71,7 @@ export function HomePage() {
 
       <Section id="platforms" labelledBy="platforms-title">
         <SectionHeader
-          title={<span id="platforms-title">The systems we work with.</span>}
+          title={<span id="platforms-title">Some of the systems we work with.</span>}
           className="mb-10"
         />
         <PlatformGroups />
@@ -87,7 +88,16 @@ export function HomePage() {
           lead={
             <>
               <span className="mb-3 block font-semibold">{product.descriptor}</span>
-              {product.line} {product.audience}
+              {product.line} {product.audience}{' '}
+              <a
+                href={product.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Explore live demo<span className="sr-only"> (opens in a new tab)</span>
+              </a>{' '}
+              with sample restaurant data. No signup required.
             </>
           }
         />
@@ -111,7 +121,7 @@ export function HomePage() {
 
       <Section id="industries" labelledBy="industries-title" divider>
         <SectionHeader
-          title={<span id="industries-title">Different industries. Familiar complexity.</span>}
+          title={<span id="industries-title">How we work across industries.</span>}
           className="mb-8"
         />
         <ul className="home-modules">
@@ -134,8 +144,8 @@ export function HomePage() {
           <SectionHeader title={<span id="work-title">How we work.</span>} />
           <div>
             <p className="t-lead">
-              We learn how the business runs, agree what to build, deliver it in steps you can see
-              and test it against real needs. Everything is documented so your team can maintain it.
+              We agree on what to build, deliver it in stages and test it with your team. We
+              document the decisions your team will need after launch.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-8">
               <Link to="/work/" className="arrow-link">
@@ -171,7 +181,7 @@ export function HomePage() {
         id="contact"
         eyebrow=""
         title="What challenge are you trying to solve?"
-        lead="Describe it in your own words. You do not need a finished brief."
+        lead="Whether you’re replacing a legacy system, connecting scattered data or exploring AI automation, tell us what you’d like to improve."
         primary={{ label: 'Start a conversation', to: '/contact/' }}
         visual={<Converge />}
       />

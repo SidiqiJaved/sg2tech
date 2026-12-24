@@ -1,8 +1,8 @@
-import { screenFor, type ModuleSlug } from '@/content/product'
+import { screenFor, type ScreenSlug } from '@/content/product'
 import { cn } from '@/lib/cn'
 
 /**
- * A module's screenshot: the dark capture in the default theme, the light one in the light theme.
+ * A product screenshot (a module, or the overview in the hero): the dark capture in the default theme, the light one in the light theme.
  * `eager` is for the picture at the top of the page.
  */
 export function ProductScreen({
@@ -10,7 +10,7 @@ export function ProductScreen({
   eager = false,
   className,
 }: {
-  slug: ModuleSlug
+  slug: ScreenSlug
   eager?: boolean
   className?: string
 }) {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { photoFor, teamStrip } from '@/content/team'
 
-/** Homepage "Meet the team": four columns, with a photo only where one has been added. */
+/** Homepage "Meet the team": three columns, with a photo only where one has been added. */
 export function TeamStrip() {
   return (
     <>

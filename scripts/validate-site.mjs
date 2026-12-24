@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { formsEnabled } from './deploy-env.mjs'
+import { formsEnabled, isProduction } from './deploy-env.mjs'
 
 const routes = [
   '/',
@@ -90,13 +90,39 @@ assert.doesNotMatch(
   'Product page: no screenshots, tables or unverified sources',
 )
 
-// Each module shows its own screenshot, in both themes, and each file is built.
-for (const slug of ['financial-analytics', 'purchases', 'inspections', 'team-and-hours'])
+// The hero shows the business overview and each module its own screenshot, in both themes, and
+// each file is built.
+for (const slug of [
+  'overview',
+  'financial-analytics',
+  'purchases',
+  'inspections',
+  'team-and-hours',
+])
   for (const theme of ['dark', 'light']) {
     const src = `/images/product/mamiz-${slug}-${theme}.webp`
     assert.ok(productHtml.includes(`src="${src}"`), `Product page: missing ${src}`)
     await readFile(join('dist', src))
   }
+
+// Customer names: the current display name only, rendered once-encoded (as text, or as the logo's
+// alt text once a logo file exists), and no retired names.
+for (const route of ['/', '/products/mamiz'])
+  assert.ok(
+    /(>|alt=")Phoenix Hot Chicken &amp; Platters(<|")/.test(pages.get(route)),
+    `${route}: customer name`,
+  )
+for (const [route, html] of pages) {
+  assert.doesNotMatch(html, /smack/i, `${route}: retired customer name`)
+  assert.doesNotMatch(html, /&amp;amp;|localhost/i, `${route}: double encoding or localhost link`)
+}
+// Production never shows the draft client-work slot.
+if (isProduction())
+  assert.doesNotMatch(
+    pages.get('/work'),
+    /awaiting written client permission|Client engagements delivered by SG2/i,
+    '/work: draft client-work slot in production',
+  )
 
 const contact = pages.get('/contact')
 if (formsEnabled()) assert.match(contact, /<form[^>]*name="contact"[^>]*data-netlify="true"/)
@@ -192,5 +218,60 @@ for (const [route, html] of pages) {
     `${route}: theme applied by an inline script in the head`,
   )
   assert.ok(html.includes('class="theme-button'), `${route}: theme button`)
+}
+// Search metadata and structured data: one Organization entity (on the homepage), referenced by
+// @id; a WebSite entity; a Service entity on each solution page; no street address anywhere.
+const SITE = (process.env.VITE_SITE_URL ?? 'https://sg2tech.com').replace(/\/$/, '')
+const ORG_ID = `${SITE}/#organization`
+const titles = new Set()
+for (const [route, html] of pages) {
+  const head = html.split('</head>')[0] ?? ''
+  const title = head.match(/<title>([^<]*)<\/title>/)?.[1]
+  assert.ok(title && !titles.has(title), `${route}: unique title`)
+  titles.add(title)
+  assert.match(head, /<meta name="description" content="[^"]{50,}"/, `${route}: description`)
+  for (const tag of ['og:title', 'og:description', 'og:image', 'og:image:alt'])
+    assert.match(head, new RegExp(`<meta property="${tag}" content="[^"]+"`), `${route}: ${tag}`)
+  assert.match(head, /<meta property="og:site_name" content="SG2 Technologies"/)
+  // The product and legal pages keep their metadata as it was; every other page states its locale.
+  const frozen = ['/products/mamiz', '/eula', '/privacy-policy', '/terms-and-conditions']
+  if (frozen.includes(route)) assert.doesNotMatch(head, /og:locale|twitter:image:alt/)
+  else assert.match(head, /<meta property="og:locale" content="en_US"/, `${route}: og:locale`)
+  for (const tag of ['twitter:title', 'twitter:description', 'twitter:image'])
+    assert.match(head, new RegExp(`<meta name="${tag}" content="[^"]+"`), `${route}: ${tag}`)
+  assert.doesNotMatch(
+    html,
+    /streetAddress|postalCode|"geo"|Amber Cir|22304/i,
+    `${route}: no street address, postal code or coordinates`,
+  )
+  const blocks = [...head.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)].map(
+    (m) => JSON.parse(m[1]),
+  )
+  const entities = blocks.flatMap((b) => b['@graph'] ?? [b])
+  const orgs = entities.filter((e) => e['@type'] === 'Organization' && e['@id'] === ORG_ID)
+  assert.equal(orgs.length, route === '/' ? 1 : 0, `${route}: Organization defined once, on home`)
+  if (route === '/') {
+    const [org] = orgs
+    assert.equal(org.name, 'SG2 Technologies')
+    assert.equal(org.legalName, 'SG2 Technologies, LLC')
+    assert.equal(org.url, `${SITE}/`)
+    assert.deepEqual(org.sameAs, ['https://www.linkedin.com/company/sg2-technologies-llc/'])
+    assert.deepEqual(Object.keys(org.address).sort(), [
+      '@type',
+      'addressCountry',
+      'addressLocality',
+      'addressRegion',
+    ])
+    const site = entities.find((e) => e['@type'] === 'WebSite')
+    assert.equal(site?.['@id'], `${SITE}/#website`, 'Home: WebSite entity')
+    assert.equal(site.publisher['@id'], ORG_ID)
+  }
+  const services = entities.filter((e) => e['@type'] === 'Service')
+  if (route.startsWith('/solutions/')) {
+    assert.equal(services.length, 1, `${route}: one Service entity`)
+    assert.equal(services[0]['@id'], `${SITE}${route}/#service`)
+    assert.equal(services[0].provider['@id'], ORG_ID)
+    assert.ok(!('offers' in services[0]) && !('aggregateRating' in services[0]))
+  } else assert.equal(services.length, 0, `${route}: no Service entity`)
 }
 console.log(`Site OK: ${routes.length} routes, links, anchors, contact schema and SMS disclosures`)

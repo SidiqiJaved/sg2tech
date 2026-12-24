@@ -1,6 +1,7 @@
 /**
  * The four solution areas. Describe capabilities only: nothing here may read as a completed
- * client engagement, and every example is labelled as a typical scenario on the page. No em dashes.
+ * client engagement. Each example, shown under "How it works", describes the process, never a
+ * client or a result. No em dashes.
  */
 export type OfferingId = 'modernization' | 'marketing' | 'custom' | 'ai'
 
@@ -9,6 +10,10 @@ type Pair = readonly [title: string, detail: string]
 export interface Offering {
   id: OfferingId
   name: string
+  /** The kind of service, for structured data on the service page. */
+  serviceType: string
+  /** A shorter label for the header menu and footer, where the full name would wrap. */
+  navName?: string
   path: string
   /** One line used on the homepage and solutions index. */
   summary: string
@@ -31,29 +36,30 @@ export const offerings: readonly Offering[] = [
   {
     id: 'modernization',
     name: 'Enterprise Modernization',
+    serviceType: 'Enterprise application modernization',
     path: '/solutions/enterprise-modernization/',
     summary:
-      'Replace aging applications, reports and manual routines without losing what the business depends on.',
+      'Modernize legacy applications, migrate reporting platforms and replace manual processes while keeping daily operations running.',
     headline: 'Modernize without losing what works.',
-    lead: 'We move aging applications, reporting and manual routines onto foundations your teams can rely on and change.',
+    lead: 'We update applications and reports in stages so your team can keep working during the transition.',
     problem: {
-      title: 'Old systems make every change expensive.',
-      lead: 'The business has moved on. The tools underneath it have not.',
+      title: 'When updating a critical system carries risk.',
+      lead: 'A change to one application can affect reports, integrations and daily operations.',
       points: [
-        'An application nobody wants to touch still runs a critical process.',
+        'A critical application depends on undocumented business rules.',
         'Reports take days to assemble, and two of them disagree.',
-        'Work moves through spreadsheets, email and memory.',
+        'Staff track approvals in spreadsheets and rely on email for updates.',
       ],
     },
     deliverTitle: 'What we deliver',
     deliver: [
       [
         'Application modernization',
-        'Rebuild or extend legacy applications while keeping the business rules they encode.',
+        'Update critical applications while preserving the business rules your team relies on.',
       ],
       [
-        'Reporting you can trust, on a current platform',
-        'Business intelligence modernization and report migration, including Tableau to Power BI.',
+        'Report migration and validation',
+        'Business intelligence modernization and report migration, including Tableau to Power BI, with figures checked against the old reports.',
       ],
       [
         'Data platform modernization',
@@ -67,12 +73,12 @@ export const offerings: readonly Offering[] = [
     togetherTitle: 'What modernization changes',
     applies: {
       software: 'Applications and workflows rebuilt around how the work is done now.',
-      data: 'History migrated, reconciled against the old source and kept traceable.',
+      data: 'Your team can compare past and current figures and trace them to their source.',
       intelligence: 'Reporting that shows what needs a decision, not only what happened.',
     },
     example: {
-      title: 'Moving monthly reporting to a current platform',
-      text: 'A services firm moves its monthly reporting from a legacy tool to Power BI. Each figure is checked against the old report before the old report is retired.',
+      title: 'Moving from Tableau to Power BI',
+      text: 'We migrate your Tableau reports to Power BI. Your team can compare the results and review any differences before retiring the original reports.',
     },
     industries:
       'Long-lived systems and manual reporting are common to healthcare, public services and professional services alike.',
@@ -81,48 +87,47 @@ export const offerings: readonly Offering[] = [
   },
   {
     id: 'marketing',
-    name: 'Marketing Intelligence',
+    name: 'Marketing Intelligence & Analytics',
+    serviceType: 'Marketing intelligence and analytics',
     path: '/solutions/marketing-intelligence/',
-    summary: 'Measure campaigns and channels the same way, and see which ones produce results.',
-    headline: 'Know what your marketing achieves.',
-    lead: 'We bring campaign and channel information into one measured view, so results can be compared and questioned.',
+    summary:
+      'Bring campaign data together, compare performance across channels and see where your marketing budget delivers results.',
+    headline: 'See which campaigns generate leads.',
+    lead: 'We connect campaign spend, leads and conversions so you can compare performance across channels.',
     problem: {
-      title: 'Every channel reports its own version of success.',
+      title: 'Campaign metrics differ across platforms.',
       lead: 'Marketing information is fragmented by design: each platform measures what it can see.',
       points: [
         'Two reports disagree about the same campaign.',
-        'The week goes into assembling numbers instead of reading them.',
-        'Nobody can say which channels create customers and which only create activity.',
+        'Teams spend hours combining exports before they can review performance.',
+        'Campaign reports show clicks and leads, but sales records sit in a separate system.',
       ],
     },
     deliverTitle: 'What we deliver',
     deliver: [
       [
         'Unified campaign and channel measurement',
-        'Channels compared on shared definitions instead of each platform’s own.',
+        'Compare campaign spend, leads and conversions across channels using consistent definitions.',
       ],
       [
         'Salesforce Marketing Cloud Intelligence',
         'Marketing data consolidation and performance reporting (formerly Datorama).',
       ],
       [
-        'Power BI reporting',
-        'Marketing performance dashboards built around the decisions they support.',
+        'Executive dashboards',
+        'Power BI dashboards for marketing performance, built around the decisions they support.',
       ],
-      [
-        'Marketing analytics',
-        'Campaign measurement, attribution and customer journey analysis, with reporting that refreshes itself.',
-      ],
+      ['Marketing analytics', 'See which campaigns contribute to leads and sales.'],
     ],
-    togetherTitle: 'What a measured view changes',
+    togetherTitle: 'How teams compare campaign results',
     applies: {
-      software: 'Connectors and reporting tools that remove manual exports.',
-      data: 'One model for spend, response and results, with agreed definitions.',
+      software: 'Review performance across channels in one dashboard.',
+      data: 'Compare costs and results using the same definition of a lead.',
       intelligence: 'Highlights what changed and what deserves a closer look.',
     },
     example: {
-      title: 'One definition of a lead',
-      text: 'A membership organization compares email, search and event campaigns after agreeing one definition of a lead and measuring every channel against it.',
+      title: 'Comparing campaign performance',
+      text: 'We agree on what counts as a lead, align campaign names across channels and connect spend to results. Your team can then compare cost per lead across email, paid search and events.',
     },
     industries:
       'Any organization that markets through several channels meets the same problem, from health services to media and professional services.',
@@ -131,15 +136,17 @@ export const offerings: readonly Offering[] = [
   },
   {
     id: 'custom',
-    name: 'Custom Software & Integration',
+    name: 'Custom Software & Systems Integration',
+    serviceType: 'Custom software development, API development and systems integration',
+    navName: 'Custom Software & Integration',
     path: '/solutions/custom-software-integration/',
     summary:
-      'Software for the work off-the-shelf tools cannot handle, connected to the systems you already run.',
+      'Build software around the way your teams work and connect the systems they already use.',
     headline: 'Software built around the way you work.',
-    lead: 'If a standard product fits, use it. When the workflow is distinctive or several systems must work as one, we engineer what is missing.',
+    lead: 'We build applications and integrations for workflows your existing tools cannot handle.',
     problem: {
-      title: 'The tools do not fit, so people work around them.',
-      lead: 'Custom software earns its cost when the gaps are filled by hand every day.',
+      title: 'Where manual handoffs slow work down.',
+      lead: 'Repeated data entry and file transfers can delay orders, approvals and invoices.',
       points: [
         'The same information is typed into more than one system.',
         'A process lives in spreadsheets because no product matches it.',
@@ -154,53 +161,55 @@ export const offerings: readonly Offering[] = [
       ],
       [
         'Enterprise product development',
-        'Product discipline from scope through release, with maintainable code.',
+        'We define the release scope, build the application and document how to maintain it.',
       ],
       [
         'Connected business systems',
         'Finance, CRM, operations and multi-location tools working from the same information.',
       ],
       [
-        'System integrations',
-        'APIs and data pipelines between your systems and the services you rely on.',
+        'API development and integration',
+        'We build APIs that connect your applications so sales, finance and operations can work from the same records.',
       ],
     ],
     togetherTitle: 'What a connected system changes',
     applies: {
-      software: 'The application, its interfaces and the integrations behind it.',
+      software:
+        'Teams can complete a task without switching between applications to copy information.',
       data: 'Entered once, kept consistent and trusted wherever it appears.',
       intelligence: 'Alerts and decision support where they help someone act.',
     },
     example: {
-      title: 'Orders typed once',
-      text: 'A distributor connects order entry to finance, so an order is entered once and appears correctly in both.',
+      title: 'From order entry to finance',
+      text: 'When a sales rep enters an order, the finance team can review it for invoicing and flag missing details without retyping the order.',
     },
     industries:
       'Disconnected systems appear in distribution, public services, healthcare administration and any organization that has grown tool by tool.',
-    closing: 'Tell us what you need to build.',
-    cta: 'Tell us what your team re-enters, exports or works around.',
+    closing: 'What would you like to build?',
+    cta: 'Tell us where your team re-enters data or switches between tools.',
   },
   {
     id: 'ai',
-    name: 'AI & Agentic Workflows',
+    name: 'AI Agents & Workflow Automation',
+    serviceType: 'AI agents and workflow automation',
     path: '/solutions/ai-workflows/',
     summary:
-      'AI agents and workflows designed around your processes, with people approving the key steps.',
-    headline: 'AI built into the work, with people in control.',
+      'Build AI agents that find information, prepare responses and automate routine steps while people review important decisions.',
+    headline: 'AI tools your team can review and control.',
     lead: 'We design AI for specific outcomes, inside the systems you already run, with people approving the key steps.',
     problem: {
-      title: 'An experiment is not a working process.',
-      lead: 'AI is only useful when it fits the work and people can trust what it does.',
+      title: 'Bringing AI into daily operations.',
+      lead: 'Moving from a trial to daily use requires approved data sources, clear permissions and a review process.',
       points: [
         'Trials sit outside the systems where work actually happens.',
         'Answers cannot be traced to information the organization approves.',
-        'Nobody has decided which steps may run alone and which need a person.',
+        'Teams need clear rules for which actions require approval.',
       ],
     },
     deliverTitle: 'What we design and build',
     deliver: [
       [
-        'AI agents and agentic workflows',
+        'AI agents for multi-step tasks',
         'Multi-step work that gathers information, drafts and routes, within limits you set.',
       ],
       [
@@ -213,7 +222,7 @@ export const offerings: readonly Offering[] = [
       ],
       [
         'AI-enabled applications',
-        'AI placed inside business applications, with human-in-the-loop approval for consequential actions.',
+        'AI placed inside business applications, with human approval before important actions.',
       ],
     ],
     togetherTitle: 'What AI changes, and what stays with people',
@@ -223,8 +232,8 @@ export const offerings: readonly Offering[] = [
       intelligence: 'It suggests and drafts. People review and approve the key steps.',
     },
     example: {
-      title: 'Supplier questions answered with review',
-      text: 'An agent prepares answers to supplier questions from approved documents. A person reviews each answer before it is sent.',
+      title: 'Supplier responses with human review',
+      text: 'An AI assistant retrieves the relevant policy, drafts a response and shows the source. A member of your team checks the answer and decides whether to send it.',
     },
     industries:
       'The pattern applies wherever skilled people repeat the same research, drafting or routing work.',

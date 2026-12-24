@@ -49,7 +49,7 @@ export function DataFlow() {
   return (
     <div className="flow">
       <fieldset className="flow-fieldset">
-        <legend className="flow-legend">Choose a module to follow its data</legend>
+        <legend className="flow-legend">Explore each module</legend>
         <label className="flow-all">
           <input type="radio" name="flow-module" id="flow-all" defaultChecked />
           <span>Show everything</span>
@@ -92,7 +92,7 @@ export function DataFlow() {
       </fieldset>
 
       <div className="flow-info" aria-live="polite">
-        <p data-line="all">Choose a module to see what goes in and what comes out.</p>
+        <p data-line="all">Select a module to see what your team can track and review.</p>
         {modules.map((m) => (
           <p key={m.slug} id={`flow-line-${m.slug}`} data-line={m.slug}>
             <strong>{m.name}.</strong> <span>In:</span> {flowLines[m.slug].in} <span>Out:</span>{' '}

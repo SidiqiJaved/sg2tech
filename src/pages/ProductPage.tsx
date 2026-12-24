@@ -22,7 +22,28 @@ export function ProductPage() {
         lead={
           <>
             <span className="mb-3 block font-semibold">{product.descriptor}</span>
-            Sales, purchases, inspections and hours for every location, in one place.
+            {product.summary}
+            <span className="mt-3 block">
+              <a
+                href={product.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Explore live demo<span className="sr-only"> (opens in a new tab)</span>
+              </a>{' '}
+              with sample restaurant data. No signup required.{' '}
+              <a
+                href={product.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                Visit {product.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>{' '}
+              for pricing and product tours.
+            </span>
           </>
         }
         actions={
@@ -33,14 +54,15 @@ export function ProductPage() {
             </Button>
           </>
         }
-        aside={<ProductScreen slug="financial-analytics" eager />}
+        aside={<ProductScreen slug="overview" eager />}
         wideAside
       />
 
       <Section id="works-with" labelledBy="works-with-text" className="!py-10 sm:!py-12">
         <div className="platform-group rule-tick !pt-6">
           <p id="works-with-text" className="t-lead">
-            Works with Uber Eats, DoorDash, Grubhub and Clover (POS and kiosks).
+            {product.name} brings sales figures from Uber Eats, DoorDash, Grubhub, Clover and Square
+            into one view.
           </p>
           <LogoMarquee items={integrations} labelledBy="works-with-text" />
         </div>
@@ -58,8 +80,8 @@ export function ProductPage() {
 
       <Section id="modules" labelledBy="modules-title">
         <SectionHeader
-          title={<span id="modules-title">The modules.</span>}
-          lead="Tick the ones you want to talk about and request a personalized demo."
+          title={<span id="modules-title">Choose what to explore.</span>}
+          lead="Select the modules you’d like to see in a personalized demo."
           className="mb-8"
         />
         <ModuleExplorer />

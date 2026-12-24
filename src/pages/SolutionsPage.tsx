@@ -9,16 +9,16 @@ export function SolutionsPage() {
     <>
       <PageIntro
         eyebrow="Solutions"
-        title="What we solve."
-        lead="Four areas where we put software, data and intelligence to work."
+        title="Software, data and automation."
+        lead="We modernize applications, connect business systems, measure marketing performance and build AI tools for everyday work."
       />
       <Section>
         <h2 className="sr-only">Solution areas</h2>
         <SolutionList />
         <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:gap-20">
           <p className="t-body">
-            Custom engineering underpins all four. When a solution needs something that does not
-            exist yet, we build it.
+            We work with the tools you already use and build custom software where those tools fall
+            short.
           </p>
           <Link to="/industries/" className="arrow-link">
             See how we approach each industry <ArrowUpRight size={18} aria-hidden="true" />

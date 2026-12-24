@@ -54,7 +54,6 @@
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--color-fg-muted);
-  white-space: nowrap;
 }
 @media (min-width: 48rem) {
   .logo-row {
@@ -453,7 +452,7 @@
 }
 @media (min-width: 64rem) {
   .team-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .team-card .t-label {
     min-height: 2.6em;

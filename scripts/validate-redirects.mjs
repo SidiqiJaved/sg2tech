@@ -22,10 +22,15 @@ const exists = (path) =>
   )
 
 assert.equal(rules.at(-1).from, '/*', 'The 404 fallback must be last')
-assert.ok(
-  rules.slice(0, 4).every((r) => new URL(r.from).hostname.endsWith('mamiz.app')),
-  'The mamiz.app domain rules must come first',
-)
+// Mamiz runs its own website. This site must never capture mamiz.app or any of its subdomains,
+// whatever domain aliases are added later.
+for (const rule of rules) {
+  const host = /^https?:\/\//i.test(rule.from) ? new URL(rule.from).hostname : ''
+  assert.ok(
+    !/(^|\.)mamiz\.app$/i.test(host),
+    `${rule.from}: SG2 must not redirect the independent Mamiz website`,
+  )
+}
 for (const [from, to, status] of approved)
   assert.ok(
     rules.some((r) => r.from === from && r.to === to && r.status === status && r.force),

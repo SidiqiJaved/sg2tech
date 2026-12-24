@@ -217,4 +217,5 @@ Supersedes the older Financial Intelligence notes above. Content: `src/content/p
 - [ ] **Counsel review:** the Privacy Policy and its meta description now say "Mamiz™ by SG2 Technologies platform". Only the name changed.
 - [ ] **Logo file:** it reads "Franchise Management Solutions" and has no ™, unlike the site descriptor.
 - [x] ~~**Sample screen:** coded picture replaced by Mamiz screenshots of each module (demo mode, invented data).~~
-- [ ] **mamiz.app:** after deploy, add the domain aliases and DNS, then check all four redirect forms live.
+- [x] ~~**mamiz.app:** after deploy, add the domain aliases and DNS, then check all four redirect forms live.~~ Superseded (Dec 24, 2026): Mamiz runs its own website. The four mamiz.app redirects were removed from `netlify.toml`; `validate:redirects` now fails if this site captures a mamiz.app host. Do not add mamiz.app as a domain alias here.
+- [ ] **Screenshots refreshed (Dec 24, 2026):** captures of the public demo (demo.mamiz.app) in both themes; the product page hero now shows the business overview. After deploy, check a fresh load serves the new images.

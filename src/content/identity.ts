@@ -45,7 +45,7 @@ export const principles = [
   },
   {
     id: 'long-term',
-    name: 'We plan for whoever runs it next',
+    name: 'We plan for maintenance from day one',
     belief:
       'Lasting value continues beyond the initial implementation. Meaningful technology relationships should evolve alongside the organizations they serve.',
     practice:
@@ -64,32 +64,35 @@ export const believe = {
 
 /** The "Why SG2" short version on the homepage. */
 export const whyShort = {
-  heading: 'Enterprise expertise. Without enterprise barriers.',
-  body: 'Large organizations can afford sophisticated technology and deep expertise. Most growing businesses cannot. We do not think the size of an organization should decide the quality of its technology. SG2 brings the engineering discipline of large, complex organizations to growing businesses, at a scale and pace that fits them.',
+  heading: 'Engineering that fits your business.',
+  body: 'We agree on the first priority, deliver it in manageable steps and test it with the people who will use it. You can review progress and decide what to build next.',
   points: [
     [
       'We build and run our own software.',
-      `${product.fullName} is live with multi-location businesses, so we engineer for the long run, not for handover day.`,
+      `We built ${product.markedName} to help restaurant operators track sales, review purchases, manage inspections and monitor staff hours across locations.`,
     ],
-    ['Integrations already in place.', 'Uber Eats, DoorDash, Grubhub and Clover (POS and kiosks).'],
     [
-      'Everything is documented.',
-      'Requirements, decisions, tests and deployment, so your team can maintain what we build.',
+      'We connect your business systems.',
+      'We build APIs and custom integrations so teams can share information across applications without entering it twice.',
+    ],
+    [
+      'We document how your system works.',
+      'Your team gets the requirements, key decisions and release instructions needed to maintain the software.',
     ],
     [
       'We tell you when something is not worth building.',
       'If a requirement will cost more than it returns, we say so.',
     ],
   ],
-  closing: 'The ambition is yours. The technology should never hold it back.',
+  closing: 'Start with one process your team wants to improve.',
 } as const
 
 /** The About page "Why SG2" opening, before the five principles. */
 export const whyAbout = {
-  heading: 'Enterprise expertise. Without enterprise barriers.',
+  heading: 'What we bring to growing businesses.',
   paragraphs: [
-    'Our team has spent years building technology inside large, complex organizations, where connected systems, trusted data and well-engineered software are simply how work gets done. We have seen what that makes possible: faster decisions, fewer manual hours, and problems caught before they grow.',
-    'Most growing businesses never get that. The firms that deliver it are built for large enterprises, with the budgets, timelines and overhead to match. So growing companies, restaurant groups and franchise organizations end up running on spreadsheets and disconnected tools. Not because their problems are simpler, but because the right help was built for someone else.',
-    'SG2 exists to close that gap. We bring the same engineering discipline, data practices and thoughtful use of AI to organizations that are still growing, shaped to their size, their pace and the results they need.',
+    'Our team has worked on software and data systems inside large organizations, where a change in one application can affect several departments.',
+    'We bring that experience to smaller projects too. Before changing a report or connecting two systems, we check who uses the information and which decisions depend on it.',
+    'We agree on a manageable first release, test it with your team and document what you need to run it.',
   ],
 } as const

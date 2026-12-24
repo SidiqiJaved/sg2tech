@@ -17,8 +17,8 @@ const diagrams: Record<OfferingId, () => React.ReactNode> = {
 
 const integrations = [
   'Connect finance, CRM, operations and point-of-sale systems',
-  'Move and check data on a schedule or on demand',
-  'Replace recurring spreadsheet exports with automated reports',
+  'Keep customer and order records consistent across teams',
+  'Automate recurring reports for managers',
   'Trigger notifications and approvals from business events',
 ]
 
@@ -46,7 +46,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
       <Section tone="soft" id="problem">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <SectionHeader
-            eyebrow="The problem"
+            eyebrow="Business challenges"
             title={item.problem.title}
             lead={item.problem.lead}
           />
@@ -92,7 +92,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
 
       <Section id="example">
         <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-16">
-          <p className="t-label pt-2 text-accent-text">A typical scenario</p>
+          <p className="t-label pt-2 text-accent-text">How it works</p>
           <div>
             <h2 className="t-h2">{item.example.title}</h2>
             <p className="t-lead mt-5 max-w-2xl">{item.example.text}</p>
@@ -106,7 +106,7 @@ export function SolutionPage({ id }: { id: OfferingId }) {
             <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
               <SectionHeader
                 eyebrow="Integrations and automation"
-                title="Make your systems talk, and stop re-entering data."
+                title="Connect your systems and reduce duplicate entry."
               />
               <ul className="border-t border-edge">
                 {integrations.map((line) => (
